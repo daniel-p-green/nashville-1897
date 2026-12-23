@@ -29,3 +29,5 @@ SUMMARY  phase 2: began 13:23:00, separate from the comparison figures above
 16:00:00 picture quality levels, settings panel and status line done: run 25/25, site 10/10, browser walk 12, compare 8, shapes 5, picture 12, speed 7; one pause of up to 1 s remains just after entry
 16:37:28 photographed surfaces in use on eight materials; flat-sided roofs fixed; run 25/25, site 10/10; browser suites running
 16:41:41 checkpoint 09 saved: run 25/25, site 10/10, browser walk 13, compare 8, shapes 5, picture 12, speed 7; no pause at the gate this time
+17:21:57 visitors, sculpture and surfaces combined on branch close-up: run 25/25, site 10/10; start-up work cut (crowd 1.7 s to 0.3 s, sculpture 1.0 s to 0.6 s)
+17:25:12 project moved out of iCloud to Downloads; 1,877 files verified by checksum

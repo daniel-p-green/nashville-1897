@@ -5,7 +5,7 @@ const ok=(n,c,x='')=>{c?pass++:fail++;console.log(`${c?'pass':'FAIL'}  ${n}${x!=
 let ids=0,passes=[];const env=new Proxy({},{get:(_,k)=>k==='gpuTarget'?(w,h,kind)=>kind<0?-kind:++ids:k==='gpuTexture'?()=>++ids:k==='gpuPass'?(t,w,h)=>{passes.push([t,w,h]);}:()=>0});
 const m=new WebAssembly.Module(fs.readFileSync('web/shoreline.wasm'));ok('browser module imports only the drawing interface',WebAssembly.Module.imports(m).every(i=>i.module==='env'&&/^(gpu|pf)/.test(i.name)));
 const X=new WebAssembly.Instance(m,{env}).exports;const ao=fs.readFileSync('web/ao.bin');let aoOK=0;
-for(let i=0;i<X.appParts();i++){if(i===6){new Uint8Array(X.memory.buffer,X.aoPtr(),X.aoCount()).set(ao.subarray(8));aoOK=X.aoApply(ao.readUInt32LE(0),ao.readUInt32LE(4));}if(X.appInit(i)<0){ok('build part '+i,false);}}
+for(let i=0;i<X.appParts();i++){if(i===6){new Uint8Array(X.memory.buffer,X.aoPtr(),X.aoCount()).set(ao.subarray(8,8+X.aoCount()));aoOK=X.aoApply(ao.readUInt32LE(0),ao.readUInt32LE(4));}if(X.appInit(i)<0){ok('build part '+i,false);}}
 const g=k=>X.get(k),P=()=>[g(0),g(1),g(2),g(3),g(4)],d=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]),run=s=>{for(let i=0;i<Math.round(s*60);i++)X.tick(1/60);},hold=(k,s)=>{X.key(k,1);run(s);X.key(k,0);run(.8);};
 const hex=(X.worldHash()>>>0).toString(16).padStart(8,'0');const nat=execFileSync('./out/shoreline',['hash']).toString();ok('browser and native worlds are bit-identical',nat.includes(hex),hex);ok('baked light belongs to this world',aoOK===1);
 X.resize(1280,720);X.frame();const s36=P();ok('first visit opens on the S36 camera',Math.abs(s36[0]-147.653)<.001&&Math.abs(s36[2]+163.18)<.001&&Math.abs(s36[1]-2.982)<.001&&Math.abs(s36[3]-.73133)<1e-4);

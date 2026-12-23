@@ -12,11 +12,13 @@ inline Clay& clay(V3 a,V3 b,float r0,float r1,float k,float fold=0,float n=0,flo
   Clay&c=gClay[nClay<159?nClay++:159];V3 d=b-a;if(dot(d,d)<1e-8f){b.y+=1e-3f;d=b-a;}V3 ax=norm(d),e1=norm(cross(ax,abs_(ax.z)<.9f?V3{0,0,1}:V3{1,0,0}));
   c={a,b,r0,r1,k,fold,n,flat,w,e1,cross(ax,e1),(u8)cap,0,1/dot(d,d)};return c;}
 inline void dent(V3 a,V3 b,float r0,float r1,float k){clay(a,b,r0,r1,k).cut=1;} // pressed in rather than built up; order matters
-inline float clayAt(V3 p){float d=1e9f;for(int i=0;i<nClay;i++){const Clay&c=gClay[i];V3 ba=c.b-c.a,pa=p-c.a;float s=dot(pa,ba)*c.inv,t=clamp(s,0,1);V3 q=pa-ba*t;
+// which pieces of clay can matter to one small block of the grid; the rest leave the surface exactly as it was
+constexpr int POOL=900000,BLOCKS=16000; inline u8 gPool[POOL]; inline int gFrom[BLOCKS],nPool=0; inline u8 gMany[BLOCKS]; inline const u8*gNear=nullptr; inline int nNear=0;
+inline float clayAt(V3 p){float d=1e9f;const int N=gNear?nNear:nClay;for(int n=0;n<N;n++){const int i=gNear?gNear[n]:n;const Clay&c=gClay[i];V3 ba=c.b-c.a,pa=p-c.a;float s=dot(pa,ba)*c.inv,t=clamp(s,0,1);V3 q=pa-ba*t;
     if(c.flat!=1)q=q+c.w*(dot(q,c.w)*(1/c.flat-1));float r=mix(c.r0,c.r1,t),l=len(q)-r;
-    if(c.fold>0&&l<d+c.fold*2+c.k){float a=pfAtan2(dot(q,c.e2),dot(q,c.e1)),f=pfSin(a*c.n*.5f+1.1f*pfSin(a*2.3f+t*2.1f+c.a.x*9)+.5f*pfSin(t*5+a*5));l-=c.fold*(.35f+.65f*t)*(1.05f-1.7f*abs_(f)*abs_(f));}
+    if(c.fold>0&&(l-c.fold*1.06f)*(c.flat<1?.5f+.5f*c.flat:1)<d+c.k){float a=pfAtan2(dot(q,c.e2),dot(q,c.e1)),f=pfSin(a*c.n*.5f+1.1f*pfSin(a*2.3f+t*2.1f+c.a.x*9)+.5f*pfSin(t*5+a*5));l-=c.fold*(.35f+.65f*t)*(1.05f-1.7f*abs_(f)*abs_(f));}
     if(c.cap)l=max_(l,(s-1)/sqrt_(c.inv));if(c.flat<1)l*=.5f+.5f*c.flat;
-    d=!i?l:c.cut?-smin(-d,l,c.k):smin(d,l,c.k);}
+    d=!n?l:c.cut?-smin(-d,l,c.k):smin(d,l,c.k);}
   return d;}
 // Thin the mesh where it is smooth: a vertex slides onto its neighbour when the surface barely moves and the shading barely turns.
 constexpr int THV=60000,THT=120000; inline double gQ[THV][10]; inline int gHead[THV+1],gList[THT*3]; inline u8 gHold[THV];
@@ -41,11 +43,18 @@ inline Cast cast(float h,float back=-.8f,float zmin=-1e9f,float ymin=-1e9f,float
   for(int i=0;i<nClay;i++)for(int e=0;e<2;e++){const Clay&c=gClay[i];if(c.cut)continue;V3 p=e?c.b:c.a;float r=(e?c.r1:c.r0)+c.fold+c.k*.3f+h*1.5f;lo={min_(lo.x,p.x-r),min_(lo.y,p.y-r),min_(lo.z,p.z-r)};hi={max_(hi.x,p.x+r),max_(hi.y,p.y+r),max_(hi.z,p.z+r)};}
   lo.z=max_(lo.z,zmin);lo.y=max_(lo.y,ymin-h*2);int nx=(int)((hi.x-lo.x)/h)+2,ny=(int)((hi.y-lo.y)/h)+2,nz=(int)((hi.z-lo.z)/h)+2;if((long)nx*ny*nz>CLAYN){gOverflow=true;return out;}
   auto id=[&](int i,int j,int k){return (k*ny+j)*nx+i;};auto at_=[&](int i,int j,int k){return V3{lo.x+i*h,lo.y+j*h,lo.z+k*h};};constexpr int B=4;
-  for(int K=0;K<nz;K+=B)for(int J=0;J<ny;J+=B)for(int I=0;I<nx;I+=B){V3 m=at_(I,J,K)+V3{1.5f*h,1.5f*h,1.5f*h};float c=clayAt(m);bool far=abs_(c)>h*7.5f;for(int k=K;k<min_(K+B,nz);k++)for(int j=J;j<min_(J+B,ny);j++)for(int i=I;i<min_(I+B,nx);i++)gField[id(i,j,k)]=far?c:clayAt(at_(i,j,k));}
+  const int bx=(nx+B-1)/B,by=(ny+B-1)/B,bz=(nz+B-1)/B;const bool sort=bx*by*bz<=BLOCKS;nPool=0;float km=0;for(int i=0;i<nClay;i++)km=max_(km,gClay[i].k);
+  auto use=[&](int i,int j,int k){if(!sort)return;int b=((k/B)*by+j/B)*bx+i/B;gNear=gPool+gFrom[b];nNear=gMany[b];};
+  for(int K=0;K<nz;K+=B)for(int J=0;J<ny;J+=B)for(int I=0;I<nx;I+=B){V3 m=at_(I,J,K)+V3{1.5f*h,1.5f*h,1.5f*h};gNear=nullptr;float c=clayAt(m);bool far=abs_(c)>h*7.5f;
+    if(sort){const float R=5.2f*h,top=c+1.2f*R+km;int b=((K/B)*by+J/B)*bx+I/B;gFrom[b]=nPool;int cnt=0;if(nPool+nClay>POOL){gOverflow=true;return out;}
+      for(int i=0;i<nClay;i++){const Clay&q=gClay[i];V3 ba=q.b-q.a,pa=m-q.a;float t=clamp(dot(pa,ba)*q.inv,0,1),l=len(pa-ba*t)-R-max_(q.r0,q.r1)-q.fold*1.1f;if(l>0&&q.flat<1)l*=.5f+.5f*q.flat;if(i==0||l<=top){gPool[nPool++]=(u8)i;cnt++;}}gMany[b]=(u8)cnt;use(I,J,K);}
+    for(int u=0;u<8;u++){int i0=I+(u&1)*2,j0=J+(u>>1&1)*2,k0=K+(u>>2)*2;if(i0>=nx||j0>=ny||k0>=nz)continue;float e=c;bool out_=far;if(!far){e=clayAt(at_(i0,j0,k0)+V3{.5f*h,.5f*h,.5f*h});out_=abs_(e)>h*4.2f;} // well clear of the surface only the sign matters
+      for(int k=k0;k<min_(k0+2,nz);k++)for(int j=j0;j<min_(j0+2,ny);j++)for(int i=i0;i<min_(i0+2,nx);i++)gField[id(i,j,k)]=out_?e:clayAt(at_(i,j,k));}}
   for(int k=0;k+1<nz;k++)for(int j=0;j+1<ny;j++)for(int i=0;i+1<nx;i++){int g=id(i,j,k);gNet[g]=-1;float v[8];int neg=0;for(int c=0;c<8;c++){v[c]=gField[id(i+(c&1),j+(c>>1&1),k+(c>>2))];neg+=v[c]<0;}if(neg==0||neg==8)continue;
-    V3 s{0,0,0};int n=0;for(int a=0;a<8;a++)for(int b=0;b<3;b++){int c=a|(1<<b);if(c==a||(v[a]<0)==(v[c]<0))continue;float t=v[a]/(v[a]-v[c]);V3 p{(float)(a&1),(float)(a>>1&1),(float)(a>>2)};if(b==0)p.x=t;else if(b==1)p.y=t;else p.z=t;s=s+p;n++;}
+    use(i,j,k);V3 s{0,0,0};int n=0;for(int a=0;a<8;a++)for(int b=0;b<3;b++){int c=a|(1<<b);if(c==a||(v[a]<0)==(v[c]<0))continue;float t=v[a]/(v[a]-v[c]);V3 p{(float)(a&1),(float)(a>>1&1),(float)(a>>2)};if(b==0)p.x=t;else if(b==1)p.y=t;else p.z=t;s=s+p;n++;}
     V3 p=at_(i,j,k)+s*(h/n);float e=h*.45f;auto grad=[&](V3 q){float a=clayAt({q.x+e,q.y-e,q.z-e}),b=clayAt({q.x-e,q.y-e,q.z+e}),c=clayAt({q.x-e,q.y+e,q.z-e}),d=clayAt({q.x+e,q.y+e,q.z+e});return norm(V3{a-b-c+d,-a-b+c+d,-a+b-c+d});};
     V3 q=grad(p);p=p-q*clamp(clayAt(p),-h*.5f,h*.5f);if(p.z<lo.z)p.z=lo.z;gNet[g]=(int)vert(p,q,p.x+p.z*.7f,p.y);}
+  gNear=nullptr;
   auto face=[&](int a,int b,int c,int d){if(a<0||b<0||c<0||d<0)return;auto z=[&](int v){return (-gV[v].n[0]*fr.s+gV[v].n[2]*fr.c)/127.f;};if(z(a)<back&&z(b)<back&&z(c)<back&&z(d)<back)return;tri((u32)a,(u32)b,(u32)c);tri((u32)a,(u32)c,(u32)d);};
   for(int k=1;k+1<nz;k++)for(int j=1;j+1<ny;j++)for(int i=1;i+1<nx;i++){bool o=gField[id(i,j,k)]<0;
     if(o!=(gField[id(i+1,j,k)]<0))face(gNet[id(i,j-1,k-1)],gNet[id(i,j,k-1)],gNet[id(i,j,k)],gNet[id(i,j-1,k)]);

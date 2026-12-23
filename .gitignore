@@ -4,6 +4,8 @@
 !/.gitignore
 !/Makefile
 !/README.md
+!/CLAUDE.md
+!/.claude/
 !/src/
 !/tools/
 !/tests/

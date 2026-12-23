@@ -3,7 +3,7 @@
 #include "paint.hpp"
 static const char VS_WORLD[]=R"(
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in float aMat; layout(location=3) in vec4 aC; layout(location=4) in vec2 aUV;
-layout(location=5) in vec4 iP; layout(location=6) in vec3 iS; layout(location=7) in vec4 iC;
+layout(location=5) in vec4 iP; layout(location=6) in vec3 iS; layout(location=7) in vec4 iC; layout(location=8) in vec4 aE; out vec4 vE;
 uniform mat4 uVP; uniform vec4 uObj; uniform vec4 uTime;
 out vec3 vW; out vec3 vN; out vec4 vC; out vec2 vUV; flat out int vM;
 void main(){ vec3 q=aP,m=aN; vM=int(aMat+.5); 
@@ -18,7 +18,7 @@ void main(){ vec3 q=aP,m=aN; vM=int(aMat+.5);
  if(vM==8&&aUV.x<4.){ float u=clamp(aUV.x-2.,0.,1.); float a=u*(aUV.x<4.?.55:.12); float ph=uTime.x*3.4-u*7.+p.x*.3; p+=vec3(.4*sin(ph*.7),.25*sin(ph*1.1+1.),sin(ph))*a; n=normalize(n+vec3(0,.0,0)+vec3(.55*cos(ph),.2*cos(ph*1.1),0.)*u); }
  if(vM==8&&aUV.x>5.5){ float u=aUV.x-6.; float ph=uTime.x*5.-u*4.+iP.x+p.x+p.z; p+=vec3(.0,.10*sin(ph*1.2),.16*sin(ph))*u; }
  if((vM==5||vM==19)&&iS.y>0.&&uTime.w>.5){ float h=clamp(aP.y,0.,vM==19?3.:1.4); float w=sin(uTime.x*1.7+p.x*.6+p.z*.4)+.5*sin(uTime.x*3.1+p.z*1.3); p.xz+=vec2(.014,.009)*w*h; if(vM==19)p.y+=.012*sin(uTime.x*4.3+p.x*5.+p.z*3.); }
- vW=p; vN=n; vC=aC*vec4(iC.rgb,1.); vC.a=(vM==21||vM==22)?aC.a:(vM==3&&iC.a<.999)?.9:aC.a*iC.a; vUV=aUV; if((vM==21||vM==22)&&aUV.x<48.||aUV.x>=64.&&vM==21)vUV.x=mod(aUV.x,8.); gl_Position=uVP*vec4(p,1.); }
+ vE=aE; vW=p; vN=n; vC=aC*vec4(iC.rgb,1.); vC.a=(vM==21||vM==22)?aC.a:(vM==3&&iC.a<.999)?.9:aC.a*iC.a; vUV=aUV; if((vM==21||vM==22)&&aUV.x<48.||aUV.x>=64.&&vM==21)vUV.x=mod(aUV.x,8.); gl_Position=uVP*vec4(p,1.); }
 )";
 static const char FS_DEPTH[]=R"(
 in vec3 vW; in vec3 vN; in vec4 vC; in vec2 vUV; flat in int vM; out vec4 o; uniform sampler2DArray uAlb;
@@ -63,7 +63,7 @@ vec3 haze(vec3 c,vec3 w){ vec3 v=w-uCam.xyz; float d=length(v); float f=1.-exp(-
 vec3 ambient(vec3 n){ vec3 up=vec3(.66,.76,1.10),hz=vec3(.74,.72,.76),gd=vec3(.50,.38,.25); vec3 a=n.y>0.?mix(hz,up,n.y):mix(hz,gd,-n.y); a=mix(a,a*.5+gd*.62,.42*(1.-abs(n.y))); float s=dot(normalize(n+vec3(0.,.001,0.)),normalize(vec3(uSun.x,.25,uSun.z))); return a*(.94+.20*s)*1.34; }
 )"
 static const char FS_WORLD[]=COMMON R"(
-in vec3 vW; in vec3 vN; in vec4 vC; in vec2 vUV; flat in int vM; out vec4 o;
+in vec3 vW; in vec3 vN; in vec4 vC; in vec2 vUV; in vec4 vE; flat in int vM; out vec4 o;
 uniform vec4 uClip; uniform sampler2D uMask; uniform sampler2D uMaskI; uniform sampler2D uFascia; uniform sampler2D uSign; uniform sampler2DArray uAlb; uniform sampler2DArray uNrm;
 vec3 gN; vec3 tC; vec4 tN; float tH; vec3 dX,dY;
 // lay a painted surface on the plane spanned by T and B
@@ -141,7 +141,7 @@ void main(){
  if(hgt!=0.)gN=bump(gN,dFdx(hgt),dFdy(hgt));
  vec3 N=gN,S=uSun.xyz; float nl=dot(N,S),gl=dot(G,S); if(!soft)nl=min(nl,max(gl*3.+.15,0.)); float sh=shadow(vW,G*sign(gl+1e-4)); float sun=(wrap>0.?max((nl+wrap)/(1.+wrap),0.):max(nl,0.));
  vec3 sk3=mix(vec3(.25,.215,.195),vec3(.30,.235,.195),smoothstep(.04,.30,c.g)); vec3 L=SUNC*(skin>.5?pow(max((nl+sk3)/(1.+sk3),0.),vec3(1.15)):vec3(sun))*sh; if(trans>0.){ float b=max(-dot(vM==19?normalize(G*.4-V*.0+N*.6):N,S),0.),g=pow(max(dot(-V,S),0.),4.); L+=SUNC*vec3(.95,1.05,.30)*trans*(.42*b+.55*g*(vM==19||vM==5?1.:.2))*sh; }
- vec3 al=clamp(c*1.15,0.,.9); vec3 occ=max(vec3(ao),((ao*(2.0404*al-.3324)+(.6417-4.7951*al))*ao+(2.7552*al+.6903))*ao)*mix(.62,1.,cav); vec3 col=c*(L*mix(.86,1.,cav)*mix(1.,ao,.22)+ambient(N)*occ*(1.+skin*mix(.45,.14,smoothstep(.04,.30,c.g))))+emis;
+ vec3 al=clamp(c*1.15,0.,.9); vec3 occ=max(vec3(ao),((ao*(2.0404*al-.3324)+(.6417-4.7951*al))*ao+(2.7552*al+.6903))*ao)*mix(.62,1.,cav); vec3 skyfill=vE.a>.5?vE.rgb*vE.rgb*4.*ambient(N)/ambient(G)*mix(.62,1.,cav):ambient(N)*occ; /* baked: sky and light thrown back by lit surfaces */ vec3 col=c*(L*mix(.86,1.,cav)*mix(1.,ao,.22)+skyfill*(1.+skin*mix(.45,.14,smoothstep(.04,.30,c.g))))+emis;
  // the sun's glint and the sky's sheen
  float nv=max(dot(N,V),0.); if(sh>0.&&nl>0.)col+=SUNC*f0*25.*min(ggx(N,V,S,rough),6.)*nl*sh*.040*(soft?.8:1.); vec3 Rv=reflect(-V,N); float fr=soft?f0*.5:f0+(max(1.-rough,f0)-f0)*pow(1.-nv,5.); col+=envR(Rv,2.+rough*6.)*fr*ao*cav*(vM==7?.35:.85);
  glow=vM==10?.10:0.; col=haze(col,vW); o=vec4(tone(col)+(h21(gl_FragCoord.xy)-.5)/255.,vM==19?alpha:1.-glow); }
