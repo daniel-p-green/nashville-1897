@@ -47,8 +47,9 @@ async function start(){if(loading)return;loading=true;running=false;document.bod
   {const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});let n=0;for(const p of pics){const r=await p;if(!r)continue;const[l,b]=r;c.width=b.width;c.height=b.height;g.drawImage(b,0,0);const d=g.getImageData(0,0,b.width,b.height).data;b.close();if(d.length!==1024*1024*12)continue;new Uint8Array(mem.buffer,X.scanPtr(),d.length).set(d);X.scanLayer(l);n++;}if(n)X.scanDone();window.__scans=n;}
   window.__shore=X;layoutSites();const want=P.find(p=>p.id===q.get('stop'));size();
   // draw a few unlike views behind the loading bar: drivers compile on first use, and that must not land on the visitor's first steps
-  say('Opening the gates…',1);await new Promise(r=>setTimeout(r));paintSheet();const px=new Uint8Array(4);for(const id of ['negro-building','vanity-fair','blue-grotto','gate']){pose(P.find(p=>p.id===id));for(let i=0;i<2;i++){X.tick(1/60);X.frame();}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);await new Promise(r=>setTimeout(r));}
-  pose(want||P[0]);if(keep)X.setPose(...keep);
+  say('Opening the gates…',1);await new Promise(r=>setTimeout(r));paintSheet();X.resize(640,400);const px=new Uint8Array(4);for(const id of ['negro-building','vanity-fair','blue-grotto','gate']){pose(P.find(p=>p.id===id));for(let i=0;i<2;i++){X.tick(1/60);X.frame();}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);await new Promise(r=>setTimeout(r));}
+  size();pose(want||P[0]);if(keep)X.setPose(...keep);X.tick(1/60);X.frame();
+
   window.__ready=performance.now()-t0;running=true;loading=false;last=0;requestAnimationFrame(loop);document.body.classList.remove('loading');$('msg').hidden=$('prog').hidden=true;
   if(arrived||want)enter();else{$('enter').hidden=false;$('go').focus({preventScroll:true});}
  }catch(e){console.warn(e);loading=false;say('The fairground didn’t finish loading. Check that the local server is still running, then try again.');$('retry').hidden=false;$('retry').focus();}}
@@ -94,8 +95,8 @@ let sheet=null;const MW=1260,MH=945,OX=-580,OZ=-490,SC=2;
 function paintSheet(){if(sheet)return sheet;const ptr=X.mapPixels(),src=new Uint8Array(mem.buffer,ptr,MW*MH*4),W=MW*SC,H=MH*SC,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),im=g.createImageData(W,H),o=im.data;
  const st=(v,a,b)=>{v=(v-a)/(b-a);return v<0?0:v>1?1:v;};
  for(let j=0;j<H;j++){const fy=Math.min(Math.max((j+.5)/SC-.5,0),MH-1.001),y=fy|0,ty=fy-y;for(let i=0;i<W;i++){const fx=Math.min(Math.max((i+.5)/SC-.5,0),MW-1.001),x=fx|0,tx=fx-x,k=(y*MW+x)*4,l=k+MW*4,s=n=>(src[k+n]*(1-tx)+src[k+4+n]*tx)*(1-ty)+(src[l+n]*(1-tx)+src[l+4+n]*tx)*ty;
-  const w=s(0),a=s(1),hgt=s(2),inn=s(3),n=(Math.imul(i*73856093^j*19349663,83492791)>>>24)/255*5-2.5;let r=243,gg=234,b=210;const ins=st(inn,118,138);
-  r+=(222-r)*ins*.9;gg+=(222-gg)*ins*.9;b+=(182-b)*ins*.9;const sh=(s(2)-hgt);void sh;
+  const w=s(0),a=s(1),inn=s(3),n=(Math.imul(i*73856093^j*19349663,83492791)>>>24)/255*5-2.5;let r=243,gg=234,b=210;const ins=st(inn,118,138);
+  r+=(222-r)*ins*.9;gg+=(222-gg)*ins*.9;b+=(182-b)*ins*.9;
   const p=st(w,116,140)*(.45+.55*ins);r+=(250-r)*p;gg+=(243-gg)*p;b+=(224-b)*p;const e=(1-Math.min(1,Math.abs(w-128)/22))*.30*ins;r-=r*e*.8;gg-=gg*e*.8;b-=b*e*.8;
   const wt=st(a,122,134);r+=(159-r)*wt;gg+=(186-gg)*wt;b+=(190-b)*wt;const we=1-Math.min(1,Math.abs(a-126)/16);r+=(52-r)*we*.75;gg+=(76-gg)*we*.75;b+=(84-b)*we*.75;
   if(a>140){const d=(a-128)/8,q=Math.abs(d-Math.round(d/3.2)*3.2);if(d<11&&q<.28){r-=26;gg-=20;b-=17;}}

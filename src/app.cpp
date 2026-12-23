@@ -23,11 +23,17 @@ static bool deckAt(float x,float z,float&h){float u=x-RX,v=z-RZ;if(abs_(u)<17.6f
   if(pier(ISLELAND,-.62f,.89f)){h=max_(.89f,ground(x,z));return true;}if(pier(EASTLAND,PI,.99f)){h=max_(.99f,ground(x,z));return true;}
   for(int i=0;i<nDeck;i++){if(deckH(gDeck[i],x,z,h)){float g=ground(x,z);h=max_(h,g);return true;}}return false;}
 static float floorAt(float x,float z){float h;if(deckAt(x,z,h))return h;return ground(x,z);}
+// things to walk round, sorted into 8 m squares so that a step looks only at its own square
+constexpr int OG=170; static int obAt[OG*OG+1],obN=-1; static unsigned short obList[60000];
+static int obSq(float v){return (int)clamp((v+680)/8,0,OG-1);}
+static void obSort(){obN=nObs;for(int&v:obAt)v=0;auto each=[&](auto f){for(int i=0;i<nObs;i++){const Obs&o=gObs[i];float e=o.hx+o.hz+.5f;int a=obSq(o.x-e),b=obSq(o.x+e),c=obSq(o.z-e),d=obSq(o.z+e);for(int j=c;j<=d;j++)for(int k=a;k<=b;k++)f(j*OG+k,i);}};
+  int n=0;each([&](int,int){n++;});if(n>60000){obN=-2;return;}each([&](int q,int){obAt[q+1]++;});for(int q=0;q<OG*OG;q++)obAt[q+1]+=obAt[q];static int to[OG*OG];for(int q=0;q<OG*OG;q++)to[q]=obAt[q];each([&](int q,int i){obList[to[q]++]=(unsigned short)i;});}
 EXPORT(walkable) int walkable(float x,float z){float h;bool dk=deckAt(x,z,h);
   if(!dk){h=ground(x,z);if(h<.42f&&!(h>YLOW+.35f&&lowSd(x,z)<12&&waterSd(x,z)>1.f))return 0;
     if(sdGarden(x,z)<3){if(bedSd(x,z)<-.35f)return 0;V2 c=local(x,z);if(len(V2{c.x-4.5f,c.z+1.45f})<.75f)return 0;}
     else{if(sdPoly(BOUND,x,z)>-.6f&&len(V2{x,z}-M(906,968))>30)return 0;if(mainBed(x,z)<-.25f)return 0;}}
-  for(int i=0;i<nObs;i++){const Obs&o=gObs[i];float a=x-o.x,b=z-o.z,e=o.hx+o.hz+.4f;if(abs_(a)>e||abs_(b)>e)continue;float u=a*o.c+b*o.s,v=-a*o.s+b*o.c;if(abs_(u)<o.hx+.28f&&abs_(v)<o.hz+.28f)return 0;}return 1;}
+  if(obN!=nObs&&obN!=-2)obSort();int sq=obSq(z)*OG+obSq(x),from=obN==-2?0:obAt[sq],upto=obN==-2?nObs:obAt[sq+1];
+  for(int k=from;k<upto;k++){const Obs&o=gObs[obN==-2?k:obList[k]];float a=x-o.x,b=z-o.z,e=o.hx+o.hz+.4f;if(abs_(a)>e||abs_(b)>e)continue;float u=a*o.c+b*o.s,v=-a*o.s+b*o.c;if(abs_(u)<o.hx+.28f&&abs_(v)<o.hz+.28f)return 0;}return 1;}
 #include "crowd.hpp"
 static int iFolk,sh3; static M4 SM3; static bool folkOn=true; static int nFolk=0;
 static bool onIsland(){return sdGarden(cam.x,cam.z)<3;}
@@ -136,7 +142,7 @@ EXPORT(setCrowd) void setCrowd(int n){folkOn=n!=0;} EXPORT(crowdCount) int crowd
 EXPORT(planAt) float planAt(float x,float z){return planSd(x,z);} EXPORT(groundAt) float groundAt(float x,float z){return floorAt(x,z);}
 // the paper map is drawn from the same plan the ground is built from: r walks, g water, b height, a inside the fence
 constexpr int MPW=1260,MPH=945;static u8 mapBuf[MPW*MPH*4];
-EXPORT(mapPixels) u8* mapPixels(){for(int j=0;j<MPH;j++)for(int i=0;i<MPW;i++){float x=-580+i+.5f,z=-490+j+.5f;u8*o=mapBuf+(j*MPW+i)*4;auto sd=[](float d){return(u8)clamp(128-d*32,0,255);};o[0]=sd(pathSd(x,z));o[1]=sd(max_(min_(waterSd(x,z),lowSd(x,z)),-min_(sdGarden(x,z),sdGrotto(x,z))));o[2]=(u8)clamp(ground(x,z)*9+40,0,255);o[3]=sd(sdPoly(BOUND,x,z));}return mapBuf;}
+EXPORT(mapPixels) u8* mapPixels(){for(int j=0;j<MPH;j++)for(int i=0;i<MPW;i++){float x=-580+i+.5f,z=-490+j+.5f;u8*o=mapBuf+(j*MPW+i)*4;bool wet=(x>-110&&x<230&&z>-320&&z<150)||(z>290&&x>60&&x<240);/* as in the ground mask */ auto sd=[](float d){return(u8)clamp(128-d*32,0,255);};o[0]=sd(pathSd(x,z));o[1]=sd(max_(min_(wet?waterSd(x,z):16.f,lowSd(x,z)),-min_(sdGarden(x,z),sdGrotto(x,z))));o[2]=0;o[3]=sd(sdPoly(BOUND,x,z));}return mapBuf;}
 EXPORT(siteCount) int siteCount(){return NSITE;}
 EXPORT(siteGet) float siteGet(int i,int k){const Site&s=SITE[i];const Frame&f=gSite[i];switch(k){case 0:return f.x;case 1:return f.y;case 2:return f.z;case 3:return pfAtan2(f.s,f.c);case 4:return s.hx;case 5:return s.hz;}return 0;}
 EXPORT(key) void key(int k,int d){if(k>=0&&k<8)keys[k]=d;}
