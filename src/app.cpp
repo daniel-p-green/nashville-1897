@@ -101,7 +101,7 @@ EXPORT(setShadow) void setShadow(int n){shFar=n;}
 EXPORT(planAt) float planAt(float x,float z){return planSd(x,z);} EXPORT(groundAt) float groundAt(float x,float z){return floorAt(x,z);}
 // the paper map is drawn from the same plan the ground is built from: r walks, g water, b height, a inside the fence
 constexpr int MPW=1260,MPH=945;static u8 mapBuf[MPW*MPH*4];
-EXPORT(mapPixels) u8* mapPixels(){for(int j=0;j<MPH;j++)for(int i=0;i<MPW;i++){float x=-580+i+.5f,z=-490+j+.5f;u8*o=mapBuf+(j*MPW+i)*4;auto sd=[](float d){return(u8)clamp(128-d*32,0,255);};o[0]=sd(pathSd(x,z));o[1]=sd(min_(waterSd(x,z),lowSd(x,z)));o[2]=(u8)clamp(ground(x,z)*9+40,0,255);o[3]=sd(sdPoly(BOUND,x,z));}return mapBuf;}
+EXPORT(mapPixels) u8* mapPixels(){for(int j=0;j<MPH;j++)for(int i=0;i<MPW;i++){float x=-580+i+.5f,z=-490+j+.5f;u8*o=mapBuf+(j*MPW+i)*4;auto sd=[](float d){return(u8)clamp(128-d*32,0,255);};o[0]=sd(pathSd(x,z));o[1]=sd(max_(min_(waterSd(x,z),lowSd(x,z)),-min_(sdGarden(x,z),sdGrotto(x,z))));o[2]=(u8)clamp(ground(x,z)*9+40,0,255);o[3]=sd(sdPoly(BOUND,x,z));}return mapBuf;}
 EXPORT(siteCount) int siteCount(){return NSITE;}
 EXPORT(siteGet) float siteGet(int i,int k){const Site&s=SITE[i];const Frame&f=gSite[i];switch(k){case 0:return f.x;case 1:return f.y;case 2:return f.z;case 3:return pfAtan2(f.s,f.c);case 4:return s.hx;case 5:return s.hz;}return 0;}
 EXPORT(key) void key(int k,int d){if(k>=0&&k<8)keys[k]=d;}

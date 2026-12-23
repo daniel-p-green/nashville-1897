@@ -1,0 +1,20 @@
+# Only the project itself is tracked. Research material, source photographs,
+# launcher files, captures and builds stay on this computer.
+/*
+!/.gitignore
+!/Makefile
+!/README.md
+!/src/
+!/tools/
+!/tests/
+!/web/
+!/evidence/
+!/docs/
+!/logs/
+/logs/*
+!/logs/timeline.txt
+/web/local-reference/
+/web/ao.bin
+/web/shoreline.wasm
+.DS_Store
+__pycache__/

@@ -1,0 +1,25 @@
+Local time (CST)      Event
+2026-12-23 12:42:57   Session start: brief and recovery notes opened (setup clock starts)
+2026-12-23 12:43:30   clang++ (Homebrew LLVM 23.1.7) + wasm-ld verified producing a runnable wasm32 module; no emcc, no installs
+2026-12-23 12:45:54   Setup finished; evidence read, S36 measured. Scene clock starts
+2026-12-23 12:50:50   Spatial proof solved: S36 fit rms 4.1 px, withheld dome 0.16 deg / flagstaff 0.09 deg; S39 cross-check done
+2026-12-23 12:53:15   Checkpoint 01-spatial-proof saved; engine code starts
+2026-12-23 13:09:50   First full render from the S36 camera (native). Buildings land on the photograph without per-view adjustment
+2026-12-23 13:10:07   FIRST USABLE SCENE: walk opens at http://127.0.0.1:8197/ in the browser at the S36 view
+2026-12-23 13:19:41   Daniel's new direction received: full fairground, not one view. S36 milestone to be preserved first
+2026-12-23 13:23:00   Checkpoint 03-s36-milestone frozen: 25/25 core tests, S36/S29/S39 pairs, 20 s low-res rehearsal
+2026-12-23 13:23:00   PHASE 2 STARTS: full fairground (survey)
+13:25:46 PHASE 2: study + survey done; digitising M01 begins
+13:31:10 plan walks + new site layer written
+13:42:55 full site first compiles (1.74M verts, 1.65M tris)
+13:45:37 landmarks, Vanity Fair, planting in; first ground-level tour reviewed
+13:53:32 Commerce rebuilt from S16, gate rebuilt from R46; page with arrival, map, 20 stops written
+13:55:34 whole fairground runs in browser: arrival, map, 20 stops, cards, 3 photo comparisons (checkpoint 05)
+13:57    detail pass begins: street-level Vanity Fair, conifers, swans, water wheel, midway dressing, sky and shade
+14:03    Commerce north end rebuilt from S39 (measured porch and tower); S29 comparison tilt corrected
+14:07    plan checked against M02 (3.5 m rms over 17 buildings) and printed dimensions
+14:12    page tested in Chromium with real key presses; steady 60 fps at 2880 x 1800
+SUMMARY  phase 1: setup 2 min 57 s (12:42:57 to 12:45:54); first usable scene 24 min 13 s after setup; S36 milestone at 13:23:00
+SUMMARY  phase 2: began 13:23:00, separate from the comparison figures above
+14:14:33 checkpoint 06 saved: all suites pass, 19 stops captured at 1920 x 1080, the twentieth (S36) as a matched pair
+14:15:39 people pass begins

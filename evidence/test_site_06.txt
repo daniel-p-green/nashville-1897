@@ -1,0 +1,12 @@
+pass  page and engine list the same buildings  [67]
+pass  sight lines are kept clear for every stop
+pass  all stops stand on open ground  [20 stops]
+pass  the ferry landing can be reached on foot from the gate
+pass  the ferry carries a visitor to the garden island  [149.0, -166.1]
+pass  every stop can be reached from the gate, on foot or by the ferry  [586217 m2 of open ground]
+pass  every building can be walked up to  [67 buildings]
+pass  random walks from all stops stay on open ground  [0]
+pass  no jumps  [0]
+pass  walks get somewhere  [63 m from the start on average]
+
+10 passed, 0 failed

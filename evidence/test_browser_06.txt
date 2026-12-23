@@ -1,0 +1,31 @@
+pass  comparison at memphis  [Compare with the photograph]
+pass    and back to walking where you stood
+pass  comparison at blue-grotto  [Compare with the photograph]
+pass    and back to walking where you stood
+pass  comparison at see-saw  [Go up to the top]
+pass    and back to walking where you stood
+pass  ferry is offered, sails and lands
+pass  no errors in the console
+
+8 passed, 0 failed
+pass  fits phone
+pass  fits phone-wide
+pass  fits tablet
+pass  recovers from a lost graphics context in the same place
+pass  no errors in the console
+
+5 passed, 0 failed
+pass  opens  [889 ms to a drawn scene]
+pass  drawing surface is at least 1920 x 1080  [2880 x 1800]
+pass  W walks forward  [4.00 m in 2.5 s]
+pass  forward is the way you face
+pass  S, A and D walk  [1.9, 1.9, 1.9 m]
+pass  Shift hurries  [6.3 m in 1.5 s]
+pass  dragging looks around  [-0.19 rad]
+pass  R returns to the stop
+pass  M opens the map with 20 stops
+pass  choosing a stop goes there and closes the map
+pass  E opens the place card with its photograph
+pass  no errors in the console
+
+12 passed, 0 failed

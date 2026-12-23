@@ -37,6 +37,6 @@ def held(o,X,Z,s,sf):
 for lab,oo in(('bank, pyramid only',o0),('bank, pyramid + dome',o0+[((K[0],3,K[2]),kx,None)])):
     for (X,Z) in((-42,-248),(-34,-247)):
         v,r=held(oo,X,Z,.7,400); u,w=proj(v,(K[0],3,K[2])); g=[float(np.round(proj(v,P)[0][0]-x)) for P,x,y in o0 if x is not None]
-        s=f"{lab} ({X},{Z}): rms {r:.1f}px X {v[0]:.1f} Y {v[1]:.1f} Z {v[2]:.1f} yaw {np.degrees(v[3]):.1f} f {v[5]:.0f} cx {v[7]:.0f} dome {u[0]-kx:+.0f}px; pyramid x residuals {g}"
+        s=f"{lab} ({X},{Z}): rms {r:.1f}px X {v[0]:.1f} Y {v[1]:.1f} Z {v[2]:.1f} yaw {np.degrees(v[3]):.2f} pitch {v[4]:.5f} rad roll {v[6]:.5f} rad f {v[5]:.1f} cx {v[7]:.1f} dome {u[0]-kx:+.0f}px; pyramid x residuals {g}"
         print(s); out.append(s)
 open(d+'/../evidence/s29_position.txt','w').write('\n'.join(out)+'\n')

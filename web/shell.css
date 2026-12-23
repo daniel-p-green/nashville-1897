@@ -67,3 +67,4 @@ body.reading #tools{right:calc(min(400px,100vw) + 18px)}
  #map{padding:0}#sheet{grid-template:auto minmax(0,54%) minmax(0,1fr)/1fr;max-height:none}#sheet header{padding:8px 14px}#sheet h2{font-size:24px}#plan{place-items:start;padding:0}#side{border-left:0;border-top:1px solid var(--line)}#stops button{min-height:44px;align-items:center}}
 @media (max-height:480px){#arrive h1{font-size:44px}#arrive p{margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+#edge:focus-visible{outline:none}#edge:focus-visible::after{outline:3px solid #e9b44c;outline-offset:2px}

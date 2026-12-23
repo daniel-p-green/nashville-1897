@@ -15,7 +15,7 @@ web/shoreline.wasm: $(SRC)
 serve: web/shoreline.wasm web/ao.bin
 	node tools/serve.mjs
 test: all
-	node tests/run.mjs
+	node tests/run.mjs & a=$$!; node tests/site.mjs; b=$$?; wait $$a && exit $$b
 clean:
 	rm -rf out/shoreline web/shoreline.wasm web/ao.bin
 .PHONY: all serve test clean

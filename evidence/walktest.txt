@@ -1,0 +1,18 @@
+position                                   flank columns clear of pyramid (of 17)   gap deg (+ = separated)
+S36 camera                                   4                         -9.8
+3 m left                                     5                         -9.3
+3 m right                                    4                        -10.2
+10 m right (N end path)                      3                        -11.2
+island S corner (d27,r-7)                    5                        -10.3
+island W corner (d29,r6)                     3                        -13.0
+10 m fwd 3.5 left                            5                         -9.8
+E bank landing, Negro Bldg                  11                         -3.6
+E bank z-105                                16                         -0.5
+E bank z-85                                 17                          3.5
+E bank z-65                                 17                          7.9
+E bank z-45                                 17                         12.1
+Rialto crown                                17                         19.1
+-1 -1 [ 149.06537178 -163.10324568]
+5 -1.5 [ 144.93358007 -158.72394239]
+5 1 [ 143.26393015 -160.58465977]
+27 -7 [ 132.23249701 -139.93744487]
