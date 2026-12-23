@@ -60,6 +60,8 @@ Every surface is first painted by the engine at start-up (`src/paint.hpp`). Eigh
 
 The photographs come from [Poly Haven](https://polyhaven.com) under CC0 1.0: `white_stucco`, `gravel_floor_02`, `leafy_grass`, `bark_brown_02`, `caban`, `rough_linen`, `white_planks_clean` and `weathered_planks`. They are modern materials used for texture. They are not evidence of what the 1897 surfaces looked like; the colours are still the ones in the ledger.
 
+The visitors' bodies start from the base mesh and shape files of [MakeHuman](https://github.com/makehumancommunity/makehuman), CC0 1.0, at commit `a8bc2d5`. `tools/folk` shapes 23 invented people from it, cuts their 1897 clothes, hair and hats in code, and packs them into `src/folk.bin`. To make them again: `make folk MH=path/to/makehuman/data`. The original files are not kept here.
+
 `./out/shoreline pack ORIGINALS web/scans` makes the packed files (needs `ffmpeg`). It evens out blotches so tiling does not show and keeps the average colour of the painted surface. `PAINTED=1 ./out/shoreline shot ...` takes a still without them.
 
 ## Where things are

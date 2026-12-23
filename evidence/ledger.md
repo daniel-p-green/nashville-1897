@@ -57,6 +57,8 @@ Gravel, lawn, bark, cloth, plaster and board textures are modern CC0 photographs
 
 About 1,600 modelled figures stroll, talk, queue and sit. What the photographs support: women in white or light shirtwaists with full sleeves, long skirts, trimmed straw hats and black parasols; men in dark suits with boaters, soft hats and canes; a boy in a dark suit and cap; a queue at the gabled ticket booths (plates R42 and R46).
 
+Their bodies and faces are shaped from MakeHuman, a modern CC0 model of a human figure. Every face, age, build and expression is `INFER`; none is a likeness of a named person.
+
 Everything else about them is `INFER`: how many there are, where they walk, the colours of cloth, and who stands with whom. They are not a count of who came. Black and white visitors are shown among each other throughout; that is a modelling choice and not evidence that the grounds were integrated. No figure is a portrait of a real person. Side-by-side comparisons with photographs leave the figures out, because none of them stands where a real visitor stood.
 
 The flower and shrub borders along the walks are also `INFER` beyond the lakeside ones visible in R42.

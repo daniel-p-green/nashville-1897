@@ -1,81 +1,22 @@
-// Visitors, modelled from the dress in plates R42 and R46: shirtwaists with full sleeves over long gored skirts, trimmed straw hats,
-// black parasols, dark sack and frock suits, boaters, bowlers, canes. Every garment is a closed mesh with folds. No portraits: nobody here is a named person.
-// Local space: metres, standing on y=0, facing +z. The texture coordinate also carries which limb a vertex belongs to (u = limb*8 + pattern),
-// 0 body, 1 left leg, 2 right leg, 3 left arm, 4 right arm, 5 skirt; the vertex shader swings them.
+// Visitors. Each figure is shaped, dressed and shaded beforehand by tools/folk (see tools/folk/folk.cpp) and unpacked here.
+// Bodies start from MakeHuman's base mesh (CC0). The clothes follow plates R42 and R46: shirtwaists with full sleeves over long gored
+// skirts, trimmed straw hats, black parasols, dark sack and frock suits, boaters, bowlers, canes. Every face is invented: nobody here is a named person.
+// Local space: metres, standing on y=0, facing +z. The texture coordinate also carries which limb a vertex belongs to (u = limb*8 + pattern):
+// 0 body, 1 left leg, 2 right leg, 3 left arm, 4 right arm, 5 skirt, 6 hat, 8-15 part left arm, 16-23 part right arm; the vertex shader swings them.
 #pragma once
-#include "face.hpp"
-struct LR{float y,cx,cz,rx,rz;};
-inline int gSegK=2; // 2 near, 1 far
-template<class F> inline void loft(const LR*r,int n,int seg,F fold,float uw=6){seg=gSegK==2?seg:max_(6,seg*2/5);u32 b=(u32)nV;auto P=[&](int j,float i){const LR&q=r[j];float a=2*PI*i/seg,f=1+fold(a,j);return V3{q.cx+q.rx*pfCos(a)*f,q.y,q.cz+q.rz*pfSin(a)*f};};
-  for(int j=0;j<n;j++)for(int i=0;i<=seg;i++){float k=(float)(i%seg);V3 p=P(j,k),t=P(j,k+.5f)-P(j,k-.5f),s=P(min_(j+1,n-1),k)-P(max_(j-1,0),k);V3 m=cross(s,t);if(dot(m,V3{p.x-r[j].cx,0,p.z-r[j].cz})<0)m=m*-1;if(dot(m,m)<1e-12f)m={0,j?1.f:-1.f,0};vert(p,m,uw*i/seg,p.y*3);}
-  for(int j=0;j+1<n;j++)for(int i=0;i<seg;i++){u32 a=b+j*(seg+1)+i;tri(a,a+1,a+seg+2);tri(a,a+seg+2,a+seg+1);}}
-template<int N,class F> inline void loft(const LR(&r)[N],int seg,F f){loft(r,N,seg,f);} template<int N> inline void loft(const LR(&r)[N],int seg){loft(r,N,seg,[](float,int){return 0.f;});}
-struct TB{V3 p;float r;};
-template<int N> inline void tube(const TB(&q)[N],int seg){seg=gSegK==2?seg:max_(5,seg/2);u32 b=(u32)nV;for(int j=0;j<N;j++){V3 d=norm(q[min_(j+1,N-1)].p-q[max_(j-1,0)].p),u=norm(cross(d,abs_(d.z)<.8f?V3{0,0,1}:V3{1,0,0})),w=cross(d,u);float sl=(q[min_(j+1,N-1)].r-q[max_(j-1,0)].r)/max_(len(q[min_(j+1,N-1)].p-q[max_(j-1,0)].p),1e-4f);for(int i=0;i<=seg;i++){float a=2*PI*i/seg;V3 n=u*pfCos(a)+w*pfSin(a);vert(q[j].p+n*q[j].r,n-d*sl,2.f*i/seg,j*.5f);}}
-  for(int j=0;j+1<N;j++)for(int i=0;i<seg;i++){u32 a=b+j*(seg+1)+i;tri(a,a+1,a+seg+2);tri(a,a+seg+2,a+seg+1);}}
-template<class F> inline void limb(int id,F f){int v0=nV;f();for(int v=v0;v<nV;v++)gV[v].u+=id*8;}
-inline void bl(V3 c,V3 r,int s=10,int g=7){gSegK==2?blob(c,r,s,g):blob(c,r,6,4);}
-struct Look{u8 kind;u32 a,b,hat,trim,skin,hair;u8 hatk,extra;}; // a skirt or coat, b waist or trousers. extra: 1 parasol, 2 cane, 4 jacket, 8 beard/moustache, 16 frock, 32 seated, 64 bag
-inline Col dim(Col c,float k){return{(u8)clamp(c.r*k,0,255),(u8)clamp(c.g*k,0,255),(u8)clamp(c.b*k,0,255)};}
-inline bool nearK(){return gSegK==2;}
-#include "tailor.hpp"
-inline void lady(const Look&L,int me){Col A=hex(L.a),B=hex(L.b),sk=hex(L.skin),T=hex(L.trim);bool sit=L.extra&32,jk=L.extra&4,girl=isGirl(me);float dy=sit?-.43f:0;const Face&F=FACES[me];
-  if(!sit)limb(5,[&]{Paint p(A,WOOL);const float up=girl?.36f:0.f;auto Y=[&](float y){return y+up*(1-clamp(y,0,1.03f)/1.03f);};float wd=girl?.80f:1.f;auto R=[&](float r,float y){return mix(r*wd,r,clamp(y,0,1.f));};
-      LR r[]={{.028f,0,-.035f,.335f,.365f},{.06f,0,-.035f,.338f,.368f},{.20f,0,-.030f,.300f,.325f},{.40f,0,-.022f,.250f,.268f},{.60f,0,-.014f,.207f,.218f},{.78f,0,-.008f,.176f,.180f},{.92f,0,-.004f,.150f,.146f},{1.0f,0,0,.122f,.108f},{1.03f,0,0,.112f,.094f}};for(auto&q:r){q.rx=R(q.rx,q.y);q.rz=R(q.rz,q.y);q.y=Y(q.y);}
-      auto fold=[](float a,float t){float k=1-min_(t/7.f,1.f),back=mix(.45f,1.f,smooth(.25f,-.25f,pfSin(a)));return k*back*(.105f*pfSin(a*9+1.f)+.045f*pfSin(a*17));};
-      if(!nearK())loft(r,44,[&](float a,int j){return fold(a,(float)j);});
-      else{form(Form{r,9},2,60,[&](float a,float t){float w=smooth(.4f,-.6f,pfSin(a));return fold(a,t)+.012f*pfSin(a*31+t)*smooth(4.5f,8.f,t)*w;},[&](float a,float t){return 1-.30f*smooth(.02f,-.10f,fold(a,t))*(1-t/9);},2);
-        // the hem turns under and is bound with braid
-        Paint q(dim(A,.42f),WOOL);LR u[]={{Y(.034f),0,-.035f,.300f*wd,.330f*wd},{Y(.026f),0,-.035f,.330f*wd,.360f*wd}};loft(u,60,[&](float a,int){return fold(a,0);});}
-      Paint q(dim(A,.62f),WOOL);LR h[]={{Y(.024f),0,-.035f,.339f*wd,.369f*wd},{Y(.060f),0,-.035f,.3405f*wd,.3705f*wd}};loft(h,nearK()?60:44,[&](float a,int){return fold(a,0);});
-      if(nearK()&&!girl){LR g[]={{.075f,0,-.035f,.3395f,.3695f},{.083f,0,-.035f,.3385f,.3680f}};loft(g,60,[&](float a,int){return fold(a,.15f);});}});
-  else {Paint p(A,WOOL);LR r[]={{.43f,0,-.02f,.205f,.175f},{.50f,0,-.02f,.200f,.165f},{.545f,0,-.01f,.166f,.138f},{.580f,0,0,.130f,.112f},{.605f,0,0,.114f,.096f}};loft(r,24);TB l[]={{{.0f,.480f,-.06f},.200f},{{.0f,.492f,.14f},.200f},{{.0f,.490f,.34f},.198f},{{.0f,.420f,.455f},.196f},{{.0f,.26f,.490f},.210f},{{.0f,.04f,.505f},.245f}};
-    // a lap is broad and shallow, so the round tube is flattened, deeper again toward the hem
-    if(!nearK()){int v0=nV;tube(l,22);for(int v=v0;v<nV;v++)if(gV[v].p[2]<.44f&&gV[v].p[1]>.3f)gV[v].p[1]=.49f+(gV[v].p[1]-.49f)*.46f;}
-    else{int v0=nV;sleeve(l,6,3,36,[](float a,float t){float c=pfCos(a),q=pfSin(a),k=mix(.44f,.62f,smooth(3.f,5.f,t)),g=smooth(.2f,1.f,t);return 1/sqrt_(c*c/(k*k)+q*q)*(1+smooth(2.6f,4.6f,t)*(.055f*pfSin(a*9)+.025f*pfSin(a*17+1))+g*.020f*pfSin(a*5+t*3.f)-.05f*g*smooth(3.6f,2.6f,t)*bell(q,.35f)*(c>0?0.f:1.f))-1;},false);for(int v=v0;v<nV;v++)gV[v].c[3]=(u8)(255*mix(.62f,1.f,smooth(.02f,.30f,gV[v].p[1])));}}
-  for(int e=-1;e<=1;e+=2)limb(sit?0:e<0?1:2,[&]{if(girl){Paint k(hex(0x1c1815),WOOL);TB q[]={{{e*.070f,.62f,0},.060f},{{e*.072f,.46f,0},.050f},{{e*.074f,.30f,-.008f},.050f},{{e*.075f,.09f,0},.036f}};tube(q,10);}shoe({e*.075f,0,sit?.62f:.055f},.86f,hex(0x1c1815));});
-  float y=dy;LR wr[]={{y+1.00f,0,0,.118f,.098f},{y+1.05f,0,.006f,.126f,.110f},{y+1.14f,0,.014f,.146f,.130f},{y+1.23f,0,.020f,.158f,.140f},{y+1.32f,0,.008f,.162f,.116f},{y+1.39f,0,-.006f,.140f,.086f},{y+1.435f,0,-.013f,.086f,.066f},{y+1.455f,0,-.018f,.057f,.057f},{y+1.503f,0,-.017f,.0515f,.0525f}};Form W{wr,9};
-  {Paint p(B,WOOL);if(!nearK())loft(wr,24,[](float a,int j){return j>0&&j<5?.022f*pfSin(a*12)*(j<3?1:.5f):0;});
-    else form(W,2,44,[&](float a,float t){float fr=smooth(.2f,.7f,pfSin(a)),k=smooth(0,1.f,t)*smooth(6.2f,4.f,t);return jk?0.f:k*(fr*.011f*pfSin(pfCos(a)*62)+(1-fr)*.014f*pfSin(a*15))+.010f*smooth(1.8f,.3f,t)*pfSin(a*23);},[&](float a,float t){return mix(.70f,1.f,smooth(0,1.4f,t))*(t>7?.93f:1.f)*(1-.22f*smooth(.5f,.0f,abs_(pfSin(a)))*smooth(5.5f,3.f,t));},1);
-    if(jk){LR b[]={{y+.90f,0,-.01f,.190f,.180f},{y+.96f,0,-.004f,.158f,.146f},{y+1.03f,0,.0f,.130f,.112f}};loft(b,nearK()?44:24,[](float a,int j){return j<2?.05f*pfSin(a*7):0;});if(!nearK()){Paint w(hex(0xe9e4d8),WOOL);bl({0,y+1.31f,.098f},{.042f,.115f,.034f},9,7);}}
-    for(int e=-1;e<=1;e+=2){bool up=e>0&&(L.extra&1);auto arm=[&]{Pose_ h;const bool bg=e<0&&(L.extra&64)&&!(L.extra&1)&&!sit;const Hold hd=up?GRIP:sit?INLAP:bg?HOOK:HANG;
-        auto puff=[&](float a,float t){float g=smooth(.2f,1.2f,t)*smooth(6.5f,3.5f,t);return g*(.045f*pfSin(a*11+t*.6f)+.020f*pfSin(a*19))+smooth(5.2f,6.2f,t)*smooth(9.f,7.5f,t)*.030f*pfSin(t*9+a);};const bool small=me==1||me==3||me==6||me==7||me==17||me==16||me==22;auto run=[&](TB*q,int n){if(small){constexpr float K[]={.88f,.84f,.76f,.86f};for(int i=0;i<4;i++)q[3+i].r*=K[i];q[4].p.x-=e*.010f;q[5].p.x-=e*.016f;q[6].p.x-=e*.008f;}if(nearK()){sleeve(q,n,2,24,puff,true);h.at=q[n-1].p;h.d=norm(q[n-1].p-q[n-2].p);h.r=q[n-1].r;}else{tubeN(q,n,14);}};V3 far_{};
-        if(up){TB q[]={{{e*.080f,y+1.365f,-.010f},.024f},{{e*.098f,y+1.368f,-.010f},.046f},{{e*.128f,y+1.374f,-.009f},.076f},{{e*.160f,y+1.366f,-.006f},.090f},{{e*.190f,y+1.345f,.0f},.096f},{{e*.225f,y+1.26f,.02f},.092f},{{e*.240f,y+1.16f,.06f},.060f},{{e*.238f,y+1.12f,.12f},.045f},{{e*.215f,y+1.18f,.19f},.036f},{{e*.195f,y+1.245f,.235f},.029f}};run(q,10);far_={e*.176f,y+1.34f,.222f};}
-        else if(sit){TB q[]={{{e*.080f,y+1.365f,-.010f},.024f},{{e*.098f,y+1.368f,-.010f},.046f},{{e*.128f,y+1.374f,-.009f},.076f},{{e*.160f,y+1.366f,-.006f},.090f},{{e*.190f,y+1.345f,.0f},.094f},{{e*.220f,y+1.25f,.02f},.088f},{{e*.222f,y+1.14f,.05f},.056f},{{e*.19f,y+1.065f,.15f},.042f},{{e*.115f,y+1.052f+(e>0?.024f:0),.235f},.029f}};run(q,9);far_={e*.06f,y+1.065f,.26f};}
-        else {TB q[]={{{e*.080f,y+1.365f,-.010f},.024f},{{e*.098f,y+1.368f,-.010f},.046f},{{e*.128f,y+1.374f,-.009f},.076f},{{e*.160f,y+1.366f,-.006f},.090f},{{e*.190f,y+1.345f,-.004f},.097f},{{e*.222f,y+1.26f,-.006f},.094f},{{e*.236f,y+1.16f,-.008f},.062f},{{e*.244f,y+1.08f,.008f},.046f},{{e*.238f,y+.98f,.045f},.036f},{{e*.230f,y+.905f,.070f},.029f}};run(q,10);far_={e*.222f,y+.90f,.082f};}
-        if(!nearK())farHand(far_,sk);else {hand(h,hd,e,sk,F.glove,.90f,B,jk);if(bg)bag(grip(h,hd,e,.90f)-V3{0,.010f,0});}
-        if(up)parasol(nearK()?grip(h,hd,e,.90f):V3{far_.x,far_.y-.02f,far_.z},hex(L.extra&64?0xE8E2D4:0x1d1b1e));};limb((up||sit)?0:e<0?3:4,arm);}}
-  {Paint p(T,WOOL);LR r[]={{y+.990f,0,0,.122f,.104f},{y+.995f,0,0,.1305f,.113f},{y+1.038f,0,.001f,.1305f,.114f},{y+1.043f,0,.001f,.122f,.104f}};loft(r,nearK()?36:24);if(!jk&&!nearK())bl({0,y+1.475f,.054f},{.022f,.018f,.012f},7,5);}
-  if(nearK()){if(jk){lapels(W,A,hex(0xe9e4d8),T,y-.03f,.88f,0);Paint c(hex(0xe9e4d8),WOOL);int v0=nV;LR k[]={{y+1.450f,0,-.0185f,.0600f,.0610f},{y+1.470f,0,-.0185f,.0560f,.0570f},{y+1.512f,0,-.0165f,.0545f,.0560f},{y+1.514f,0,-.0165f,.0530f,.0545f},{y+1.490f,0,-.0170f,.0510f,.0525f}};loft(k,26);kindOf(v0,3);}else waist(W,B,T,me,y,L.a);if(!jk){Paint m(hex(0xa38d58),SKIN);{int v0=nV;LR bk[]={{y+1.000f,0,.1155f,.017f,.004f},{y+1.034f,0,.1160f,.017f,.004f}};loft(bk,10);kindOf(v0,5);}}}
-  if(!nearK()&&(L.extra&64)&&!(L.extra&1)&&!sit)limb(3,[&]{bag({-.226f,.765f,.105f});});
-  head(L,me,y+1.515f,.004f,true,girl?1.12f:1.f);}
-inline void gent(const Look&L,int me){Col A=hex(L.a),B=hex(L.b),sk=hex(L.skin);bool sit=L.extra&32,fk=L.extra&16,boy=isBoy(me);float y=sit?-.45f:0;const Face&F=FACES[me];
-  for(int e=-1;e<=1;e+=2)limb(sit?0:e<0?1:2,[&]{{Paint p(B,WOOL);auto cr=[](float a,float t){(void)a;return .020f*pfSin(t*7.5f+a*1.0f)*smooth(2.4f,5.f,t)+.012f*pfSin(a*2+t*5);};auto run=[&](const TB*q,int n){nearK()?sleeve(q,n,2,16,cr,false):tubeN(q,n,12);};
-      if(sit){TB q[]={{{e*.085f,.50f,-.06f},.092f},{{e*.105f,.515f,.18f},.080f},{{e*.115f,.505f,.38f},.067f},{{e*.115f,.44f,.43f},.063f},{{e*.115f,.25f,.42f},.056f},{{e*.115f,.09f,.42f},.053f}};run(q,6);}
-      else if(boy){TB q[]={{{e*.078f,.95f,-.004f},.089f},{{e*.090f,.80f,.002f},.088f},{{e*.092f,.62f,.006f},.080f},{{e*.092f,.50f,.008f},.074f}};run(q,4);Paint k(hex(0x1b1917),WOOL);TB s[]={{{e*.092f,.54f,.006f},.055f},{{e*.093f,.42f,.0f},.050f},{{e*.094f,.30f,-.010f},.052f},{{e*.095f,.08f,-.004f},.036f}};tube(s,10);}
-      else{TB q[]={{{e*.078f,.95f,-.004f},.089f},{{e*.090f,.80f,.002f},.088f},{{e*.092f,.62f,.006f},.073f},{{e*.092f,.48f,.008f},.063f},{{e*.094f,.28f,-.006f},.058f},{{e*.096f,.075f,-.002f},.058f}};run(q,6);}}shoe({e*(sit?.118f:.098f),0,sit?.445f:.010f},1,hex(0x17130f));});
-  LR fr_[]={{y+.52f,0,-.012f,.235f,.190f},{y+.74f,0,-.010f,.208f,.168f},{y+.94f,0,-.004f,.172f,.140f},{y+1.03f,0,0,.158f,.122f},{y+1.16f,0,.004f,.172f,.132f},{y+1.30f,0,.004f,.186f,.130f},{y+1.385f,0,-.004f,.184f,.106f},{y+1.446f,0,-.014f,.118f,.078f},{y+1.497f,0,-.018f,.071f,.070f}},
-     sc[]={{y+.79f,0,-.004f,.196f,.150f},{y+.90f,0,-.004f,.184f,.146f},{y+1.03f,0,0,.166f,.129f},{y+1.16f,0,.004f,.175f,.133f},{y+1.30f,0,.004f,.187f,.131f},{y+1.385f,0,-.004f,.185f,.106f},{y+1.446f,0,-.014f,.118f,.078f},{y+1.497f,0,-.018f,.071f,.070f}};
-  if(sit){sc[0]={y+.872f,0,-.004f,.180f,.144f};sc[1].y=y+.940f;}if(nearK()){fr_[8].rx=sc[7].rx=.0590f;fr_[8].rz=sc[7].rz=.0600f;}bool lng=fk&&!sit;Form C{lng?fr_:sc,lng?9:8};
-  {Paint p(A,WOOL);if(!nearK())loft(C.r,C.n,26,[&](float a,int j){return lng?(j<3?.030f*pfSin(a*8)*(3-j)/3:0):(j<2?.016f*pfSin(a*7):0);});
-    else{form(C,2,38,[&](float a,float t){float h=smooth(lng?3.f:2.f,0.f,t);return h*(lng?.030f*pfSin(a*8):.014f*pfSin(a*7))+.006f*pfSin(a*3+t*4.5f)*smooth(.2f,1.f,t)*smooth(6.f,4.f,t);},[&](float a,float t){return (1-.30f*smooth(.45f,.0f,abs_(pfSin(a)))*smooth(C.n-2.6f,C.n-4.f,t))*(t<.05f?.8f:1.f);},2);
-      Paint q(dim(A,.35f),WOOL);LR u[]={{C.r[0].y+.006f,0,C.r[0].cz,C.r[0].rx*.6f,C.r[0].rz*.6f},{C.r[0].y,0,C.r[0].cz,C.r[0].rx*.995f,C.r[0].rz*.995f}};loft(u,24);}}
-  if(!nearK()){Paint p(hex(0xece8dd),WOOL);LR c[]={{y+1.475f,0,-.006f,.058f,.060f},{y+1.512f,0,-.004f,.055f,.059f}};loft(c,16);}
-  else coat(C,L,me,y);
-  for(int e=-1;e<=1;e+=2){Paint p(A,WOOL);bool cane=e>0&&(L.extra&2);limb((sit||cane)?0:e<0?3:4,[&]{Pose_ h;const Hold hd=cane?GRIP:sit?INLAP:HANG;V3 far_{};auto cr=[](float a,float t){return (.026f*pfSin(t*6.5f+a)*smooth(4.f,6.f,t)+.018f*pfSin(a*3+t*3))*smooth(.5f,2.f,t);};
-        auto run=[&](TB*q,int n){if(nearK()){for(int i=0;i<n;i++){float k=smooth(0,4,(float)i);q[i].p.x-=e*.013f*k;q[i].r*=1-.09f*k;}sleeve(q,n,2,16,cr,true);h.at=q[n-1].p;h.d=norm(q[n-1].p-q[n-2].p);h.r=q[n-1].r;}else tubeN(q,n,12);};
-        if(sit){TB q[]={{{e*.092f,y+1.385f,-.010f},.026f},{{e*.118f,y+1.379f,-.010f},.038f},{{e*.146f,y+1.373f,-.009f},.056f},{{e*.172f,y+1.355f,-.007f},.061f},{{e*.194f,y+1.328f,-.004f},.062f},{{e*.226f,y+1.23f,.0f},.058f},{{e*.240f,y+1.12f,.02f},.053f},{{e*.225f,y+1.045f,.13f},.047f},{{e*.160f,y+1.045f,.27f},.037f}};run(q,9);far_={e*.135f,y+1.07f,.285f};}
-        else if(cane){TB q[]={{{e*.092f,y+1.385f,-.010f},.026f},{{e*.118f,y+1.379f,-.010f},.038f},{{e*.146f,y+1.373f,-.009f},.056f},{{e*.172f,y+1.355f,-.007f},.061f},{{e*.194f,y+1.328f,-.004f},.062f},{{e*.226f,y+1.23f,.0f},.058f},{{e*.246f,y+1.12f,.01f},.053f},{{e*.264f,y+1.03f,.09f},.046f},{{e*.255f,y+.985f,.185f},.037f}};run(q,9);far_={e*.248f,y+1.005f,.215f};V3 g=nearK()?grip(h,hd,e,1):V3{.248f,.965f,.222f};Paint c(hex(0x3b2718),PAINTWOOD);rod({g.x,.0f,g.z+.05f},g+V3{0,nearK()?.055f:0,nearK()?-.003f:0},.0085f,.011f,nearK()?10:6);if(nearK())gem(g+V3{0,.062f,-.003f},{.016f,.013f,.016f},hex(0xb9b4a6),10,7);}
-        else{TB q[]={{{e*.092f,y+1.385f,-.010f},.026f},{{e*.118f,y+1.379f,-.010f},.038f},{{e*.146f,y+1.373f,-.009f},.056f},{{e*.172f,y+1.355f,-.007f},.061f},{{e*.194f,y+1.328f,-.006f},.062f},{{e*.224f,y+1.23f,-.012f},.058f},{{e*.240f,y+1.11f,-.010f},.053f},{{e*.246f,y+.98f,.018f},.045f},{{e*.242f,y+.865f,.052f},.037f}};run(q,9);far_={e*.249f,y+.855f,.056f};}
-        if(!nearK())farHand(far_,sk);else hand(h,hd,e,sk,F.glove,1,hex(0xece8dd),true);});}
-  head(L,me,y+1.550f,-.004f,false,boy?1.16f:1.05f);}
-constexpr Look LOOKS[]={
- {0,0x2b2d3a,0xefe9dc,0xd9c79a,0x27304a,0xd8b09a,0x4a3020,4,0},{0,0xe8e2d3,0xefeadf,0xe3d6b2,0x9c4a4a,0xe2b799,0x7a5230,4,1},{0,0x2a2526,0x2f2a2c,0x25211f,0x4b2f3f,0xcfa68f,0x2a1c14,4,1},{0,0x6b5a48,0xf0ebe0,0xcdb98a,0x4a5d3c,0x7a5846,0x2a2019,4,64},
- {0,0x39424a,0x39424a,0xd9c79a,0x6e2f33,0xe0b294,0xa5895f,4,4|64},{0,0x4a3b52,0xe6d9c8,0xe3d6b2,0x4a3b52,0x86624f,0x2a2019,4,1|64},{0,0x8d8468,0xe9e2cf,0xefe6cf,0x5c6f7c,0xd6ad98,0x59351f,4,0},{0,0x7b8797,0xf2eee6,0xd6c294,0x2b2b30,0x6a4c3d,0x2a2019,4,1},
- {1,0x25262b,0x2a2b31,0xddcc9e,0x20242f,0xd1a792,0x3a271b,1,8},{1,0x4b443c,0x4b443c,0x27211e,0x1b1715,0xd8b09a,0x8b8378,2,2|8},{1,0x1f1f23,0x3b3b40,0x1d1b1b,0x101010,0xcaa28b,0x2a211b,2,16|8},{1,0x3a4048,0x3a4048,0x8b8069,0x2f2822,0x72523f,0x2a2019,3,0},
- {1,0x8a7f6b,0x8a7f6b,0xe0d0a4,0x5a2c2c,0xe0b294,0x6b4326,1,2},{1,0x26282c,0x55524b,0x57504a,0x1e1b19,0x785848,0x2a2019,3,2|8},{1,0x34302c,0x34302c,0xddcc9e,0x27304a,0xdcae90,0x5a3a24,1,0},
- {1,0x3a3f4a,0x3a3f4a,0x2b2b30,0x20242f,0xe0b294,0x5a3a24,5,0},{0,0xf0ebe1,0xf0ebe1,0xe8d9b0,0xb9788a,0xe4bb9f,0x8a5d36,4,0}, // a boy and a girl, drawn smaller
- {0,0x37414f,0xefe9dc,0xd9c79a,0x27304a,0xd8b09a,0x4a3020,4,32},{0,0x4d3c33,0xe9dfd0,0xe3d6b2,0x7a3b3b,0x745547,0x2a2019,4,32},{1,0x2c2d33,0x34353b,0xddcc9e,0x5a2c2c,0xd1a792,0x5a3a24,1,32|8},{1,0x4a4640,0x4a4640,0x2a2422,0x1b1715,0x755443,0x9a938a,2,32|8},
- {1,0x4a4438,0x4a4438,0x3a352c,0x5a2c2c,0x7a5745,0x2a2019,5,0},{0,0xe9e2d2,0xe9e2d2,0xe3d6b2,0x4a6a86,0x74533f,0x2a2019,4,0}}; // the last two: another boy and girl
+#include "geo.hpp"
+struct Look{u8 kind;}; // 0 a dress, 1 a suit
+constexpr Look LOOKS[]={{0},{0},{0},{0},{0},{0},{0},{0},{1},{1},{1},{1},{1},{1},{1},{1},{0},{0},{0},{1},{1},{1},{0}};
+constexpr int LBOY=15,LGIRL=16,LSIT=17,LBOY2=21,LGIRL2=22; inline bool isBoy(int l){return l==LBOY||l==LBOY2;} inline bool isGirl(int l){return l==LGIRL||l==LGIRL2;}
 constexpr int NLOOK=sizeof(LOOKS)/sizeof(Look); inline Range gBody[NLOOK][2];
-inline void peopleMeshes(){fr={};for(int l=0;l<2;l++){gSegK=l?1:2;for(int k=0;k<NLOOK;k++){int v0=nV;gBody[k][l].first=nI;LOOKS[k].kind?gent(LOOKS[k],k):lady(LOOKS[k],k);gBody[k][l].count=nI-gBody[k][l].first;for(int v=v0;v<nV;v++){float y=gV[v].p[1];gV[v].c[3]=(u8)clamp((.50f+.55f*min_(y,1.f))*gV[v].c[3],0,255);}}}gSegK=2;}
+#if defined(__clang__)&&__clang_major__>=19
+#pragma clang diagnostic ignored "-Wc23-extensions"
+#endif
+alignas(4) inline constexpr u8 FOLK[]={
+#embed "folk.bin"
+};
+inline void peopleMeshes(){fr={};const u8*p=FOLK;auto u16=[](const u8*q){return (int)(q[0]|q[1]<<8);};auto s16=[&](const u8*q){int x=u16(q);return x>32767?x-65536:x;};
+  for(int k=0;k<NLOOK;k++)for(int l=0;l<2;l++){int n=u16(p)|u16(p+2)<<16,m=u16(p+4)|u16(p+6)<<16;p+=8;gBody[k][l]={nI,m};if(nV+n>MAXV||nI+m>MAXI){gOverflow=true;return;}Vtx*v=gV+nV;const u8*nr=p+n*6,*c=nr+n*3,*u=c+n*4,*w=u+n*2,*lb=w+n*2,*kd=lb+n;
+    for(int a=0;a<3;a++){int x=0;for(int i=0;i<n;i++){x+=s16(p+(a*n+i)*2);v[i].p[a]=x*.0001f;v[i].n[a]=(signed char)nr[a*n+i];}}
+    for(int i=0;i<n;i++){for(int a=0;a<4;a++)v[i].c[a]=c[a*n+i];v[i].c[3]=(u8)(v[i].c[3]*min_(1.f,.72f+.35f*max_(v[i].p[1],0.f)));v[i].u=u16(u+i*2)/4000.f+8*lb[i];v[i].v=u16(w+i*2)/2000.f+16*(kd[i]&15);v[i].mat=(u8)(kd[i]>>4==0?WOOL:kd[i]>>4==1?SKIN:PAINTWOOD);}
+    p=kd+n;int x=0;for(int i=0;i<m;i++){u32 z=0;int s=0;do{z|=(u32)(*p&127)<<s;s+=7;}while(*p++&128);x+=z&1?-(int)((z+1)>>1):(int)(z>>1);gI[nI++]=(u32)(nV+x);}nV+=n;}}

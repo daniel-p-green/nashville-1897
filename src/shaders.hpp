@@ -7,9 +7,9 @@ layout(location=5) in vec4 iP; layout(location=6) in vec3 iS; layout(location=7)
 uniform mat4 uVP; uniform vec4 uObj; uniform vec4 uTime;
 out vec3 vW; out vec3 vN; out vec4 vC; out vec2 vUV; flat out int vM;
 void main(){ vec3 q=aP,m=aN; vM=int(aMat+.5); 
- if(vM==21||vM==22||(vM==3&&iC.a<.999&&aP.y<2.6)){ int L=int(floor(aUV.x/8.)); if(vM==3)L=0; bool go=iC.a>.001; float t=uTime.x,ph=go?t*5.15+iC.a*61.:0.; float s=go?sin(ph+((L==2||L==3)?3.14159:0.)):0.;
+ if(vM==21||vM==22||(vM==3&&iC.a<.999&&aP.y<2.6)){ int L=int(floor(aUV.x/8.)); float aw=1.; if(vM==3)L=0; if(L>7){ aw=float(L-(L>15?15:7))/9.; L=L>15?4:3; } bool go=iC.a>.001; float t=uTime.x,ph=go?t*5.15+iC.a*61.:0.; float s=go?sin(ph+((L==2||L==3)?3.14159:0.)):0.;
   if(L==1||L==2){ if(q.y<.50&&go){ float k=.80*max(0.,sin(ph+(L==2?3.14159:0.)-1.75)),c=cos(k),e=sin(k); vec2 r=vec2(q.y-.49,q.z); q.y=.49+r.x*c-r.y*e; q.z=r.y*c+r.x*e; m=vec3(m.x,m.y*c-m.z*e,m.z*c+m.y*e); } float a=.40*s,c=cos(a),e=sin(a); vec2 r=vec2(q.y-.93,q.z); q.y=.93+r.x*c+r.y*e; q.z=r.y*c-r.x*e; m=vec3(m.x,m.y*c+m.z*e,m.z*c-m.y*e); }
-  else if(L==3||L==4){ float a=.34*s+.05*sin(t*.9+iP.x),c=cos(a),e=sin(a); vec2 r=vec2(q.y-1.39,q.z); q.y=1.39+r.x*c+r.y*e; q.z=r.y*c-r.x*e; m=vec3(m.x,m.y*c+m.z*e,m.z*c-m.y*e); }
+  else if(L==3||L==4){ float a=aw*(.34*s+.05*sin(t*.9+iP.x)),c=cos(a),e=sin(a); vec2 r=vec2(q.y-1.39,q.z); q.y=1.39+r.x*c+r.y*e; q.z=r.y*c-r.x*e; m=vec3(m.x,m.y*c+m.z*e,m.z*c-m.y*e); }
   else if(L==5&&go){ float h=clamp(1.-q.y,0.,1.); q.z+=h*h*(q.z>0.?.10*abs(sin(ph)):-.05*abs(cos(ph))); q.x+=h*.035*sin(ph)*(.4+.6*smoothstep(-.2,.2,q.z)); }
   if(go){ q.y+=.014*cos(2.*ph)-.006; if(L!=1&&L!=2)q.x+=.012*sin(ph); q.z+=.03*max(q.y-.9,0.); } else { q.x+=.010*q.y*sin(t*.55+iP.x*3.+iP.z); q.z+=.008*q.y*sin(t*.43+iP.z*2.); } }
  vec3 p=q*iS; float c=cos(iP.w),s=sin(iP.w); p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+iP.xyz; vec3 n=m/iS; n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);
@@ -18,7 +18,7 @@ void main(){ vec3 q=aP,m=aN; vM=int(aMat+.5);
  if(vM==8&&aUV.x<4.){ float u=clamp(aUV.x-2.,0.,1.); float a=u*(aUV.x<4.?.55:.12); float ph=uTime.x*3.4-u*7.+p.x*.3; p+=vec3(.4*sin(ph*.7),.25*sin(ph*1.1+1.),sin(ph))*a; n=normalize(n+vec3(0,.0,0)+vec3(.55*cos(ph),.2*cos(ph*1.1),0.)*u); }
  if(vM==8&&aUV.x>5.5){ float u=aUV.x-6.; float ph=uTime.x*5.-u*4.+iP.x+p.x+p.z; p+=vec3(.0,.10*sin(ph*1.2),.16*sin(ph))*u; }
  if((vM==5||vM==19)&&iS.y>0.&&uTime.w>.5){ float h=clamp(aP.y,0.,vM==19?3.:1.4); float w=sin(uTime.x*1.7+p.x*.6+p.z*.4)+.5*sin(uTime.x*3.1+p.z*1.3); p.xz+=vec2(.014,.009)*w*h; if(vM==19)p.y+=.012*sin(uTime.x*4.3+p.x*5.+p.z*3.); }
- vW=p; vN=n; vC=aC*vec4(iC.rgb,1.); vC.a=(vM==21||vM==22)?aC.a:(vM==3&&iC.a<.999)?.9:aC.a*iC.a; vUV=aUV; gl_Position=uVP*vec4(p,1.); }
+ vW=p; vN=n; vC=aC*vec4(iC.rgb,1.); vC.a=(vM==21||vM==22)?aC.a:(vM==3&&iC.a<.999)?.9:aC.a*iC.a; vUV=aUV; if((vM==21||vM==22)&&aUV.x<48.||aUV.x>=64.&&vM==21)vUV.x=mod(aUV.x,8.); gl_Position=uVP*vec4(p,1.); }
 )";
 static const char FS_DEPTH[]=R"(
 in vec3 vW; in vec3 vN; in vec4 vC; in vec2 vUV; flat in int vM; out vec4 o; uniform sampler2DArray uAlb;

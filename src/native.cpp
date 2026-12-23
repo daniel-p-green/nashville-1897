@@ -95,6 +95,7 @@ int main(int n,char**a){std::string cmd=n>1?a[1]:"walk";
   SDL_Window*w=SDL_CreateWindow("Nashville 1897 - shoreline (reconstruction)",1280,800,SDL_WINDOW_OPENGL|SDL_WINDOW_HIGH_PIXEL_DENSITY|(win?SDL_WINDOW_RESIZABLE:SDL_WINDOW_HIDDEN));SDL_GLContext g=SDL_GL_CreateContext(w);if(!g){fprintf(stderr,"%s\n",SDL_GetError());return 1;}
   if(const char*l=getenv("LEVEL"))setLevel(atoi(l),16384);if(appInit(6)<0||appInit(7)<0)return 4;
   if(cmd=="pack"){packScans(a[2],a[3]);return 0;} if(!getenv("PAINTED"))loadScans("web/scans");
+  if(const char*l=getenv("LINEUP")){float x=0,z=0;int f=0,m=NLOOK;sscanf(l,"%f,%f,%d,%d",&x,&z,&f,&m);nSoul=0;for(int k=0;k<m;k++)gSoul[nSoul++]={x+(k-(m-1)*.5f)*.95f,z,PI,isBoy(f+k)?.78f:isGirl(f+k)?.72f:LOOKS[f+k].kind?1.f:.955f,0,0,1,-1,(u8)(f+k),235};} // LINEUP=x,z[,first,count]: only these figures, in a row, facing north, towards the sun
   if(cmd=="shot"){ // shot out W H [x y z yaw pitch [tanX tanY shift roll]] [t=seconds]
     int W=atoi(a[3]),H=atoi(a[4]);setTime(6);if(n>=10){setMode(4);setPose(atof(a[5]),atof(a[6]),atof(a[7]),atof(a[8]),atof(a[9]));}if(n>=14)setLens(atof(a[10]),atof(a[11]),atof(a[12]),atof(a[13]));save(a[2],grab(W,H),W,H);printf("%s %dx%d draws %g tris %g gpu %.0f MB\n",a[2],W,H,get(9),get(10),gpuBytes/1e6);}
   if(cmd=="tour"){ // tour LIST OUTDIR W H : each line = name, map px of the eye, map px looked at, eye height, pitch, half-width tangent
