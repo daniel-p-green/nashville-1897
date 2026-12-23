@@ -24,7 +24,7 @@ Add `?stop=parthenon` (or any id in `web/places.js`) to start at a stop. Three s
 
 ## Build and test
 
-Needs Homebrew `llvm`, `lld` and `sdl3`, and Node. Nothing is downloaded.
+Needs Homebrew `llvm`, `lld` and `sdl3`, and Node. The build downloads nothing.
 
 | Command | Does |
 |---|---|
@@ -43,16 +43,24 @@ High is the starting level (Standard on phones and small windows). If a level th
 
 | | drawn at (1440 x 900 window, 2x screen) | shadow maps near / far | edge smoothing | graphics memory, about |
 |---|---|---|---|---|
-| Low | 1440 x 900 | 1024 / 2048 | 2x | 320 MB |
-| Standard | 2160 x 1350 | 2048 / 2048 | 4x | 460 MB |
-| High | 2880 x 1800 | 2048 / 4096 | 4x | 620 MB |
-| Film | 4320 x 2700 | 4096 / 8192 | 4x | 1,340 MB |
+| Low | 1440 x 900 | 1024 / 2048 | 2x | 355 MB |
+| Standard | 2160 x 1350 | 2048 / 2048 | 4x | 490 MB |
+| High | 2880 x 1800 | 2048 / 4096 | 4x | 655 MB |
+| Film | 4320 x 2700 | 4096 / 8192 | 4x | 1,375 MB |
 
 Memory is the page's own count of what it asked for, because browsers do not report the real figure. Levels are the `LEVEL` table in `src/app.cpp`. `LEVEL=3 ./out/shoreline shot ...` takes stills at a level.
 
 `./out/shoreline profile 2880 1800 72.6 25.6 0.35` prints the milliseconds spent in each drawing pass from a map position and heading.
 
 After any change to the shapes, run `./out/shoreline bake web/ao.bin` (about 25 seconds). The baked light carries the world's fingerprint and is ignored if it no longer matches.
+
+## Surfaces
+
+Every surface is first painted by the engine at start-up (`src/paint.hpp`). Eight are then replaced by, or mixed with, photographed ones from `web/scans`: plaster, gravel, lawn, bark, wool, linen, beaded boards and deck planks. If a file is missing, the painted surface stays.
+
+The photographs come from [Poly Haven](https://polyhaven.com) under CC0 1.0: `white_stucco`, `gravel_floor_02`, `leafy_grass`, `bark_brown_02`, `caban`, `rough_linen`, `white_planks_clean` and `weathered_planks`. They are modern materials used for texture. They are not evidence of what the 1897 surfaces looked like; the colours are still the ones in the ledger.
+
+`./out/shoreline pack ORIGINALS web/scans` makes the packed files (needs `ffmpeg`). It evens out blotches so tiling does not show and keeps the average colour of the painted surface. `PAINTED=1 ./out/shoreline shot ...` takes a still without them.
 
 ## Where things are
 
@@ -70,4 +78,4 @@ Read the ledger, then `make test`. The next jobs, in order: the pediment sculptu
 
 Work happens on a branch and reaches `main` through a pull request. Before opening one, run `make test`, and the browser checks if the page or the drawing changed. A pull request says what changed, what was checked, what is documented and what is guessed, and shows a still when the picture changed.
 
-The repository holds code, notes and rendered stills only. Research scans and 1897 photographs stay on the computer that has them; with the `Research` folder beside this one, `tools/refs.sh` makes the copies the page uses. Without them everything runs except the photographs and comparisons.
+The repository holds code, notes, rendered stills and the packed CC0 surfaces. Research scans and 1897 photographs stay on the computer that has them; with the `Research` folder beside this one, `tools/refs.sh` makes the copies the page uses. Without them everything runs except the photographs and comparisons.

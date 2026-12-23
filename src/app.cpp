@@ -119,6 +119,11 @@ EXPORT(appInit) int appInit(int part){if(part<6){buildPart(part);return gOverflo
   tAlb=gpuArray(TEXN,NSURF);tNrm=gpuArray(TEXN,NSURF);gpuUse(pPaint);gpuState(0,0);for(int l=0;l<NSURF;l++){gpuLayer(tAlb,l,TEXN);gpuUse(pPaint);U4(pPaint,"uP",(float)l,(float)TEXN,0,0);gpuDraw(mSky,0,6,iAll,0,1);}gpuMips(tAlb);
   for(int l=0;l<NSURF;l++){gpuLayer(tNrm,l,TEXN);gpuBind(7,tAlb);U4(pPaint,"uP",(float)l,(float)TEXN,1,0);gpuDraw(mSky,0,6,iAll,0,1);}gpuMips(tNrm);
   tSkyMap=gpuTarget(SKYW,1024,2);gpuPass(tSkyMap,SKYW,1024,0,0,0);gpuUse(pSkyGen);U4(pSkyGen,"uSun",SUN.x,SUN.y,SUN.z,1);gpuState(0,0);gpuDraw(mSky,0,6,iAll,0,1);gpuMips(tSkyMap);return 1;}
+// photographed surfaces: one picture each, three squares high (colour; slope x, slope y, roughness; height, crevice), made by `shoreline pack`
+static u8 scanBuf[TEXN*TEXN*12]; EXPORT(scanPtr) u8* scanPtr(){return scanBuf;}
+EXPORT(scanLayer) void scanLayer(int l){if(l<0||l>=NSURF)return;static u8 t[TEXN*TEXN*4];constexpr int N=TEXN*TEXN;const u8*a=scanBuf,*b=a+N*4,*c=b+N*4;
+  for(int i=0;i<N;i++){t[i*4]=a[i*4];t[i*4+1]=a[i*4+1];t[i*4+2]=a[i*4+2];t[i*4+3]=c[i*4];}gpuLayerWrite(tAlb,l,TEXN,t);for(int i=0;i<N;i++){t[i*4]=b[i*4];t[i*4+1]=b[i*4+1];t[i*4+2]=b[i*4+2];t[i*4+3]=c[i*4+1];}gpuLayerWrite(tNrm,l,TEXN,t);}
+EXPORT(scanDone) void scanDone(){gpuMips(tAlb);gpuMips(tNrm);}
 EXPORT(aoCount) int aoCount(){return nBaked;}
 static u8 aoBuf[MAXV]; EXPORT(aoPtr) u8* aoPtr(){return aoBuf;}
 EXPORT(aoApply) int aoApply(int n,u32 h){if(n!=nBaked||h!=meshHash())return 0;for(int i=0;i<n;i++)gV[i].c[3]=aoBuf[i];return 1;}

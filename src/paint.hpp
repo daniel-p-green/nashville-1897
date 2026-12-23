@@ -1,7 +1,7 @@
 // Surfaces the engine paints for itself at start-up: colour+height, then normal+roughness+cavity, one layer per material.
-// Nothing is photographed or downloaded. Each layer tiles; the scale it is laid at is in FS_WORLD.
+// Photographed surfaces (web/scans, CC0 from Poly Haven) are then laid over some of these; without them the painted ones stand. Each layer tiles; the scale it is laid at is in FS_WORLD.
 #pragma once
-enum Surf{S_PLASTER,S_GRAVEL,S_LAWN,S_BARK,S_BOARD,S_SHINGLE,S_ROCK,S_SOIL,S_WOOL,S_HEDGE,S_TWIG,S_SPRAY,NSURF};
+enum Surf{S_PLASTER,S_GRAVEL,S_LAWN,S_BARK,S_BOARD,S_SHINGLE,S_ROCK,S_SOIL,S_WOOL,S_HEDGE,S_TWIG,S_SPRAY,S_LINEN,S_BEAD,S_DECK,NSURF};
 #define PAINT_LIB R"(
 in vec2 vQ; out vec4 o; uniform vec4 uP;
 float hh(ivec2 p){ uvec2 q=uvec2(p+ivec2(70000))*uvec2(1597334673u,3812015801u); uint n=(q.x^q.y)*1597334673u; n^=n>>15; n*=2246822519u; n^=n>>13; return float(n)*(1./4294967295.); }
@@ -37,7 +37,7 @@ vec4 surf(int L,vec2 u){ vec3 c=vec3(1.); float h=.5;
  else if(L==3){ // furrowed bark: x round the trunk, y up it
   vec2 w=u+vec2(.035*(fb(u,4,1)-.5)+.02*(n2(u,9,2)-.5),0.); vec2 p=w*vec2(1.,.28); float a=9.,b=9.,id=0.; ivec2 K=ivec2(9,3); vec2 q=w*vec2(K); ivec2 i=ivec2(floor(q)); for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){ ivec2 g=i+ivec2(x,y); ivec2 m=ivec2(((g.x%K.x)+K.x)%K.x,((g.y%K.y)+K.y)%K.y); vec2 d=vec2(g)+vec2(hh(m),hh(m+37))-q; d.y*=.55; float l=length(d); if(l<a){ b=a; a=l; id=hh(m+91); } else if(l<b)b=l; } float rd=smoothstep(.0,.34,b-a); float fi=nx(w,60,10,5)*.6+nx(w,130,22,6)*.4; h=.12+.62*rd+.24*fi*rd; c=mix(vec3(.125,.098,.074),vec3(.43,.375,.31),rd*(.55+.45*fi))*mix(.82,1.12,id); c=mix(c,vec3(.33,.36,.26),smoothstep(.62,.80,fb(u,5,8))*.42*rd); }
  else if(L==4){ // planed board: x across the grain
-  float r=nx(u+vec2(.03*fb(u,3,1),0.),3,70,2),s=nx(u,8,210,3); vec2 kn=u*vec2(3.,2.); float gr=.5+.5*sin((u.y*30.+3.*fb(u,3,4))*6.283); h=.5+.22*(r-.5)+.16*(s-.5)+.10*(gr-.5); c=vec3(.93,.915,.89)*(1.+.24*(r-.5)+.20*(s-.5)); float f=smoothstep(.66,.82,fb(u*vec2(1.,1.),7,9))*smoothstep(.45,.7,s); c=mix(c,c*vec3(.72,.64,.55),f*.55); h-=.12*f; }
+  float r=nx(u+vec2(.03*fb(u,3,1),0.),3,70,2),s=nx(u,8,210,3); vec2 kn=u*vec2(3.,2.); float gr=.5+.5*sin((u.y*30.+3.*fb(u,3,4))*6.283); h=.5+.22*(r-.5)+.16*(s-.5)+.03*(gr-.5); c=vec3(.93,.915,.89)*(1.+.24*(r-.5)+.20*(s-.5)); float f=smoothstep(.66,.82,fb(u*vec2(1.,1.),7,9))*smoothstep(.45,.7,s); c=mix(c,c*vec3(.72,.64,.55),f*.55); h-=.12*f; }
  else if(L==5){ // split shingles, eight courses to the tile
   float row=floor(u.y*8.),fy=fract(u.y*8.); int ro=int(row); float x=u.x*14.+hh(ivec2(ro,3))*7.; float ix=floor(x),fx=fract(x); float id=hh(ivec2(int(mod(ix,14.)),ro)); float gap=smoothstep(.0,.05,fx)*smoothstep(1.,.95,fx); float bt=smoothstep(.0,.06+.05*id,fy); float gr=nx(u,180,10,5); h=(.25+.55*(1.-fy)+.10*id)*gap*bt+.08*gr; c=mix(vec3(.62,.60,.57),vec3(1.,.97,.92),id)*(.80+.32*gr)*mix(.34,1.,gap)*mix(.40,1.,bt); }
  else if(L==6){ // broken rock face
@@ -52,10 +52,10 @@ vec4 surf(int L,vec2 u){ vec3 c=vec3(1.); float h=.5;
 )"
 static const char FS_PAINT[]=PAINT_LIB R"(
 uniform sampler2DArray uAlb;
-void main(){ vec2 u=vQ*.5+.5; int L=int(uP.x+.5); float e=1./uP.y;
+void main(){ vec2 u=vQ*.5+.5; int L=int(uP.x+.5); if(L==12)L=8; else if(L>12)L=4; int A=int(uP.x+.5); float e=1./uP.y;
  if(uP.z<.5){ if(L>=10)o=twig(u,L==11).c; else { vec4 s=surf(L,u); o=vec4(sqrt(clamp(s.rgb,0.,1.)),s.a); } if(L>=10)o.rgb=sqrt(o.rgb); return; }
  if(L>=10){ Card k=twig(u,L==11); o=vec4(k.n.xy*.5+.5,k.r,1.); return; }
- #define H(x,y) texture(uAlb,vec3(u+vec2(x,y)*e,float(L))).a
+ #define H(x,y) texture(uAlb,vec3(u+vec2(x,y)*e,float(A))).a
  float amp=L==0?3.4:L==1?6.5:L==2?6.:L==3?7.:L==4?2.6:L==5?5.:L==6?9.:L==7?6.:L==8?2.4:6.; float hx=(H(1.,0.)-H(-1.,0.))*.7+(H(2.,0.)-H(-2.,0.))*.3,hy=(H(0.,1.)-H(0.,-1.))*.7+(H(0.,2.)-H(0.,-2.))*.3; vec3 n=normalize(vec3(-hx*amp,-hy*amp,1.));
  float c=H(0.,0.),av=0.; for(int i=0;i<16;i++){ float a=float(i)*2.4,r=1.5+float(i)*1.3; av+=max(H(cos(a)*r,sin(a)*r)-c,0.); } float cav=clamp(1.-av*.16*amp*.35,0.,1.);
  float ro=L==0?.86-.16*c:L==1?.93-.10*c:L==2?.66-.10*c:L==3?.95:L==4?.72-.12*c:L==5?.86:L==6?.90:L==7?.97:L==8?.90:.62; o=vec4(n.xy*.5+.5,ro,cav); }

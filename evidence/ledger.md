@@ -49,6 +49,10 @@ S39 was very probably taken from the Giant See-saw: the solved camera is 50 m up
 
 Tree, bench, lamp and flower-bed positions; young evergreens beyond the few seen by the Parthenon; ticket stands, banners, barrels and pennants along Vanity Fair; paint colours except where a text names one; time of day outside S36; all interiors (doors are closed). These are marked `INFER` in the source where they are placed.
 
+## Photographed surfaces
+
+Gravel, lawn, bark, cloth, plaster and board textures are modern CC0 photographs from Poly Haven, listed in the README. They stand in for materials the 1897 pictures are too coarse to show: the size of the gravel, the weave of the cloth and the finish of the staff are all `INFER`. Beaded boarding under the pavilion roofs and plank decking on their floors are also `INFER`.
+
 ## The visitors
 
 About 1,600 modelled figures stroll, talk, queue and sit. What the photographs support: women in white or light shirtwaists with full sleeves, long skirts, trimmed straw hats and black parasols; men in dark suits with boaters, soft hats and canes; a boy in a dark suit and cap; a queue at the gabled ticket booths (plates R42 and R46).
