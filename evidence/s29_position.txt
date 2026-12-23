@@ -1,0 +1,6 @@
+pyramid only: rms 2.3px, camera X -67.2 Y 1.6 Z -260.1 = M01 px (571,290), yaw 131.0 pitch -5.3 f 3729 cx 1145; dome x 1961 vs 2158 (-197px = -7.8 m); worst pyramid residual 5px
+pyramid + dome: rms 6.0px, camera X -9.0 Y 9.6 Z -185.4 = M01 px (634,371), yaw 137.2 pitch -16.9 f 1633 cx 1095; dome x 2155 vs 2158 (-3px = -0.1 m); worst pyramid residual 12px
+bank, pyramid only (-42,-248): rms 6.2px X -44.6 Y 8.9 Z -246.4 yaw 134.3 f 2990 cx 849 dome -124px; pyramid x residuals [-11.0, -6.0, -3.0, -3.0, -0.0, 1.0, 4.0, 12.0, -3.0, 5.0, 4.0]
+bank, pyramid only (-34,-247): rms 8.5px X -37.5 Y 12.7 Z -244.9 yaw 136.0 f 2745 cx 729 dome -94px; pyramid x residuals [-15.0, -8.0, -5.0, -4.0, -1.0, 2.0, 5.0, 16.0, -3.0, 8.0, 5.0]
+bank, pyramid + dome (-42,-248): rms 16.0px X -36.4 Y 9.7 Z -248.3 yaw 142.1 f 2687 cx 385 dome -35px; pyramid x residuals [-11.0, -16.0, -11.0, -7.0, -1.0, 5.0, 12.0, 22.0, -14.0, 27.0, 29.0]
+bank, pyramid + dome (-34,-247): rms 14.6px X -31.5 Y 12.4 Z -246.1 yaw 140.9 f 2551 cx 447 dome -26px; pyramid x residuals [-15.0, -16.0, -11.0, -7.0, -1.0, 4.0, 11.0, 24.0, -12.0, 24.0, 25.0]

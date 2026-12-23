@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lake Watauga, Nashville, 1897 (reconstruction)</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="A walkable reconstruction of the shore of Lake Watauga at the Tennessee Centennial Exposition. Arrow keys or W A S D to walk, drag to look around."></canvas>
+<div id="photo" hidden><img alt="The left half of the 1897 stereograph this view was matched to" draggable="false"><div id="edge" role="slider" tabindex="0" aria-label="Photograph and reconstruction divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div>
+<div id="veil"></div>
+<div id="stick" hidden><i></i></div>
+<header id="label"><b>Lake Watauga, Nashville, 1897</b><span>A reconstruction</span></header>
+<p id="hint" role="status"></p>
+<nav id="bar">
+  <button id="boat" hidden></button>
+  <button id="home" title="Key R">Photograph’s spot</button>
+  <button id="compare" title="Key C" aria-pressed="false" hidden>Compare photograph</button>
+</nav>
+<div id="load" role="status"><div><b>Lake Watauga, Nashville, 1897</b><p id="msg">Building the shoreline…</p><div id="prog"><i></i></div><button id="retry" hidden>Try again</button></div></div>
+<script src="shell.js"></script>
+</body>
+</html>
