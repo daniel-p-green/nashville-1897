@@ -97,6 +97,19 @@ Everything else about them is `INFER`: how many there are, where they walk, the 
 
 The flower and shrub borders along the walks are also `INFER` beyond the lakeside ones visible in R42.
 
+## Sound
+
+Everything heard is made by the program (`src/sound.hpp`, `src/march.hpp`). There are no recordings, and nobody knows what an afternoon here sounded like.
+
+| Sound | What the sources say | `INFER` |
+|---|---|---|
+| Band | A band stand in the plan (M01) and the accounts (US report, p. 252); two still standing afterwards (p. 247); music "down by the Rialto" in the evening (Official Guide, p. 71). Bands engaged included Bellstedt-Ballenberg, Innes, Victor Herbert's Twenty-second Regiment Band and Conterno | The music. Two marches written for this model in 2026 in the general manner of the period. They are not period pieces, and no tune played at the fair is imitated. No players are drawn, so the band never sounds close |
+| Fountains, falling water at the entrance wheel | Fountains in the accounts (US report, p. 255) and the guide (pp. 68, 79); the wheel and its fall (guide, pp. 18-21) | How loud, and their pitch |
+| Gondola | Gondolas on the lake with gondoliers (guide, p. 10) | The oar's rhythm and creak |
+| Visitors | Crowds are in the photographs | The murmur. It is random vowels, with no words in any language, and gets louder with the figures near you |
+| Footsteps | Gravel walks, lawns, steps and bridges as drawn | Which surface is wood or stone, where the drawing does not settle it. The Rialto deck is taken as planks |
+| Birds, wind, leaves, lake edge, flags | Trees, lake and flags are in the photographs; no source describes these sounds outdoors | All of it, including which birds: cardinal, mockingbird, Carolina wren, robin, house sparrow, mourning dove |
+
 ## Handling the history
 
 The Negro Building keeps its official name, with a note that the exposition placed Black exhibitors apart a year after *Plessy v. Ferguson*, and names what they showed. The 1897 guide describes the Old Plantation and the Chinese Village in racist terms; that language is not repeated and the attractions are not played for charm. S16, S36, S29 and the other photographs are Library of Congress items; M03 is an 1896 proposal, not a record of what was built, and was not used for positions.

@@ -17,6 +17,7 @@ Then go to http://127.0.0.1:8197/. If the port is busy it is probably already ru
 | M | map; choose any of 20 stops |
 | P | picture quality: Low, Standard, High or Film, with what it is running on |
 | E | read about the nearest place |
+| V | sound on or off; it starts with your first click, and the browser remembers the choice |
 | R | back to the last stop |
 | Esc | close |
 

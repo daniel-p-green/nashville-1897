@@ -86,3 +86,4 @@ body.reading #tools{right:calc(min(400px,100vw) + 18px)}
 body.reading #picture{display:none}
 @media (max-width:760px){#pic{font-size:13px;padding:4px}#picture{right:0;left:0;bottom:0;width:100%;max-height:82vh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}#levels label{padding:11px 8px}}
 @media (max-height:480px){#picture{max-height:100vh;bottom:0}}
+#sound{font-size:14px;padding:6px 8px;min-height:40px}#sound b{font-weight:600}@media (max-width:760px){#sound{font-size:13px;padding:4px}}
