@@ -130,8 +130,9 @@ inline int events(float dt){int n=0;auto ev=[&](int type,float gain,float pan,fl
   clock_+=dt;float d=walked-lastW;lastW=walked;if(d<0||d>1)d=0;if(dt>0)pace+=(d/dt-pace)*min_(1.f,dt*9);
   if(mode==0&&pace>.12f){float hurry=smooth(1.9f,3.8f,pace),stride=mix(.70f,1.22f,hurry);if(acc<0)acc=stride*.6f;acc+=d;if(acc>=stride){acc-=stride;foot_^=1;stepsMade++;int on=underfoot(cam.x,cam.z);ev(on+(hurry>.5f?10:0),HEARD[on]*(.66f+.24f*hurry)*wr.r(.82f,1.12f),foot_?.09f:-.09f,16000,.10f,wr.r(.95f,1.05f));}}
   else if(acc>=0){if(acc>.28f&&mode==0){stepsMade++;int on=underfoot(cam.x,cam.z);ev(on,HEARD[on]*.36f*wr.r(.8f,1.1f),foot_?-.09f:.09f,9000,.10f,wr.r(.94f,1.02f));}acc=-1;}
-  // people walking close by put a foot down when their drawn legs do
-  if(lastG>=0&&gT>lastG&&gT-lastG<.2f)for(int i=0;i<nFolk&&n<4;i++){const Inst&p=gFolk[i];if(!p.c[3])continue;float a=p.x-cam.x,b=p.z-cam.z,q=a*a+b*b;if(q>110)continue;float o=p.c[3]/255.f*61;if(floor_((lastG*5.15f+o)/PI-.5f)==floor_((gT*5.15f+o)/PI-.5f))continue;float l=sqrt_(q);int on=underfoot(p.x,p.z);ev(on,HEARD[on]*.36f/(1+l*.45f)*wr.r(.7f,1.1f),side(p.x,p.z),clamp(8200-560*l,2200,8000),.08f,wr.r(.92f,1.1f));}
+  // the three people walking nearest put a foot down when their drawn legs do
+  int near_[3]={-1,-1,-1};float nd[3]={110,110,110};if(lastG>=0&&gT>lastG&&gT-lastG<.2f)for(int i=0;i<nFolk;i++){if(!gFolk[i].c[3])continue;float a=gFolk[i].x-cam.x,b=gFolk[i].z-cam.z,q=a*a+b*b;if(q>=nd[2])continue;int k=2;for(;k&&q<nd[k-1];k--){nd[k]=nd[k-1];near_[k]=near_[k-1];}nd[k]=q;near_[k]=i;}
+  for(int j=0;j<3;j++){if(near_[j]<0)continue;const Inst&p=gFolk[near_[j]];float q=nd[j];float o=p.c[3]/255.f*61;if(floor_((lastG*5.15f+o)/PI-.5f)==floor_((gT*5.15f+o)/PI-.5f))continue;float l=sqrt_(q);int on=underfoot(p.x,p.z);ev(on,HEARD[on]*.36f/(1+l*.45f)*wr.r(.7f,1.1f),side(p.x,p.z),clamp(8200-560*l,2200,8000),.08f,wr.r(.92f,1.1f));}
   lastG=gT;
   if((birdIn-=dt)<0){birdIn=wr.r(2.5f,1)*wr.r(1.6f,5.5f)+1.2f;int seen=0;V3 at_{};for(int k=TREE0;k<=TREE2;k++){const Inst*q=gInst+gProto[k].inst0;for(int i=0;i<gProto[k].count;i++){float a=q[i].x-cam.x,b=q[i].z-cam.z,l=a*a+b*b;if(l<100||l>75*75)continue;if(wr.f()*++seen<1)at_={q[i].x,q[i].sx*7,q[i].z};}}
     if(seen){float l=len(at_-V3{cam.x,cam.y-1.5f,cam.z});ev(4,5.2f/(l+7),side(at_.x,at_.z),clamp(9500-75*l,3200,9500),.12f+.006f*l,wr.r(.96f,1.04f));}else birdIn=4;}
@@ -148,4 +149,5 @@ EXPORT(soundTick) int soundTick(float dt){return snd::events(dt);}
 EXPORT(soundEvents) float* soundEvents(){return snd::evOut;}
 EXPORT(soundPrep) int soundPrep(int tris){return snd::footBuild(tris);}
 EXPORT(underfoot) int underfoot(float x,float z){return snd::underfoot(x,z);}
+EXPORT(soundWalked) void soundWalked(float metres){walked+=metres;} // for a recorded walk, where the camera is placed and not walked
 EXPORT(soundSteps) int soundSteps(){return snd::stepsMade;}

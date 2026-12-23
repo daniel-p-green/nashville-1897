@@ -32,6 +32,7 @@ Needs Homebrew `llvm`, `lld` and `sdl3`, and Node. The build downloads nothing.
 | `make` | builds the native program, the baked light (about 25 s) and the browser module |
 | `make test` | movement and whole-site tests |
 | `node tests/browser.mjs CHROMIUM OUTDIR walk` | the real page in a Chromium you already have; also `compare`, `shapes`, `picture`, `speed`. Set `PORT` to test another copy's server |
+| `node tools/soundcheck.mjs`; `node tools/soundwalk.mjs CHROMIUM [OUTDIR]` or `... CHROMIUM --route route.csv OUT.wav` | writes each sound, a 38 s walk, or the sound of a recorded walk as WAV files, with their levels |
 | `node tools/mapcheck.mjs` | site plan against the second map and printed dimensions |
 | `tools/pairs.sh OUTDIR` | the three photographs beside the same views |
 | `./out/shoreline tour LIST OUTDIR 1920 1080` | stills; `node tools/tourlist.mjs` prints a list of the stops |

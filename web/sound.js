@@ -59,5 +59,5 @@ for(const n of['pointerup','click','keydown','touchend'])addEventListener(n,gest
 document.addEventListener('visibilitychange',()=>{last=0;settle();});addEventListener('pagehide',()=>{if(E)E.ctx.suspend().catch(()=>{});awake=false;});addEventListener('pageshow',()=>{last=0;settle();});
 paint();
 // hold(true) keeps it silent for as long as a page needs (an opening film, say); state() is for the tests
-window.__sound={Engine,hold(on){held=!!on;settle();},state(){let p=0;if(meter){const a=new Float32Array(2048);meter.getFloatTimeDomainData(a);for(const v of a)p=Math.max(p,Math.abs(v));}return{want,made:!!E,awake,ctx:E?E.ctx.state:'none',peak:p,cost:frames?sum/frames:0,worst:peak,frames,...(E?{ahead:E.ready?E.ahead():0,stock:E.stock(),...E.stat}:{})};}};
+window.__sound={Engine,hold(on){held=!!on;settle();},state(){let p=0,r=0;if(meter&&E.ctx.state==='running'){const a=new Float32Array(2048);meter.getFloatTimeDomainData(a);for(const v of a){p=Math.max(p,Math.abs(v));r+=v*v/2048;}}return{want,made:!!E,places:E&&E.ready?Object.fromEntries(['wind','','leaves','','murmur','','','lake','fountain','fall','flags','band'].map((n,i)=>[n,E.mix()[i*4]]).filter(a=>a[0])):null,awake,ctx:E?E.ctx.state:'none',peak:p,level:Math.sqrt(r),cost:frames?sum/frames:0,worst:peak,frames,...(E?{ahead:E.ready?E.ahead():0,stock:E.stock(),...E.stat}:{})};}};
 })();
