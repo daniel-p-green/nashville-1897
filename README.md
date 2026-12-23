@@ -28,7 +28,7 @@ Needs Homebrew `llvm`, `lld` and `sdl3`, and Node. The build downloads nothing.
 
 | Command | Does |
 |---|---|
-| `make` | builds the native program, the baked light (about 25 s) and the browser module |
+| `make` | builds the native program, the baked light (about 40 s) and the browser module |
 | `make test` | movement and whole-site tests |
 | `node tests/browser.mjs CHROMIUM OUTDIR walk` | the real page in a Chromium you already have; also `compare`, `shapes`, `picture`, `speed`. Set `PORT` to test another copy's server |
 | `node tools/mapcheck.mjs` | site plan against the second map and printed dimensions |
@@ -52,7 +52,7 @@ Memory is the page's own count of what it asked for, because browsers do not rep
 
 `./out/shoreline profile 2880 1800 72.6 25.6 0.35` prints the milliseconds spent in each drawing pass from a map position and heading.
 
-After any change to the shapes, run `./out/shoreline bake web/ao.bin` (about 25 seconds). The baked light carries the world's fingerprint and is ignored if it no longer matches.
+After any change to the shapes, run `./out/shoreline bake web/ao.bin` (about 40 seconds). It works out, for each corner of every building, how much sky it sees and how much light the sunlit gravel, grass and walls around it throw back, with their colour, over two bounces. The sun does not move, so none of this costs time while walking. Trees and visitors are not part of the bake. The baked light carries the world's fingerprint and is ignored if it no longer matches.
 
 ## Surfaces
 
@@ -72,7 +72,7 @@ The photographs come from [Poly Haven](https://polyhaven.com) under CC0 1.0: `wh
 
 ## Picking it up again
 
-Read the ledger, then `make test`. The next jobs, in order: bounced light; the 40 plan-only buildings, starting with Vanity Fair; the Knights of Pythias conflict in S29; interiors.
+Read the ledger, then `make test`. The next jobs, in order: the 40 plan-only buildings, starting with Vanity Fair; the Knights of Pythias conflict in S29; interiors.
 
 ## How changes land
 
