@@ -1,13 +1,14 @@
 // One world, one camera model: the walk, the matched stills and the film rehearsal all go through here.
 #include "build.hpp"
 #include "shaders.hpp"
+constexpr int TEXN=1024,SKYW=4096;
 struct Pose{float x,y,z,yaw,pitch;};
 constexpr Pose S36{CAMX,CAMY,CAMZ,CAMYAW,0};
 static Pose cam=S36,saved=S36; static float velX=0,velZ=0,eyeH=CAMY-1.4245f,gT=0; static bool keys[8]; static float stickX=0,stickY=0,padFast=0;
 static int W_=1280,H_=720,mode=0; // 0 walk, 1 boat, 2 compare, 3 film, 4 fixed
 static float lensF=FOCAL/(PX_W*.5f),lensCy=(PX_Y0-PX_H*.5f)/FOCAL; // S36 lens: half-width tangent and vertical shift
 static float tanX=.6f,tanY=.35f,shiftY=0,rollC=0; static bool freeLens=false; static float boatT=0;static int boatDir=1; static Pose boatFrom; static float filmT=0;
-static int pWorld,pDepth,pWater,pSky,mWorld,mSky,iAll,sh0,sh1,rt=-1,rtW=0,rtH=0,tMask,tMaskI,tFascia,tSign; static bool farDone=false; static V3 nearC{1e9f,0,0}; static M4 SM0,SM1; static int iGrass,shFar=4096; static bool reflOn=true; static float quality=1; static int drawn=0,tris=0;
+static int pWorld,pDepth,pWater,pSky,pPaint,pSkyGen,pAO,pBlur,pFinal,tAlb,tNrm,tSkyMap,tScene=-1,tAO=-1,tB[4]={-1,-1,-1,-1},scW=0,scH=0,sh2; static M4 SM2; static V3 midC{1e9f,0,0}; static int mWorld,mSky,iAll,sh0,sh1,rt=-1,rtW=0,rtH=0,tMask,tMaskI,tFascia,tSign; static bool farDone=false; static V3 nearC{1e9f,0,0}; static M4 SM0,SM1; static int iGrass,shFar=4096; static bool reflOn=true; static float quality=1; static int drawn=0,tris=0;
 static bool farJump=true; static bool reach[2]={false,false}; static float walked=0;
 constexpr float SE=.6109f; // 35 degrees up, almost due west: read from the lit north flank and shaded east front in S36
 static const V3 SUN=norm({-.777f*.8192f,.5736f,-.629f*.8192f});
@@ -23,6 +24,8 @@ EXPORT(walkable) int walkable(float x,float z){float h;bool dk=deckAt(x,z,h);
     if(sdGarden(x,z)<3){if(bedSd(x,z)<-.35f)return 0;V2 c=local(x,z);if(len(V2{c.x-4.5f,c.z+1.45f})<.75f)return 0;}
     else{if(sdPoly(BOUND,x,z)>-.6f&&len(V2{x,z}-M(906,968))>30)return 0;if(mainBed(x,z)<-.25f)return 0;}}
   for(int i=0;i<nObs;i++){const Obs&o=gObs[i];float a=x-o.x,b=z-o.z,e=o.hx+o.hz+.4f;if(abs_(a)>e||abs_(b)>e)continue;float u=a*o.c+b*o.s,v=-a*o.s+b*o.c;if(abs_(u)<o.hx+.28f&&abs_(v)<o.hz+.28f)return 0;}return 1;}
+#include "crowd.hpp"
+static int iFolk,sh3; static M4 SM3; static bool folkOn=true; static int nFolk=0;
 static bool onIsland(){return sdGarden(cam.x,cam.z)<3;}
 static V2 boatPath(float t){V2 a{ISLELAND.x+1.9f,ISLELAND.z-1.6f},b{160.5f,-164.f},c{164.5f,-140.f},d{EASTLAND.x-2.9f,EASTLAND.z-1.0f};float s=1-t;return a*(s*s*s)+b*(3*s*s*t)+c*(3*s*t*t)+d*(t*t*t);}
 static Pose boatPose(){float t=boatT;t=t*t*(3-2*t);if(boatDir<0)t=1-t;V2 p=boatPath(t),q=boatPath(min_(t+.01f,1.f)),r=boatPath(max_(t-.01f,0.f));V2 d=q-r;return{p.x,0,p.z,pfAtan2(d.z,d.x),0};}
@@ -52,45 +55,66 @@ static View makeView(const Pose&p,bool mirror){float cy=pfCos(p.yaw),sy=pfSin(p.
   V3 e{p.x,p.y,p.z};float n=.08f,fa=4200;M4 v{{r.x,u.x,-f.x,0,r.y,u.y,-f.y,0,r.z,u.z,-f.z,0,-dot(r,e),-dot(u,e),dot(f,e),1}};
   M4 pr{};pr.m[0]=1/tanX;pr.m[5]=1/tanY;pr.m[9]=-shiftY/tanY;pr.m[10]=-(fa+n)/(fa-n);pr.m[11]=-1;pr.m[14]=-2*fa*n/(fa-n);
   if(mirror){M4 m{{1,0,0,0,0,-1,0,0,0,0,1,0,0,0,0,1}};v=mul(v,m);}return{mul(pr,v),r,u,f,e};}
-static M4 ortho(V3 c,float half,float depth){V3 f=SUN*-1,r=norm(cross(f,{0,1,0})),u=cross(r,f);float t=2*half/(half>100?shFar:2048);float a=dot(r,c),b=dot(u,c);a=floor_(a/t)*t;b=floor_(b/t)*t;float d=dot(f,c);return{{r.x/half,u.x/half,f.x/depth,0,r.y/half,u.y/half,f.y/depth,0,r.z/half,u.z/half,f.z/depth,0,-a/half,-b/half,-d/depth,1}};}
+static void folkDraw(int prog,bool near){(void)prog;for(int i=0;i<nBatch;i++){const Batch&b=gBatch[i];const Range&r=gBody[b.look][near?b.lod:1];gpuDraw(mWorld,r.first,r.count,iFolk,b.first,b.n);drawn++;tris+=r.count/3*b.n;}}
+static M4 ortho(V3 c,float half,float depth){V3 f=SUN*-1,r=norm(cross(f,{0,1,0})),u=cross(r,f);float t=2*half/(half>200?shFar:2048);float a=dot(r,c),b=dot(u,c);a=floor_(a/t)*t;b=floor_(b/t)*t;float d=dot(f,c);return{{r.x/half,u.x/half,f.x/depth,0,r.y/half,u.y/half,f.y/depth,0,r.z/half,u.z/half,f.z/depth,0,-a/half,-b/half,-d/depth,1}};}
 static void U4(int p,const char*n,float a,float b,float c,float d){float v[]={a,b,c,d};gpuVec(p,n,slen(n),v,1);} static void UM(int p,const char*n,const M4&m){gpuMat(p,n,slen(n),m.m,1);}
 static void draw(const Range&r,int first=0,int n=1){if(!r.count||!n)return;gpuDraw(mWorld,r.first,r.count,first<0?iGrass:iAll,first<0?-1-first:first,n);drawn++;tris+=r.count/3*n;}
-static void scene(int prog,const Pose&p,int pass){ // pass 0 main, 1 reflection, 2 near shadow, 3 far shadow
+static void scene(int prog,const Pose&p,int pass){ // pass 0 main, 1 reflection, 2 near shadow, 3 far shadow, 4 middle shadow
   U4(prog,"uObj",0,0,0,0);float cy=pfCos(p.yaw),sy=pfSin(p.yaw),cp=pfCos(p.pitch),sp=pfSin(p.pitch);V3 F{-cy*cp,sp,sy*cp};float th=sqrt_(tanX*tanX+(tanY+abs_(shiftY))*(tanY+abs_(shiftY)));float cosk=1/sqrt_(1+th*th),sink=sqrt_(1-cosk*cosk);
   auto seen=[&](float x,float y,float z,float r){V3 d{x-p.x,y-p.y,z-p.z};float l2=dot(d,d);if(l2<r*r)return true;float fd=dot(d,F),lat=sqrt_(max_(0.f,l2-fd*fd));return lat*cosk-fd*sink<r;};
   // neighbouring chunks are drawn as one range where they touch
-  int a0=-1,a1=0;auto flush=[&]{if(a0>=0)draw({a0,a1-a0});a0=-1;};for(int i=0;i<nChunk;i++){const Chunk&c=gChunk[i];float dx=c.x-p.x,dz=c.z-p.z,d=sqrt_(dx*dx+dz*dz);bool on=pass==3?true:pass==2?d<66+c.r:seen(c.x,c.y,c.z,c.r)&&!(pass==1&&c.ground&&d>c.r+500);if(!on){flush();continue;}if(a0>=0&&a1==c.first)a1=c.first+c.count;else{flush();a0=c.first;a1=c.first+c.count;}}flush();
-  if(pass!=3&&len(V2{p.x-CAMX,p.z-CAMZ})<120)draw(rPlants);if(pass!=3)draw(rFlags);
-  for(int i=0;i<nCell;i++){const Cell&c=gCell[i];const Proto&q=gProto[c.kind];float dx=c.x-p.x,dz=c.z-p.z,d=sqrt_(dx*dx+dz*dz);bool tree=c.kind>=TREE0&&c.kind<=TREE2;
+  int a0=-1,a1=0;auto flush=[&]{if(a0>=0)draw({a0,a1-a0});a0=-1;};for(int i=0;i<nChunk;i++){const Chunk&c=gChunk[i];float dx=c.x-p.x,dz=c.z-p.z,d=sqrt_(dx*dx+dz*dz);bool on=pass==3?true:pass==2?d<66+c.r:pass==4?d<230+c.r:seen(c.x,c.y,c.z,c.r)&&!(pass==1&&c.ground&&d>c.r+500);if(!on){flush();continue;}if(a0>=0&&a1==c.first)a1=c.first+c.count;else{flush();a0=c.first;a1=c.first+c.count;}}flush();
+  if(pass<3&&len(V2{p.x-CAMX,p.z-CAMZ})<120)draw(rPlants);if(pass!=3)draw(rFlags);int fl=pass>1?1:0;
+  for(int i=0;i<nCell;i++){const Cell&c=gCell[i];const Proto&q=gProto[c.kind];float dx=c.x-p.x,dz=c.z-p.z,d=sqrt_(dx*dx+dz*dz);bool tree=c.kind>=TREE0&&c.kind<=TREE2,card=tree||c.kind==SHRUB||c.kind==CONIFER;
     if(pass==3){if(!tree&&c.kind!=SHRUB&&c.kind!=PALM)continue;}
+    else if(pass==4){if(c.kind==TUFT||c.kind==FOLIAGE||c.kind==BLOOM||c.kind==LILYPAD||d>190+c.r)continue;}
     else if(pass==2){if((c.kind==TUFT&&d>9)||d>62+c.r)continue;}
     else{float rg=q.range*(c.kind==TUFT?quality:1);if(d-c.r>rg)continue;if(pass==1&&(c.kind==TUFT||c.kind==BALUSTER))continue;if(pass==1&&c.kind==FOLIAGE&&d>40)continue;
       if(!seen(c.x,p.y,c.z,c.r+(tree?8.f:2.f)))continue;}
-    int cnt=c.count;if(c.kind==TUFT||c.kind==FOLIAGE){float nearD=max_(0.f,d-c.r);float k=c.kind==TUFT?clamp(1.25f-nearD/16,.16f,1.f):clamp(1.5f-nearD/60,.45f,1.f);cnt=max_(1,(int)(cnt*k*(pass==0?quality:quality*.6f)));}Range mr=q.mesh;if(tree){if(pass==3||d-c.r>(pass==1?60.f:120.f)*quality)mr=gProto[c.kind-TREE0+TREEF0].mesh;else if(d-c.r>45||pass==1)mr.count=(mr.count/2)/3*3;}draw(mr,c.first,cnt);}
+    int cnt=c.count;if(c.kind==TUFT||c.kind==FOLIAGE){float nearD=max_(0.f,d-c.r);float k=c.kind==TUFT?clamp(1.25f-nearD/16,.16f,1.f):clamp(1.5f-nearD/60,.45f,1.f);cnt=max_(1,(int)(cnt*k*(pass==0?quality:quality*.6f)));}Range mr=q.mesh;if(tree){if(pass==3||(pass==4&&d-c.r>40)||d-c.r>(pass==1?60.f:120.f)*quality)mr=gProto[c.kind-TREE0+TREEF0].mesh;else if(d-c.r>45||pass==1)mr.count=(int)(mr.count*.62f)/3*3;}if(card&&pass<2)gpuState(1,2);draw(mr,c.first,cnt);if(card&&pass<2)gpuState(1,0);}
+  (void)fl;
   if(pass==0){for(int k=0;k<GN*GN;k++){const GCell&g=gGrass[k];if(!g.n)continue;float x=(g.ix+.5f)*GCS,z=(g.iz+.5f)*GCS,d=len(V2{x-p.x,z-p.z});if(!seen(x,p.y-1.5f,z,GCS*.75f)||p.y-ground(p.x,p.z)>12)continue;float q=clamp(1.3f-max_(0.f,d-5)/17,.10f,1.f)*quality;draw(gProto[TUFT].mesh,-1-k*GCAP,(int)(g.n*q));}}
-  if(pass!=3){Pose b=mode==1?boatPose():Pose{ISLELAND.x+1.9f,0,ISLELAND.z-1.6f,-1.15f,0};if(mode!=1&&(reach[1]&&!onIsland()))b={EASTLAND.x-2.9f,0,EASTLAND.z-1.0f,PI*.5f,0};U4(prog,"uObj",b.x,.02f+.018f*pfSin(gT*1.3f),b.z,b.yaw);draw(rBoat);U4(prog,"uObj",0,0,0,0);}}
-static void common(int p,const View&v,bool mirror){U4(p,"uCam",v.eye.x,mirror?-v.eye.y:v.eye.y,v.eye.z,mirror?1.f:0.f);U4(p,"uSun",SUN.x,SUN.y,SUN.z,1.f);U4(p,"uTime",gT,0,1.3f/shFar,reflOn?1.f:0.f);UM(p,"uSM0",SM0);UM(p,"uSM1",SM1);}
+  if(pass<3){Pose b=mode==1?boatPose():Pose{ISLELAND.x+1.9f,0,ISLELAND.z-1.6f,-1.15f,0};if(mode!=1&&(reach[1]&&!onIsland()))b={EASTLAND.x-2.9f,0,EASTLAND.z-1.0f,PI*.5f,0};U4(prog,"uObj",b.x,.02f+.018f*pfSin(gT*1.3f),b.z,b.yaw);draw(rBoat);U4(prog,"uObj",0,0,0,0);}}
+static void common(int p,const View&v,bool mirror){U4(p,"uCam",v.eye.x,mirror?-v.eye.y:v.eye.y,v.eye.z,mirror?1.f:0.f);U4(p,"uSun",SUN.x,SUN.y,SUN.z,1.f);U4(p,"uTime",gT,0,1.3f/shFar,reflOn?1.f:0.f);UM(p,"uSM0",SM0);UM(p,"uSM1",SM1);UM(p,"uSM2",SM2);UM(p,"uSM3",SM3);gpuBind(10,sh3);gpuBind(14,tSkyMap);gpuBind(15,sh2);}
 static void colour(const Pose&p,int target,int w,int h,bool refl){View v=makeView(p,refl);gpuPass(target,w,h,.7f,.75f,.8f);
   gpuUse(pSky);{V3 e=v.eye;(void)e;common(pSky,v,refl);U4(pSky,"uR",v.r.x,refl?v.r.y:v.r.y,v.r.z,tanX);U4(pSky,"uU",v.u.x,v.u.y,v.u.z,tanY);U4(pSky,"uF",v.f.x,v.f.y,v.f.z,-shiftY);if(refl){ // mirrored view: same rays with y flipped in the shader
      }gpuState(0,0);gpuBind(0,sh0);gpuBind(1,sh1);gpuDraw(mSky,0,6,iAll,0,1);}
-  gpuState(1,0);gpuUse(pWorld);common(pWorld,v,refl);UM(pWorld,"uVP",v.vp);U4(pWorld,"uClip",refl?1.f:0.f,0,0,0);gpuBind(2,tMask);gpuBind(3,tMaskI);gpuBind(4,tFascia);gpuBind(5,tSign);scene(pWorld,p,refl?1:0);
+  gpuState(1,0);gpuUse(pWorld);common(pWorld,v,refl);UM(pWorld,"uVP",v.vp);U4(pWorld,"uClip",refl?1.f:0.f,0,0,0);gpuBind(2,tMask);gpuBind(3,tMaskI);gpuBind(4,tFascia);gpuBind(5,tSign);gpuBind(7,tAlb);gpuBind(8,tNrm);scene(pWorld,p,refl?1:0);if(nFolk)folkDraw(pWorld,!refl);
   if(!refl){gpuUse(pWater);common(pWater,v,false);UM(pWater,"uVP",v.vp);U4(pWater,"uRes",(float)w,(float)h,1.f/w,1.f/h);U4(pWater,"uObj",0,0,0,0);gpuBind(6,rt);draw(rWater);draw(rLow);}}
+static void quad_(int p,int target,int w,int h,float a,float b,float c,float d){gpuPass(target,w,h,0,0,0);gpuUse(p);U4(p,"uRes",(float)w,(float)h,1.f/w,1.f/h);U4(p,"uP",a,b,c,d);gpuState(0,0);}
+static void quadDraw(){gpuDraw(mSky,0,6,iAll,0,1);}
+// contact shading, glow and grade; everything the eye does after the light has landed
+static void finish(){ int hw=max_(scW/2,1),hh=max_(scH/2,1);float it=1/tanY;(void)it;
+  if(quality>=.5f){quad_(pAO,tAO,hw,hh,tanX,tanY,shiftY,0);gpuBind(11,tScene+1);quadDraw();}
+  int bw=max_(scW/4,1),bh=max_(scH/4,1),cw=max_(scW/16,1),ch=max_(scH/16,1);
+  quad_(pBlur,tB[0],bw,bh,1.f/bw,0,1,0);gpuBind(10,tScene);quadDraw();quad_(pBlur,tB[1],bw,bh,0,1.f/bh,0,0);gpuBind(10,tB[0]);quadDraw();
+  quad_(pBlur,tB[2],cw,ch,1.3f/cw,0,0,0);gpuBind(10,tB[1]);quadDraw();quad_(pBlur,tB[3],cw,ch,0,1.3f/ch,0,0);gpuBind(10,tB[2]);quadDraw();
+  quad_(pFinal,-1,W_,H_,.10f,1.f/hw,1.f/hh,gT-floor_(gT));gpuBind(10,tScene);gpuBind(11,tScene+1);gpuBind(12,tAO);gpuBind(13,tB[1]);gpuBind(9,tB[3]);quadDraw();}
 static void render(const Pose&p){drawn=tris=0;float aspect=(float)W_/H_;
   if(!freeLens){float hw=1/lensF,hh=PX_H*.5f/FOCAL;tanY=hh;tanX=hh*aspect;if(tanX<hw){tanX=hw;tanY=hw/aspect;}shiftY=-lensCy;}
   // shadows: the sun is fixed, so the far map renders once and the near map only as you move
-  if(!farDone){SM1=ortho({44,0,-30},690,900);gpuPass(sh1,shFar,shFar,0,0,0);gpuUse(pDepth);UM(pDepth,"uVP",SM1);U4(pDepth,"uTime",0,0,0,0);gpuState(1,1);scene(pDepth,p,3);farDone=true;}
-  {float cy=pfCos(p.yaw),sy=pfSin(p.yaw);V3 c{p.x-cy*13,1,p.z+sy*13};if(len(c-nearC)>3.f){nearC=c;SM0=ortho(c,27,140);gpuPass(sh0,2048,2048,0,0,0);gpuUse(pDepth);UM(pDepth,"uVP",SM0);U4(pDepth,"uTime",0,0,0,0);gpuState(1,1);scene(pDepth,p,2);}}
+  if(!farDone){SM1=ortho({44,0,-30},690,900);gpuPass(sh1,shFar,shFar,0,0,0);gpuUse(pDepth);gpuBind(7,tAlb);UM(pDepth,"uVP",SM1);U4(pDepth,"uTime",0,0,0,0);gpuState(1,1);scene(pDepth,p,3);farDone=true;}
+  {float cy=pfCos(p.yaw),sy=pfSin(p.yaw);V3 c{p.x-cy*13,1,p.z+sy*13};if(len(c-nearC)>3.f){nearC=c;SM0=ortho(c,27,140);gpuPass(sh0,2048,2048,0,0,0);gpuUse(pDepth);gpuBind(7,tAlb);UM(pDepth,"uVP",SM0);U4(pDepth,"uTime",0,0,0,0);gpuState(1,1);scene(pDepth,p,2);}}
+  {float cy=pfCos(p.yaw),sy=pfSin(p.yaw);V3 c{p.x-cy*62,2,p.z+sy*62};if(len(c-midC)>14.f){midC=c;SM2=ortho(c,118,420);gpuPass(sh2,2048,2048,0,0,0);gpuUse(pDepth);gpuBind(7,tAlb);UM(pDepth,"uVP",SM2);U4(pDepth,"uTime",0,0,0,0);gpuState(1,1);scene(pDepth,Pose{c.x,p.y,c.z,p.yaw,0},4);}}
+  // visitors: one buffer of places, and a small shadow map of their own that is redrawn as they move
+  {bool lone=!folkOn||mode==2||mode==3;nFolk=crowdPose(gT,{p.x,p.y,p.z},p.y>14?520.f:300.f,lone);if(nFolk)gpuInstanceWrite(iFolk,0,gFolk,nFolk*(int)sizeof(Inst));float cy=pfCos(p.yaw),sy=pfSin(p.yaw);SM3=ortho({p.x-cy*30,1,p.z+sy*30},40,160);gpuPass(sh3,2048,2048,0,0,0);gpuUse(pDepth);gpuBind(7,tAlb);UM(pDepth,"uVP",SM3);U4(pDepth,"uTime",gT,0,0,0);U4(pDepth,"uObj",0,0,0,0);gpuState(1,1);if(nFolk)folkDraw(pDepth,true);}
   // grass cells follow the visitor
   {int gx=(int)floor_(p.x/GCS),gz=(int)floor_(p.z/GCS),bud=farJump?GN*GN:2;for(int rr=0;rr<=GN/2;rr++)for(int j=-rr;j<=rr;j++)for(int i=-rr;i<=rr;i++){if(max_(abs_((float)i),abs_((float)j))!=rr||!bud)continue;int x=gx+i,z=gz+j;int k=((x%GN)+GN)%GN+GN*(((z%GN)+GN)%GN);GCell&g=gGrass[k];if(g.ix==x&&g.iz==z&&g.n>=0)continue;int n=grassCell(x,z);if(n)gpuInstanceWrite(iGrass,k*GCAP,gBlade,n*(int)sizeof(Inst));g={x,z,n};bud--;}farJump=false;}
   {auto vis=[&](float x,float z,float r){float dx=x-p.x,dz=z-p.z,d=sqrt_(dx*dx+dz*dz);if(d>r+420)return false;if(d<r)return true;float cy=pfCos(p.yaw),sy=pfSin(p.yaw),fd=-cy*dx+sy*dz,lat=sqrt_(max_(0.f,d*d-fd*fd)),c=1/sqrt_(1+tanX*tanX);return lat*c-fd*sqrt_(1-c*c)<r;};reflOn=vis(110,-90,190)||vis(-35,-200,62)||vis(150,345,62);}
   int rw=(int)(W_*(quality<1?.4f:.6f)),rh=(int)(H_*(quality<1?.4f:.6f));if(rt<0||rw!=rtW||rh!=rtH){rt=gpuTarget(rw,rh,rt<0?0:-rt);rtW=rw;rtH=rh;}
-  if(reflOn)colour(p,rt,rw,rh,true);colour(p,-1,W_,H_,false);}
+  if(reflOn)colour(p,rt,rw,rh,true);
+  if(tScene<0||scW!=W_||scH!=H_){scW=W_;scH=H_;tScene=gpuScene(W_,H_);auto T=[&](int&t,int d){t=gpuTarget(max_(W_/d,1),max_(H_/d,1),t<0?3:-t);};T(tAO,2);T(tB[0],4);T(tB[1],4);T(tB[2],16);T(tB[3],16);}
+  colour(p,-2,W_,H_,false);gpuResolve();finish();}
 // ---------------- interface used by the page, the capture tool and the tests ----------------
 EXPORT(appParts) int appParts(){return 8;}
 EXPORT(appInit) int appInit(int part){if(part<6){buildPart(part);return gOverflow?-1:1;}
-  if(part==6){pWorld=gpuProgram(VS_WORLD,slen(VS_WORLD),FS_WORLD,slen(FS_WORLD));pDepth=gpuProgram(VS_WORLD,slen(VS_WORLD),FS_DEPTH,slen(FS_DEPTH));pWater=gpuProgram(VS_WORLD,slen(VS_WORLD),FS_WATER,slen(FS_WATER));pSky=gpuProgram(VS_SKY,slen(VS_SKY),FS_SKY,slen(FS_SKY));return pWorld>=0&&pDepth>=0&&pWater>=0&&pSky>=0?1:-1;}
+  if(part==6){pWorld=gpuProgram(VS_WORLD,slen(VS_WORLD),FS_WORLD,slen(FS_WORLD));pDepth=gpuProgram(VS_WORLD,slen(VS_WORLD),FS_DEPTH,slen(FS_DEPTH));pWater=gpuProgram(VS_WORLD,slen(VS_WORLD),FS_WATER,slen(FS_WATER));pSky=gpuProgram(VS_SKY,slen(VS_SKY),FS_SKY,slen(FS_SKY));auto post=[](const char*f,int n){return gpuProgram(VS_SKY,slen(VS_SKY),f,n);};pPaint=post(FS_PAINT,slen(FS_PAINT));pSkyGen=post(FS_SKYGEN,slen(FS_SKYGEN));pAO=post(FS_AO,slen(FS_AO));pBlur=post(FS_BLUR,slen(FS_BLUR));pFinal=post(FS_FINAL,slen(FS_FINAL));return pWorld>=0&&pDepth>=0&&pWater>=0&&pSky>=0?1:-1;}
   mWorld=gpuMesh(gV,nV*(int)sizeof(Vtx),gI,nI);static Vtx q[6];float xy[]={-1,-1,1,-1,1,1,-1,-1,1,1,-1,1};static u32 qi[]={0,1,2,3,4,5};for(int i=0;i<6;i++){q[i]={};q[i].p[0]=xy[i*2];q[i].p[1]=xy[i*2+1];}mSky=gpuMesh(q,sizeof q,qi,6);
-  iAll=gpuInstances(gInst,nInst*(int)sizeof(Inst));sh0=gpuTarget(2048,2048,1);sh1=gpuTarget(shFar,shFar,1);{static Inst z[GN*GN*GCAP];iGrass=gpuInstances(z,sizeof z);for(auto&g:gGrass)g.n=-1;}tMask=gpuTexture(MW,MKH,gMask,0);tMaskI=gpuTexture(IW,IW,gMaskI,0);tFascia=gpuTexture(FW,FH,gFascia,0);tSign=gpuTexture(TW,TH,gSign,0);farDone=false;nearC={1e9f,0,0};rt=-1;return 1;}
+  iAll=gpuInstances(gInst,nInst*(int)sizeof(Inst));sh0=gpuTarget(2048,2048,1);sh1=gpuTarget(shFar,shFar,1);{static Inst z[GN*GN*GCAP];iGrass=gpuInstances(z,sizeof z);for(auto&g:gGrass)g.n=-1;}tMask=gpuTexture(MW,MKH,gMask,0);tMaskI=gpuTexture(IW,IW,gMaskI,0);tFascia=gpuTexture(FW,FH,gFascia,0);tSign=gpuTexture(TW,TH,gSign,0);farDone=false;nearC=midC={1e9f,0,0};rt=-1;tScene=tAO=-1;for(int&t:tB)t=-1;sh2=gpuTarget(2048,2048,1);sh3=gpuTarget(2048,2048,1);crowdPlan();iFolk=gpuInstances(gFolk,sizeof gFolk);
+  // paint the surfaces, then the sky
+  tAlb=gpuArray(TEXN,NSURF);tNrm=gpuArray(TEXN,NSURF);gpuUse(pPaint);gpuState(0,0);for(int l=0;l<NSURF;l++){gpuLayer(tAlb,l,TEXN);gpuUse(pPaint);U4(pPaint,"uP",(float)l,(float)TEXN,0,0);gpuDraw(mSky,0,6,iAll,0,1);}gpuMips(tAlb);
+  for(int l=0;l<NSURF;l++){gpuLayer(tNrm,l,TEXN);gpuBind(7,tAlb);U4(pPaint,"uP",(float)l,(float)TEXN,1,0);gpuDraw(mSky,0,6,iAll,0,1);}gpuMips(tNrm);
+  tSkyMap=gpuTarget(SKYW,1024,2);gpuPass(tSkyMap,SKYW,1024,0,0,0);gpuUse(pSkyGen);U4(pSkyGen,"uSun",SUN.x,SUN.y,SUN.z,1);gpuState(0,0);gpuDraw(mSky,0,6,iAll,0,1);gpuMips(tSkyMap);return 1;}
 EXPORT(aoCount) int aoCount(){return nBaked;}
 static u8 aoBuf[MAXV]; EXPORT(aoPtr) u8* aoPtr(){return aoBuf;}
 EXPORT(aoApply) int aoApply(int n,u32 h){if(n!=nBaked||h!=meshHash())return 0;for(int i=0;i<n;i++)gV[i].c[3]=aoBuf[i];return 1;}
@@ -98,6 +122,7 @@ EXPORT(worldHash) u32 worldHash(){return meshHash();}
 EXPORT(resize) void resize(int w,int h){W_=max_(w,1);H_=max_(h,1);}
 EXPORT(setQuality) void setQuality(float q){quality=q;}
 EXPORT(setShadow) void setShadow(int n){shFar=n;}
+EXPORT(setCrowd) void setCrowd(int n){folkOn=n!=0;} EXPORT(crowdCount) int crowdCount(){return nSoul;} EXPORT(crowdGet) float crowdGet(int i,int k){const Soul&s=gSoul[i];return k==0?s.x:k==1?s.z:k==2?(float)s.route:(float)s.look;}
 EXPORT(planAt) float planAt(float x,float z){return planSd(x,z);} EXPORT(groundAt) float groundAt(float x,float z){return floorAt(x,z);}
 // the paper map is drawn from the same plan the ground is built from: r walks, g water, b height, a inside the fence
 constexpr int MPW=1260,MPH=945;static u8 mapBuf[MPW*MPH*4];

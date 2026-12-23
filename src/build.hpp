@@ -1,6 +1,7 @@
 // Assembles the world once, in a fixed order, so vertex numbering is identical in every build.
 #pragma once
 #include "plants.hpp"
+#include "people.hpp"
 inline Range rTerrain{},rWater{},rPlants{},rBoat{},rLow{}; inline int nBaked=0; // vertices that receive baked light
 struct Chunk{int first,count;float x,y,z,r;int ground;}; inline Chunk gChunk[400]; inline int nChunk=0;
 struct Cell{int kind,first,count;float x,z,r;}; inline Cell gCell[24000]; inline int nCell=0;
@@ -15,7 +16,7 @@ inline void buildPart(int part){fr={};gC=STAFF;gM=PLASTER;auto R=[&](Range&r,aut
     C([]{{V2 b=fromLocal(87,-20.2f);bench(b.x,ground(b.x,b.z),b.z,CAMYAW+PI*.5f-.5f);} {V2 b[]={{171.8f,-112},{171.2f,-92},{173.0f,-70},{177.2f,-46}};for(auto&q:b)bench(q.x,ground(q.x,q.z),q.z,PI/2);}
       {Paint p(hex(0x8c8270),PAINTWOOD);for(int e=0;e<2;e++){V2 c=e?EASTLAND:ISLELAND;float a=e?PI:-.62f;Place f(at(c.x,0,c.z,a));for(int i=0;i<9;i++)box(-1.6f+i*.36f,-1.27f+i*.36f,e?.92f:.82f,e?.99f:.89f,-.9f,.9f);for(int s=-1;s<=1;s+=2)for(int i=0;i<2;i++)rod({-.9f+i*2.2f,-1.3f,s*.8f},{-.9f+i*2.2f,1.25f,s*.8f},.07f,.07f,6);}}});
     rStatic.count=nI-rStatic.first;nBaked=nV;}
-  if(part==2){R(rPlants,plantStatic);R(rBoat,gondola);protos();planting();for(int j=0;j<gSeats;j+=40)C([&]{for(int i=j;i<min_(j+40,gSeats);i++){float x=gSeat[i].x,z=gSeat[i].z,e=.6f;V2 g{planSd(x+e,z)-planSd(x-e,z),planSd(x,z+e)-planSd(x,z-e)};bench(x,ground(x,z),z,pfAtan2(g.x,-g.z));}});R(rFlags,[]{for(int k=0;k<nFlags;k++){FlagW&f=gFlags[k];Place q(at(f.p.x,f.p.y,f.p.z,f.yaw));Paint p(f.c,FLAG);u32 b=(u32)nV;int nx=f.us?18:8,ny=f.us?8:3;for(int j=0;j<=ny;j++)for(int i=0;i<=nx;i++){float u=(float)i/nx,v=(float)j/ny;vert({.05f+u*f.w,-v*f.h-u*u*f.h*.22f,0},{0,0,1},(f.us?2.f:6.f)+u,f.us?v:v+(k%9)*2.f);}for(int j=0;j<ny;j++)for(int i=0;i<nx;i++){u32 a=b+j*(nx+1)+i;tri(a,a+1,a+nx+2);tri(a,a+nx+2,a+nx+1);}}});
+  if(part==2){R(rPlants,plantStatic);R(rBoat,gondola);protos();peopleMeshes();planting();for(int j=0;j<gSeats;j+=40)C([&]{for(int i=j;i<min_(j+40,gSeats);i++){float x=gSeat[i].x,z=gSeat[i].z,e=.6f;V2 g{planSd(x+e,z)-planSd(x-e,z),planSd(x,z+e)-planSd(x,z-e)};bench(x,ground(x,z),z,pfAtan2(g.x,-g.z));}});R(rFlags,[]{for(int k=0;k<nFlags;k++){FlagW&f=gFlags[k];Place q(at(f.p.x,f.p.y,f.p.z,f.yaw));Paint p(f.c,FLAG);u32 b=(u32)nV;int nx=f.us?18:8,ny=f.us?8:3;for(int j=0;j<=ny;j++)for(int i=0;i<=nx;i++){float u=(float)i/nx,v=(float)j/ny;vert({.05f+u*f.w,-v*f.h-u*u*f.h*.22f,0},{0,0,1},(f.us?2.f:6.f)+u,f.us?v:v+(k%9)*2.f);}for(int j=0;j<ny;j++)for(int i=0;i<nx;i++){u32 a=b+j*(nx+1)+i;tri(a,a+1,a+nx+2);tri(a,a+nx+2,a+nx+1);}}});
     R(rWater,[]{Paint p({255,255,255},GLASS);u32 a=vert({-90,0,-290},{0,1,0}),b=vert({200,0,-290},{0,1,0}),c=vert({200,0,110},{0,1,0}),d=vert({-90,0,110},{0,1,0});tri(a,b,c);tri(a,c,d);a=vert({88,0,310},{0,1,0});b=vert({212,0,310},{0,1,0});c=vert({212,0,380},{0,1,0});d=vert({88,0,380},{0,1,0});tri(a,b,c);tri(a,c,d);});
     R(rLow,[]{Paint p({255,255,255},GLASS);u32 a=vert({205,YLOW,-110},{0,1,0}),b=vert({655,YLOW,-110},{0,1,0}),c=vert({655,YLOW,350},{0,1,0}),d=vert({205,YLOW,350},{0,1,0});tri(a,b,c);tri(a,c,d);});}
   if(part==3){ // sort placed props into cells
