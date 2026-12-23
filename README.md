@@ -72,7 +72,7 @@ The photographs come from [Poly Haven](https://polyhaven.com) under CC0 1.0: `wh
 
 ## Picking it up again
 
-Read the ledger, then `make test`. The next jobs, in order: the pediment sculpture and door detail up close; the 40 plan-only buildings, starting with Vanity Fair; the Knights of Pythias conflict in S29; interiors.
+Read the ledger, then `make test`. The next jobs, in order: bounced light; the 40 plan-only buildings, starting with Vanity Fair; the Knights of Pythias conflict in S29; interiors.
 
 ## How changes land
 

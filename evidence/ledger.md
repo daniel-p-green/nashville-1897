@@ -47,7 +47,29 @@ S39 was very probably taken from the Giant See-saw: the solved camera is 50 m up
 
 ## Invented or assumed
 
-Tree, bench, lamp and flower-bed positions; young evergreens beyond the few seen by the Parthenon; ticket stands, banners, barrels and pennants along Vanity Fair; paint colours except where a text names one; time of day outside S36; all interiors (doors are closed). These are marked `INFER` in the source where they are placed.
+Tree, bench, lamp and flower-bed positions; young evergreens beyond the few seen by the Parthenon; ticket stands, banners, barrels and pennants along Vanity Fair; paint colours except where a text names one; time of day outside S36; all interiors (doors are closed, except the Parthenon’s east doors, which open on a bare hall). These are marked `INFER` in the source where they are placed.
+
+## Parthenon sculpture, doors and benches
+
+What the photographs show, and what is `INFER`:
+
+| Feature | Photograph | Inferred |
+|---|---|---|
+| East pediment: number, places and poses of the figures; one horse with a prop under it and a chariot to the left of centre; a second rearing animal to the right; the striding nude and the draped woman | S17, from the south-east. S36 and R55 show the same end | Faces, hands, folds, and what the shape between the two gods is (read as the olive tree) |
+| West pediment: crowded, animal shape left of centre | S39, distant | The whole arrangement. It repeats the east composition in a coarser mesh |
+| East metopes, first seven from the south | S17, legible | Details of dress |
+| East metopes, last seven | S17 shows fighting groups, some with a horse body | Which pose is in which field |
+| South metopes: man against centaur | S17 | Order of the groups |
+| West metopes: leaning, fighting groups | S39, distant | Every pose |
+| North metopes | None legible | All of it |
+| Winged beasts at the corners | S17 | Their exact kind and faces |
+| Palmette at the apex | S17, east end | None placed on the west, because S39 shows none |
+| Parthenon east door standing open | S17, dark opening with a person on the sill | The panelled leaves and the bare hall behind them |
+| Parthenon west door, shut | None | All of it |
+| Hall doors | R48 and R56 show plain dark doorways in pale frames | Panels, glass, handles and thresholds, in ordinary 1890s joinery |
+| Machinery Hall pediment figures | S23, R45, too small to read | Poses |
+| Slat benches on the mound foot and terrace, south and east | S17, R55 | Exact number and the gaps |
+| Slat benches, north and west | None | All of it |
 
 ## Photographed surfaces
 
@@ -56,6 +78,20 @@ Gravel, lawn, bark, cloth, plaster and board textures are modern CC0 photographs
 ## The visitors
 
 About 1,600 modelled figures stroll, talk, queue and sit. What the photographs support: women in white or light shirtwaists with full sleeves, long skirts, trimmed straw hats and black parasols; men in dark suits with boaters, soft hats and canes; a boy in a dark suit and cap; a queue at the gabled ticket booths (plates R42 and R46).
+
+What each part of a figure rests on:
+
+| Feature | Rests on | Inferred |
+| --- | --- | --- |
+| Shirtwaists, full sleeves, long skirts, trimmed straw hats, black parasols | Plates R42 and R46 | Colours, trimmings, belts, buckles, brooches, neckwear and bags |
+| Some women with a smaller sleeve puff | General knowledge that sleeves were shrinking by 1897; no plate | Which figures have it, and how full it is |
+| Dark suits, boaters, soft hats, canes | R42 and R46 | Bowlers, waistcoats, lapel shape, ties, collar shape, pockets, watch chains, buttons |
+| A boy in a dark suit and cap | R42 and R46 | His face, bow tie and waistcoat; the second boy |
+| Girls in light dresses with plaits | Nothing specific in the plates | All of it |
+| Faces, ages, skin and hair colour | Nothing; the plates are too small to show faces | All of it. No figure is a portrait of a real person |
+| Hair styles, moustaches, beards | General knowledge of the 1890s; not legible in the plates | All of it |
+| Hands, gloves and how things are held | Canes and parasols are in the plates | Hand poses, gloves and who wears them |
+| Black and white visitors together, in the same range of dress | A modelling choice, as the ledger already says | It is not evidence that the grounds were integrated |
 
 Everything else about them is `INFER`: how many there are, where they walk, the colours of cloth, and who stands with whom. They are not a count of who came. Black and white visitors are shown among each other throughout; that is a modelling choice and not evidence that the grounds were integrated. No figure is a portrait of a real person. Side-by-side comparisons with photographs leave the figures out, because none of them stands where a real visitor stood.
 
