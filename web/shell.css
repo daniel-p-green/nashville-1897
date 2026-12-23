@@ -75,3 +75,14 @@ body.reading #tools{right:calc(min(400px,100vw) + 18px)}
 #here:not(:disabled):hover span{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:700px){#here b{font-size:24px}}
 @media (prefers-reduced-motion:no-preference){#here{animation:late .5s 1.4s both}@keyframes late{from{opacity:0}}}
+
+/* picture quality */
+#pic{font-size:14px;padding:6px 8px;min-height:40px}#pic b{font-weight:600}
+#picture{position:fixed;right:max(204px,calc(env(safe-area-inset-right) + 186px));bottom:calc(18px + env(safe-area-inset-bottom));width:min(400px,calc(100vw - 36px));max-height:calc(100vh - 36px);overflow:auto;background:var(--paper);color:var(--ink);padding:16px 20px 16px;box-shadow:0 4px 28px rgba(0,0,0,.4);z-index:3}
+#picture h2{font-size:28px;margin-bottom:8px}#picture .x{float:right;margin:-4px -8px 0 12px;color:var(--ink);background:transparent;border-color:var(--line)}#picture .x:hover{background:var(--paper2)}
+#levels label{display:grid;grid-template-columns:24px 1fr;column-gap:8px;padding:9px 8px;margin:0 -8px;cursor:pointer;border-top:1px solid var(--line)}#levels label:hover,#levels label:has(:checked){background:var(--paper2)}
+#levels input{grid-row:1/4;margin:4px 0 0;width:18px;height:18px;accent-color:var(--brick)}#levels b{font-size:17px}#levels span,#levels em{grid-column:2;font-size:14px;line-height:1.35}#levels em{font-style:normal;color:#8a3017}
+#running{margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:#544e3d;font-variant-numeric:lining-nums tabular-nums;-webkit-user-select:text;user-select:text}
+body.reading #picture{display:none}
+@media (max-width:760px){#pic{font-size:13px;padding:4px}#picture{right:0;left:0;bottom:0;width:100%;max-height:82vh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}#levels label{padding:11px 8px}}
+@media (max-height:480px){#picture{max-height:100vh;bottom:0}}

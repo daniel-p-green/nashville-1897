@@ -15,6 +15,7 @@ Then go to http://127.0.0.1:8197/. If the port is busy it is probably already ru
 | W A S D or arrows, Shift | walk, hurry |
 | Drag | look around |
 | M | map; choose any of 20 stops |
+| P | picture quality: Low, Standard, High or Film, with what it is running on |
 | E | read about the nearest place |
 | R | back to the last stop |
 | Esc | close |
@@ -29,12 +30,25 @@ Needs Homebrew `llvm`, `lld` and `sdl3`, and Node. Nothing is downloaded.
 |---|---|
 | `make` | builds the native program, the baked light (about 25 s) and the browser module |
 | `make test` | movement and whole-site tests |
-| `node tests/browser.mjs CHROMIUM OUTDIR walk` | the real page in a Chromium you already have; also `compare`, `shapes`, `speed` |
+| `node tests/browser.mjs CHROMIUM OUTDIR walk` | the real page in a Chromium you already have; also `compare`, `shapes`, `picture`, `speed`. Set `PORT` to test another copy's server |
 | `node tools/mapcheck.mjs` | site plan against the second map and printed dimensions |
 | `tools/pairs.sh OUTDIR` | the three photographs beside the same views |
 | `./out/shoreline tour LIST OUTDIR 1920 1080` | stills; `node tools/tourlist.mjs` prints a list of the stops |
 
 If you change any building or planting, run `make` before opening the page. The baked light is tied to the exact world and is ignored if it does not match, which makes everything look flat.
+
+## Picture quality
+
+High is the starting level (Standard on phones and small windows). If a level the page chose runs slowly, it steps down and says so. A level the visitor chose is left alone, and they are told once. The choice is kept in that browser only.
+
+| | drawn at (1440 x 900 window, 2x screen) | shadow maps near / far | edge smoothing | graphics memory, about |
+|---|---|---|---|---|
+| Low | 1440 x 900 | 1024 / 2048 | 2x | 320 MB |
+| Standard | 2160 x 1350 | 2048 / 2048 | 4x | 460 MB |
+| High | 2880 x 1800 | 2048 / 4096 | 4x | 620 MB |
+| Film | 4320 x 2700 | 4096 / 8192 | 4x | 1,340 MB |
+
+Memory is the page's own count of what it asked for, because browsers do not report the real figure. Levels are the `LEVEL` table in `src/app.cpp`. `LEVEL=3 ./out/shoreline shot ...` takes stills at a level.
 
 `./out/shoreline profile 2880 1800 72.6 25.6 0.35` prints the milliseconds spent in each drawing pass from a map position and heading.
 

@@ -53,8 +53,8 @@ float fbm(vec2 p){ return vn(p)*.53+vn(p*2.13+7.1)*.28+vn(p*4.31+3.7)*.19; }
 )" SKYMAP R"(
 #define PCF(S,P,E,Z) { float r=0.; for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){ float w=float((2-abs(i))*(2-abs(j))); r+=w*texture(S,vec3(P.xy+vec2(i,j)*E,P.z-Z)); } return r/16.; }
 float folk(vec3 w,vec3 n){ vec3 p=(uSM3*vec4(w+n*.035,1.)).xyz*.5+.5; vec2 e=abs(p.xy-.5); if(max(e.x,e.y)>.49||p.z>1.)return 1.; float r=0.; for(int i=0;i<4;i++)r+=texture(uSh3,vec3(p.xy+(vec2(i&1,i>>1)-.5)*(1.6/2048.),p.z-.0006)); return r*.25; }
-float shade(vec3 w,vec3 n){ vec3 p=(uSM0*vec4(w+n*.030,1.)).xyz*.5+.5; vec2 e=abs(p.xy-.5); if(max(e.x,e.y)<.485&&p.z<1.)PCF(uSh0,p,(1.05/2048.),.0005)
- p=(uSM2*vec4(w+n*.10,1.)).xyz*.5+.5; e=abs(p.xy-.5); if(max(e.x,e.y)<.49&&p.z<1.)PCF(uSh2,p,(1.05/2048.),.0007)
+float shade(vec3 w,vec3 n){ vec3 p=(uSM0*vec4(w+n*.030,1.)).xyz*.5+.5; vec2 e=abs(p.xy-.5); if(max(e.x,e.y)<.485&&p.z<1.)PCF(uSh0,p,uTime.y,.0005)
+ p=(uSM2*vec4(w+n*.10,1.)).xyz*.5+.5; e=abs(p.xy-.5); if(max(e.x,e.y)<.49&&p.z<1.)PCF(uSh2,p,uTime.y,.0007)
  p=(uSM1*vec4(w+n*.26,1.)).xyz*.5+.5; if(any(lessThan(p,vec3(.005)))||any(greaterThan(p,vec3(.995))))return 1.; PCF(uSh1,p,uTime.z,.0009) }
 float shadow(vec3 w,vec3 n){ return shade(w,n)*folk(w,n); }
 vec3 tone(vec3 c){ c=max(c,0.)*.47; c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.); return pow(c,vec3(1./2.2)); }

@@ -22,9 +22,9 @@ if(q<.52f){add(0,0,0,lady_(),nRoute,-.31f,t0,sp);add(0,0,0,gent_(),nRoute,.31f,t
   // half the benches are taken
   for(int i=0;i<gSeats&&nSoul<MAXSOUL-4;i++){if(r.f()<.42f)continue;float x=gSeat[i].x,z=gSeat[i].z,e=.6f;V2 g{planSd(x+e,z)-planSd(x-e,z),planSd(x,z+e)-planSd(x,z-e)};float yaw=pfAtan2(g.x,-g.z);Place f(at(x,0,z,yaw));int n=1+(r.f()<.55f);float o=r.r(-.5f,.1f);for(int k=0;k<n;k++){V3 p=W({o+k*.62f,0,.04f});add(p.x,p.z,yaw,LSIT+((k+i)%4));}}}
 // place everyone for this instant, nearest detail first; returns how many are drawn
-inline int crowdPose(float t,const V3&eye,float reach,bool lone){static Inst tmp[MAXSOUL];static u8 bin[MAXSOUL];int n=0,cnt[NLOOK*2]={};
+inline int crowdPose(float t,const V3&eye,float reach,float close,bool lone){static Inst tmp[MAXSOUL];static u8 bin[MAXSOUL];int n=0,cnt[NLOOK*2]={};
   if(!lone)for(int i=0;i<nSoul;i++){const Soul&s=gSoul[i];float x=s.x,z=s.z,yaw=s.yaw;u8 ph=0;
     if(s.route>=0){const Route&R=gRoute[s.route];float L=(float)(R.n-1),d=s.t0+t*s.sp*1.12f;d-=floor_(d/(2*L))*(2*L);bool back=d>L;if(back)d=2*L-d;int k=(int)min_(d,L-1.001f);float f=d-k;const V2*q=gStep+R.first;V2 a=q[k],b=q[k+1],c=q[min_(k+2,R.n-1)];V2 dir=(b-a)*(1-f)+(c-b+(c.x==b.x&&c.z==b.z?b-a:V2{0,0}))*f;float l=max_(len(dir),1e-4f);dir=dir*(1/l);x=mix(a.x,b.x,f)-dir.z*s.off;z=mix(a.z,b.z,f)+dir.x*s.off;if(back)dir=dir*-1;yaw=pfAtan2(-dir.x,dir.z);ph=(u8)(1+(i*37)%250);}
     float dx=x-eye.x,dz=z-eye.z,d=sqrt_(dx*dx+dz*dz);if(d>reach)continue;if(d<1.25f){if(d<.35f)continue;float k=(1.25f-d)/d;x+=dx*k;z+=dz*k;}
-    int look=s.look,lod=d>26;tmp[n]={x,floorAt(x,z)+.008f,z,yaw,s.s,s.s,s.s,{s.tint,s.tint,s.tint,ph}};bin[n]=(u8)(look*2+lod);cnt[look*2+lod]++;n++;}
+    int look=s.look,lod=d>close;tmp[n]={x,floorAt(x,z)+.008f,z,yaw,s.s,s.s,s.s,{s.tint,s.tint,s.tint,ph}};bin[n]=(u8)(look*2+lod);cnt[look*2+lod]++;n++;}
   int at_[NLOOK*2],o=0;nBatch=0;for(int k=0;k<NLOOK*2;k++){at_[k]=o;if(cnt[k])gBatch[nBatch++]={k/2,k&1,o,cnt[k]};o+=cnt[k];}for(int i=0;i<n;i++)gFolk[at_[bin[i]]++]=tmp[i];return n;}
