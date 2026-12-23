@@ -2,6 +2,7 @@
 #pragma once
 #include "site.hpp"
 #include "marbles.hpp"
+
 constexpr Col STAFF=hex(0xE9E3D4),STAFF2=hex(0xDDD5C2),SHADEW=hex(0xCFC7B6),MRED=hex(0x8E3B2C),MBLUE=hex(0x3F5F86),OCHRE=hex(0xB98D43),
  PYR=hex(0x7F7C75),PYR2=hex(0x7C7A75),DARKW=hex(0x2C2724),SLATE=hex(0x5C5A58),TILEC=hex(0xA59C8C),IRONC=hex(0x23302A),BOARDW=hex(0xDCD5C6),GRASSC=hex(0x6C7A3C),STONE=hex(0xB9B2A4),DOMEC=hex(0x553229);
 constexpr float WIND=.84f; // S36: every flag streams toward image left
@@ -241,9 +242,6 @@ inline void flagstaff(){Place f(at(-63.4f,3.6f,72.6f,.3f));Paint p(hex(0x6d6760)
   for(int i=0;i<N;i++){float y0=H*i/N,y1=H*(i+1)/N,a=w(i),b=w(i+1);for(int k=0;k<4;k++){Place q(sub(fr,0,0,0,k*PI/2));rod({a,y0,a},{b,y1,b},.13f,.13f,4);rod({-a,y0,a},{b,y1,b},.055f,.055f,4);rod({a,y0,a},{-b,y1,b},.055f,.055f,4);rod({-b,y1,b},{b,y1,b},.07f,.07f,4);}}
   box(-1.3f,1.3f,H,H+.2f,-1.3f,1.3f);for(int k=0;k<4;k++){Place q(sub(fr,0,0,0,k*PI/2));rod({-1.25f,H+1.1f,1.25f},{1.25f,H+1.1f,1.25f},.05f,.05f,4);rod({1.25f,H,1.25f},{1.25f,H+1.1f,1.25f},.06f,.06f,4);}
   {Paint q(hex(0xD8D2C4),PAINTWOOD);rod({0,H-4,0},{0,73.4f,0},.30f,.10f,8);blob({0,73.6f,0},{.28f,.28f,.28f},8,6);}flag(0,72.6f,0,7.2f,4.3f,hex(0xffffff),WIND,true);}
-inline void athena(){Place f(at(81.7f,ground(81.7f,-2.5f),-2.5f));Paint p(STAFF,PLASTER);box(-2.4f,2.4f,-.3f,.6f,-2.4f,2.4f);box(-1.7f,1.7f,.6f,4.3f,-1.7f,1.7f,1.5f);box(-2,2,4.3f,4.8f,-2,2);
-  RY d[]={{1.15f,4.8f},{1.05f,6.2f},{.86f,8.0f},{.92f,8.9f},{.74f,9.2f},{.95f,10.1f},{.80f,10.8f},{.30f,11.0f},{.28f,11.35f}};lathe(d,18,0,0);blob({0,11.75f,0},{.38f,.48f,.40f},12,8);RY h[]={{.44f,11.85f},{.42f,12.2f},{.18f,12.5f}};lathe(h,12,0,0);for(int i=-3;i<=3;i++)blob({-.05f*i,12.62f-.03f*i*i,0},{.14f,.2f,.06f},6,4);
-  rod({.1f,10.4f,-.8f},{.75f,9.2f,-1.3f},.24f,.17f,7);rod({.75f,9.2f,-1.3f},{1.35f,10.3f,-1.35f},.17f,.12f,7);rod({1.4f,4.8f,-1.4f},{1.4f,12.7f,-1.4f},.06f,.05f,6);rod({.1f,10.4f,.8f},{.4f,8.8f,1.3f},.24f,.17f,7);{Place q(sub(fr,.3f,6.4f,1.5f,.2f));RY s[]={{0,.18f},{.7f,.1f},{1.05f,0}};(void)s;blob({0,.4f,0},{.18f,1.25f,1.1f},14,8);}block(-2.4f,2.4f,-2.4f,2.4f);}
 // ============ NEGRO BUILDING (S37, S07) ============
 inline void negroBuilding(){ // west front on the lake, facing -X. Local +z = out toward the lake.
   Place f(at(186.6f,2.15f,-122.6f,PI/2)); Paint p(STAFF,PLASTER); constexpr float L=40.2f; Col g=hex(0x4b4a45);
