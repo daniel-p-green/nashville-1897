@@ -3,22 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Lake Watauga, Nashville, 1897 (reconstruction)</title>
+<title>Nashville 1897: walk the Tennessee Centennial Exposition</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="shell.css">
 </head>
-<body>
-<canvas id="view" tabindex="0" aria-label="A walkable reconstruction of the shore of Lake Watauga at the Tennessee Centennial Exposition. Arrow keys or W A S D to walk, drag to look around."></canvas>
-<div id="photo" hidden><img alt="The left half of the 1897 stereograph this view was matched to" draggable="false"><div id="edge" role="slider" tabindex="0" aria-label="Photograph and reconstruction divider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div>
+<body class="arriving">
+<canvas id="view" tabindex="0" aria-label="The exposition grounds in 3D. W A S D or arrow keys to walk, drag to look around, M for the map."></canvas>
+<div id="photo" hidden><img alt="" draggable="false"><div id="edge" role="slider" tabindex="0" aria-label="Divider between photograph and model" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div></div>
 <div id="veil"></div>
 <div id="stick" hidden><i></i></div>
-<header id="label"><b>Lake Watauga, Nashville, 1897</b><span>A reconstruction</span></header>
 <p id="hint" role="status"></p>
-<nav id="bar">
-  <button id="boat" hidden></button>
-  <button id="home" title="Key R">Photograph’s spot</button>
-  <button id="compare" title="Key C" aria-pressed="false" hidden>Compare photograph</button>
+
+<main id="arrive">
+  <h1>Nashville, 1897</h1>
+  <p id="msg" role="status">Building the fairground…</p>
+  <div id="prog"><i></i></div>
+  <button id="retry" class="main" hidden>Try again</button>
+  <div id="enter" hidden>
+    <p>Walk the Tennessee Centennial Exposition, rebuilt to scale from its engineer’s plan and its photographs.</p>
+    <div class="row"><button id="go" class="main">Walk in</button><button id="gomap">Open the map</button></div>
+  </div>
+</main>
+
+<button id="here" hidden aria-live="polite"><b></b><span></span></button>
+<button id="boat" hidden></button>
+<nav id="tools" hidden>
+  <button id="mini" title="Map (M)" aria-label="Open the map"><canvas width="336" height="336"></canvas></button>
+  <button id="reset" title="Back to the last stop (R)">Back to last stop</button>
 </nav>
-<div id="load" role="status"><div><b>Lake Watauga, Nashville, 1897</b><p id="msg">Building the shoreline…</p><div id="prog"><i></i></div><button id="retry" hidden>Try again</button></div></div>
+
+<aside id="card" hidden aria-labelledby="ctitle">
+  <button class="x" aria-label="Close">Close</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <h2 id="ctitle"></h2>
+  <div id="ctext"></div>
+  <p id="cbasis"></p>
+  <div class="row"><button id="stand" class="main" hidden></button><button id="next"></button></div>
+</aside>
+<div id="cmp" hidden><button id="cmpx" class="main">Back to walking</button></div>
+
+<section id="map" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div id="sheet">
+    <header><h2 id="mtitle">The grounds in 1897</h2><button class="x" aria-label="Close the map">Close</button></header>
+    <div id="plan"><div id="paper"><canvas></canvas><div id="pins"></div><div id="you" aria-hidden="true"><svg viewBox="-20 -20 40 40"><path d="M0 0 L-9 -18 A20 20 0 0 1 9 -18 Z"/><circle r="5"/></svg></div></div></div>
+    <div id="side"><ol id="stops"></ol>
+      <ul id="key"><li class="k-photo">Built from photographs</li><li class="k-words">Built from descriptions</li><li class="k-plan">Position known, look guessed</li></ul></div>
+  </div>
+</section>
+<script src="places.js"></script>
 <script src="shell.js"></script>
 </body>
 </html>

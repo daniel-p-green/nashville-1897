@@ -1,8 +1,0 @@
-S39 fitted to Parthenon only: rms 3.6px; camera X -242.5 Y 50.6 Z -135.3 m = M01 px (381,425); yaw 170.6 pitch -14.3 roll -4.28 f 3447px cx 718
-   pyramid apex                     x pred 788 obs 766 (+22px = +1.8 m) y pred 617 obs 626 (-9px = +0.7 m)  @284 m
-   pyramid W deck left              x pred 623 obs 605 (+18px = +1.4 m) y pred 918 obs 900 (+18px = -1.4 m)  @273 m
-   pyramid W deck right             x pred 901 obs 856 (+45px = +3.5 m) y pred 906 obs 892 (+13px = -1.0 m)  @268 m
-   Athena base                      x pred 1471 obs 1502 (-32px = -3.2 m) y pred 828 obs 855 (-27px = +2.7 m)  @342 m
-   Athena head (40 ft incl. pedestal) x pred 1468 obs 1495 (-27px = -2.6 m) y pred 704 obs 736 (-32px = +3.2 m)  @339 m
-S29 fitted to pyramid only: rms 2.3px; camera X -67.2 Y 1.6 Z -260.1 m = M01 px (571,290); yaw 131.0 pitch -5.3 roll 0.97 f 3729px cx 1145
-   K. of P. dome axis (M01)         x pred 1961 obs 2158 (-197px = -7.8 m)  @148 m

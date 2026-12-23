@@ -9,13 +9,13 @@ struct Inst{float x,y,z,yaw,sx,sy,sz;u8 c[4];}; static_assert(sizeof(Inst)==32);
 constexpr int MAXINST=260000; inline Inst gInst[MAXINST]; inline int nInst=0;
 inline void inst(float x,float y,float z,float yaw,float sx,float sy,float sz,Col c={255,255,255},u8 ao=255){if(nInst<MAXINST)gInst[nInst++]={x,y,z,yaw,sx,sy,sz,{c.r,c.g,c.b,ao}};else gOverflow=true;}
 // props that repeat are drawn from one prototype each
-struct Proto{Range mesh;int inst0,count;float radius,range;}; enum{BALUSTER,LAMP,LAMPTALL,TREE0,TREE1,TREE2,SHRUB,FOLIAGE,TUFT,REED,CANNA,PALM,NPROTO}; inline Proto gProto[NPROTO];
+struct Proto{Range mesh;int inst0,count;float radius,range;}; enum{BALUSTER,LAMP,LAMPTALL,TREE0,TREE1,TREE2,SHRUB,FOLIAGE,TUFT,REED,CANNA,PALM,TREEF0,TREEF1,TREEF2,AGAVE,BLOOM,CROP,LILYPAD,NPROTO}; inline Proto gProto[NPROTO];
 struct Want{int kind;Inst i;}; inline Want gWant[MAXINST]; inline int nWant=0;
 inline void want(int k,float x,float y,float z,float yaw,float s,Col c={255,255,255},float sy=-1,u8 ao=255){if(nWant<MAXINST)gWant[nWant++]={k,{x,y,z,yaw,s,sy<0?s:sy,s,{c.r,c.g,c.b,ao}}};else gOverflow=true;}
 inline void wantL(int k,float x,float y,float z,float s=1,Col c={255,255,255}){V3 p=W({x,y,z});want(k,p.x,p.y,p.z,pfAtan2(fr.s,fr.c),s,c);}
 // ---- obstacles for walking ----
-struct Obs{float x,z,c,s,hx,hz;}; inline Obs gObs[600]; inline int nObs=0;
-inline void block(float x0,float x1,float z0,float z1){V3 m=W({(x0+x1)*.5f,0,(z0+z1)*.5f});if(nObs<600)gObs[nObs++]={m.x,m.z,fr.c,fr.s,abs_(x1-x0)*.5f,abs_(z1-z0)*.5f};}
+struct Obs{float x,z,c,s,hx,hz;}; inline Obs gObs[4000]; inline int nObs=0;
+inline void block(float x0,float x1,float z0,float z1){V3 m=W({(x0+x1)*.5f,0,(z0+z1)*.5f});if(nObs<4000)gObs[nObs++]={m.x,m.z,fr.c,fr.s,abs_(x1-x0)*.5f,abs_(z1-z0)*.5f};}
 
 inline void fluted(float cx,float cz,float r0,float r1,float y0,float y1,int flutes,int rings){
   constexpr int S=4; u32 b=(u32)nV; int row=flutes*(S+1);
@@ -47,8 +47,8 @@ inline void hip(float x0,float x1,float z0,float z1,float y,float h,float in){V3
   if(alongX){quad(a,b,q,p,{0,1,-1});quad(d,c,q,p,{0,1,1});quad(a,d,p,p,{-1,1,0});quad(b,c,q,q,{1,1,0});}else{quad(a,d,q,p,{-1,1,0});quad(b,c,q,p,{1,1,0});quad(a,b,p,p,{0,1,-1});quad(d,c,q,q,{0,1,1});}}
 inline void flagpole(float x,float y,float z,float h,float r,float fw,float fh,Col c,float dir,int style){ // the flag itself is added to the flag mesh later
   Paint p(style==1?hex(0xE8E4DA):hex(0x4a4038),PAINTWOOD);rod({x,y,z},{x,y+h,z},r,r*.45f,7);blob({x,y+h+.08f,z},{r*1.4f,r*1.6f,r*1.4f},6,4);(void)fw;(void)fh;(void)c;(void)dir;}
-struct FlagW{V3 p;float w,h,yaw;Col c;u8 us;}; inline FlagW gFlags[160]; inline int nFlags=0;
-inline void flag(float x,float y,float z,float w,float h,Col c,float yaw,bool us=false){V3 p=W({x,y,z});if(nFlags<160)gFlags[nFlags++]={p,w,h,yaw,c,(u8)us};}
+struct FlagW{V3 p;float w,h,yaw;Col c;u8 us;}; inline FlagW gFlags[900]; inline int nFlags=0;
+inline void flag(float x,float y,float z,float w,float h,Col c,float yaw,bool us=false){V3 p=W({x,y,z});if(nFlags<900)gFlags[nFlags++]={p,w,h,yaw,c,(u8)us};}
 
 // ============ THE PARTHENON ============
 inline void figure(float x,float y,float z,float h,float lean,u32 seed){ // carved relief massing: torso, head, limbs. Sculpture, not people.
@@ -189,21 +189,13 @@ inline void kiosk(){V2 c=fromLocal(97.5f,-16.9f);float g=ground(c.x,c.z);Place f
 // ============ COMMERCE, EDUCATION, K. OF P., FLAGSTAFF ============
 inline void domeOn(float x,float z,float y,float r,float h,Col c,Mat m,int seg=28){Paint p(c,m);RY q[9];for(int i=0;i<9;i++){float a=PI*.5f*i/8;q[i]={r*pfCos(a)+.001f,y+h*pfSin(a)};}latheN(q,9,seg,x,z);}
 inline void commerce(){float g=3.4f;Place f(at(-208,g,0));Paint p(STAFF,PLASTER);
-  // long wings: east face at x=78 (world -130)
-  for(int s=-1;s<=1;s+=2){{Place q(sub(fr,78,0,s*56.f,-PI/2));arcadeWall(-34,34,0,12.6f,11,3.2f,1.4f,7.6f,true,.7f,hex(0x4a4a46));for(int i=0;i<=11;i++){float x=-34+i*68.f/11;box(x-.45f,x+.45f,0,12.2f,0,.32f);}box(-34.4f,34.4f,12.2f,13.1f,-.2f,.8f);box(-34.2f,34.2f,13.1f,14.4f,-.2f,.2f);for(int i=0;i<=11;i++){float x=-34+i*68.f/11;box(x-.4f,x+.4f,13.1f,14.9f,-.3f,.4f);if(i%2){Paint w(BOARDW,PAINTWOOD);rod({x,14.9f,0},{x,19.5f,0},.06f,.03f,5);flag(x,19.4f,0,1.7f,1.f,i%4==1?hex(0x9C3F2F):hex(0x35527E),WIND);}}}
-    {Place q(sub(fr,39,0,s*90.f,s>0?0:PI));arcadeWall(-39,39,0,12.6f,12,3.2f,1.4f,7.6f,true,.6f,hex(0x4a4a46));box(-39.4f,39.4f,12.2f,13.1f,-.2f,.8f);box(-39.2f,39.2f,13.1f,14.4f,-.2f,.2f);}}
-  {Paint t(SLATE,ROOF);hip(1,77,-89,89,12.6f,6.5f,36);}
-  // central pavilion with giant order, attic and the open colonnaded drum
-  box(56,80,0,17.2f,-22,22,5);{Place q(sub(fr,80.05f,0,0,-PI/2));arcadeWall(-22,22,0,17.2f,7,3.9f,.2f,9.2f,true,1.6f,hex(0x2f2d2a));for(int i=0;i<=7;i++){float x=-22+i*44.f/7;RY c[]={{.78f,0},{.72f,.4f},{.66f,.6f},{.56f,13.2f},{.86f,14.2f},{.86f,14.5f}};lathe(c,12,x,1.3f);box(x-1,x+1,14.5f,14.9f,.3f,2.3f);}box(-23.4f,23.4f,14.9f,16.6f,0,2.2f);box(-23.9f,23.9f,16.6f,17.3f,0,3.0f);box(-22.6f,22.6f,17.3f,19.6f,.2f,1.6f);}
-  for(int d=-1;d<=1;d+=2){Place q(sub(fr,68,0,d*22.05f,d>0?0:PI));arcadeWall(-12,12,0,17.2f,4,3.4f,1.4f,9.0f,true,.6f,hex(0x3f3e3a));box(-12.4f,12.4f,14.9f,16.6f,-.1f,.6f);box(-12.6f,12.6f,16.6f,17.3f,-.1f,1.0f);box(-12,12,17.3f,19.6f,-.2f,.3f);}
-  {Paint t(SLATE,ROOF);box(56,80,17.2f,17.5f,-22,22);}
   float dx=57.8f,dz=.55f;box(dx-11,dx+11,17,20.2f,dz-11,dz+11,5);RY b[]={{10.4f,20.2f},{10.4f,21.f},{9.6f,21.2f},{9.6f,22.9f},{9.9f,23.0f},{9.9f,23.3f},{0,23.3f}};lathe(b,36,dx,dz);
   {Paint q(hex(0xB9B0A0),PLASTER);RY c[]={{6.4f,23.3f},{6.4f,31.2f}};lathe(c,28,dx,dz);}
   for(int i=0;i<18;i++){float a=2*PI*i/18;RY c[]={{.52f,23.3f},{.42f,23.6f},{.36f,30.2f},{.56f,30.9f},{.56f,31.2f}};lathe(c,9,dx+8.6f*pfCos(a),dz+8.6f*pfSin(a));}
   RY e[]={{6.2f,31.2f},{9.3f,31.2f},{9.3f,32.1f},{9.8f,32.3f},{9.9f,32.8f},{9.2f,32.9f},{9.0f,33.2f}};lathe(e,36,dx,dz);domeOn(dx,dz,33.1f,9.0f,4.8f,hex(0x8d8578),TILE,36);
   RY l[]={{3.5f,37.8f},{3.5f,38.5f},{2.9f,38.6f}};lathe(l,18,dx,dz);for(int i=0;i<8;i++){float a=2*PI*(i+.5f)/8;RY c[]={{.24f,38.5f},{.2f,42.2f}};lathe(c,7,dx+2.7f*pfCos(a),dz+2.7f*pfSin(a));}RY m[]={{2.2f,42.2f},{3.3f,42.2f},{3.3f,42.7f},{2.6f,42.9f}};lathe(m,18,dx,dz);domeOn(dx,dz,42.8f,2.7f,1.8f,hex(0x8d8578),TILE,18);
   {Paint w(BOARDW,PAINTWOOD);rod({dx,44.4f,dz},{dx,50.f,dz},.1f,.05f,6);}flag(dx,49.8f,dz,3.1f,1.9f,hex(0x9C3F2F),WIND);
-  for(int i=0;i<12;i++)box(80+2.2f+i*.42f,80+2.7f+i*.42f,-1,2.0f-i*.17f,-13,13);}
+}
 inline void education(){Place f(at(-54.1f,2.9f,-98.3f,-.245f));Paint p(STAFF,PLASTER);
   for(int k=0;k<4;k++){Place q(sub(fr,0,0,0,k*PI/2));Place w(sub(fr,0,0,21.95f));arcadeWall(-21.95f,21.95f,0,11.4f,9,2.5f,1.3f,6.6f,true,.6f,hex(0x474640));for(int i=0;i<=9;i++){float x=-21.95f+i*43.9f/9;box(x-.42f,x+.42f,0,11.f,0,.38f);box(x-.55f,x+.55f,10.2f,11.f,0,.5f);}
     box(-22.5f,22.5f,11.f,12.1f,-.3f,1.f);box(-22.2f,22.2f,12.1f,13.0f,-.2f,.2f);
@@ -281,18 +273,8 @@ inline void rialto(){Place f(at(RX,0,RZ));Paint p(STAFF,PLASTER);constexpr int N
   for(int s=-1;s<=1;s+=2)for(int d=-1;d<=1;d+=2){float z=d*6.3f;box(s*3.1f-.45f,s*3.1f+.45f,5.1f,11.f,z-2.4f,z-1.5f,2);box(s*3.1f-.45f,s*3.1f+.45f,5.1f,11.f,z+1.5f,z+2.4f,2);block(s*3.1f-.5f,s*3.1f+.5f,z-2.4f,z-1.5f);block(s*3.1f-.5f,s*3.1f+.5f,z+1.5f,z+2.4f);}
   box(-3.9f,3.9f,11,12.2f,-9.f,9.f,3);{Paint t(DOMEC,TILE);hip(-4.2f,4.2f,-9.2f,9.2f,12.2f,3.6f,4.1f);}{Paint w(hex(0x5a5048),PAINTWOOD);rod({0,15.6f,0},{0,20.f,0},.07f,.03f,5);}flag(0,19.9f,0,2.2f,1.3f,hex(0x35527E),WIND);
 }
-inline void backdrop(){ // surrounding mass only: volumes and rooflines from M01 footprints and the Guide's sizes, detail INFER
-  auto hall=[&](float x,float z,float yaw,float lx,float lz,float h,Col roof,int bx,int bz){Place f(at(x,2.6f,z,yaw));Paint p(STAFF2,PLASTER);for(int k=0;k<4;k++){float a=k&1?lz:lx,b=k&1?lx:lz;Place q(sub(fr,0,0,0,k*PI/2));Place w(sub(fr,0,0,b*.5f));arcadeWall(-a*.5f,a*.5f,-1,h,k&1?bz:bx,2.6f,1.4f,h*.55f,true,.4f,hex(0x4a4a45),false,0);box(-a*.5f-.5f,a*.5f+.5f,h-.7f,h+.2f,-.4f,.8f);}Paint t(roof,ROOF);hip(-lx*.5f,lx*.5f,-lz*.5f,lz*.5f,h,h*.45f,min_(lx,lz)*.45f);block(-lx*.5f,lx*.5f,-lz*.5f,lz*.5f);};
-  auto M=[](float mx,float my){return V2{(mx-643.6f)*.9237f,(my-571.4f)*.9237f};};
-  V2 a=M(560,315);a.x-=26;hall(a.x,a.z,1.30f,122,36,12,SLATE,17,5); a=M(700,190);hall(a.x,a.z,0,160,61,14,hex(0x9a8a5a),20,8);{Place f(at(a.x,16.6f,a.z));domeOn(0,0,3,13,11,hex(0xB98D43),TILE,28);for(int s=-1;s<=1;s+=2)for(int d=-1;d<=1;d+=2)domeOn(s*62.f,d*22.f,0,6,6,hex(0xB98D43),TILE,18);}
-  a=M(838,280);hall(a.x,a.z,1.18f,114,42,14,SLATE,16,6); a=M(617,700);hall(a.x,a.z,0,40,20,11,SLATE,7,4); a=M(712,748);hall(a.x,a.z,0,56,40,15,SLATE,8,6);{Place f(at(a.x,2.6f,a.z-10));Paint p(STAFF,PLASTER);box(-3.4f,3.4f,0,34,-3.4f,3.4f,5);domeOn(0,0,34,3.4f,5,DOMEC,TILE,16);} a=M(828,745);hall(a.x,a.z,.2f,120,38,12,SLATE,17,5);
-  // bandstand
-  {V2 b=M(768,597);Place f(at(b.x,ground(b.x,b.z),b.z));Paint p(STAFF2,PLASTER);RY q[]={{4.6f,-.3f},{4.6f,1.1f},{0,1.1f}};lathe(q,8,0,0);for(int i=0;i<8;i++){float t=2*PI*i/8;rod({4.2f*pfCos(t),1.1f,4.2f*pfSin(t)},{4.2f*pfCos(t),4.4f,4.2f*pfSin(t)},.09f,.08f,6);}domeOn(0,0,4.4f,5.f,2.4f,DOMEC,TILE,16);}
-  // small dark-roofed pavilion right of the pyramid in S36
-  {V2 b=fromLocal(150,38.9f);Place f(at(b.x,ground(b.x,b.z),b.z,CAMYAW));{Paint q(hex(0x5a5048),PAINTWOOD);for(int s=-1;s<=1;s+=2)for(int d=-1;d<=1;d+=2)rod({s*1.9f,0,d*1.9f},{s*1.9f,2.5f,d*1.9f},.09f,.09f,6);}Paint q(hex(0x413a36),TILE);hip(-2.7f,2.7f,-2.7f,2.7f,2.5f,2.0f,2.6f);}
-  // grotto island castle tower
-  {V2 b=P(800,300);Place f(at(b.x,ground(b.x,b.z)-.4f,b.z));Paint p(hex(0x8f8676),ROCK);RY q[]={{3.2f,0},{2.4f,3},{2.1f,9.5f},{2.5f,9.8f},{2.5f,11},{2.1f,11},{2.1f,10.2f},{0,10.2f}};lathe(q,14,0,0);for(int i=0;i<8;i++){float t=2*PI*i/8;blob({2.3f*pfCos(t),11.2f,2.3f*pfSin(t)},{.42f,.4f,.42f},5,4);}}
-}
+inline void backdrop(){ // small dark-roofed pavilion right of the pyramid in S36
+  V2 b=fromLocal(150,38.9f);Place f(at(b.x,ground(b.x,b.z),b.z,CAMYAW));{Paint q(hex(0x5a5048),PAINTWOOD);for(int s=-1;s<=1;s+=2)for(int d=-1;d<=1;d+=2)rod({s*1.9f,0,d*1.9f},{s*1.9f,2.5f,d*1.9f},.09f,.09f,6);}Paint q(hex(0x413a36),TILE);hip(-2.7f,2.7f,-2.7f,2.7f,2.5f,2.0f,2.6f);}
 inline void gondola(){ // about 10.5 m, black hull, raised iron prow; local +x forward, y=0 waterline
   Paint p(hex(0x1d1a19),PAINTWOOD);constexpr int N=22,M=8;auto sec=[&](int i,int j,bool in){float t=(float)i/N*2-1,w=(in?.60f:.70f)*sqrt_(max_(1-abs_(t)*abs_(t)*abs_(t),0.f)),sh=.42f+.95f*(t*t*t*t)*(t>0?1.15f:.95f),b=-.16f+.95f*t*t*t*t+(in?.10f:0),a=PI*j/M;return V3{t*5.2f,mix(sh,b,pfSin(a)),-w*pfCos(a)};};
   for(int in=0;in<2;in++)for(int i=0;i<N;i++)for(int j=0;j<M;j++){V3 a=sec(i,j,in),b=sec(i+1,j,in),c=sec(i+1,j+1,in),d=sec(i,j+1,in);V3 o{0,in?1.f:-.4f,((a.z+c.z)*.5f)*(in?-3.f:3.f)};quad(a,b,c,d,o);}

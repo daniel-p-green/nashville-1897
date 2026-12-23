@@ -1,6 +1,6 @@
 // Prototypes that repeat (balusters, lamps, trees, bedding, grass) and where they grow.
 #pragma once
-#include "world.hpp"
+#include "quarter.hpp"
 inline void rhomb(V3 c,V3 d,V3 w,V3 n){u32 a=vert(c-d,n,0,.5f),b=vert(c+w,n,.5f,1),e=vert(c+d,n,1,.5f),f=vert(c-w,n,.5f,0);tri(a,b,e);tri(a,e,f);}
 inline void roundleaf(V3 c,V3 d,V3 w,V3 n){u32 a=vert(c-d,n,0,.5f),b=vert(c-d*.35f+w*.9f,n,.3f,1),e=vert(c+d*.45f+w*.7f,n,.7f,1),f=vert(c+d,n,1,.5f),g=vert(c+d*.45f-w*.7f,n,.7f,0),h=vert(c-d*.35f-w*.9f,n,.3f,0);tri(a,b,h);tri(b,e,g);tri(b,g,h);tri(e,f,g);}
 inline V3 rdir(Rng&r){float z=r.r(-1,1),a=r.r(0,2*PI),q=sqrt_(1-z*z);return{q*pfCos(a),z,q*pfSin(a)};}
@@ -20,9 +20,9 @@ inline void protos(){
   auto lamp=[&](float h){Paint p(IRONC,IRON);RY r[]={{.17f,0},{.17f,.22f},{.10f,.32f},{.085f,.9f},{.11f,.95f},{.055f,1.02f},{.045f,h-.75f},{.09f,h-.72f},{.05f,h-.62f},{.12f,h-.52f}};lathe(r,9,0,0);{Paint q(hex(0xECE8DC),GLOBE);blob({0,h-.33f,0},{.19f,.22f,.19f},12,8);}RY c[]={{.27f,h-.14f},{.10f,h+.04f},{.06f,h+.14f},{.01f,h+.24f}};lathe(c,10,0,0);for(int i=0;i<4;i++){float a=i*PI/2;rod({.12f*pfCos(a),h-.52f,.12f*pfSin(a)},{.23f*pfCos(a),h-.13f,.23f*pfSin(a)},.012f,.012f,4);}};
   begin(LAMP,420);lamp(4.6f);end(LAMP);begin(LAMPTALL,420);lamp(6.9f);end(LAMPTALL);
   for(int k=0;k<3;k++){begin(TREE0+k,900);Rng r{(u32)(k*91+7)};float H=k==0?9.5f:k==1?12.5f:7.0f;{Paint b(hex(0x5A4C3E),BARK);rod({0,-.3f,0},{.12f,H*.36f,.05f},.24f,.17f,8);
-      V3 top{.12f,H*.36f,.05f};for(int i=0;i<7;i++){float a=i*2.4f+r.f();V3 e{pfCos(a)*H*.22f*r.r(.6f,1),H*r.r(.52f,.82f),pfSin(a)*H*.22f*r.r(.6f,1)};rod(top,e,.11f,.035f,5);}}
-    Paint p(hex(0xFFFFFF),LEAF);int cl=k==1?30:24;V3 qc[32];float Rc[32];for(int c=0;c<cl;c++){V3 d=rdir(r);qc[c]={d.x*H*.27f*r.r(.35f,1.05f),H*.62f+d.y*H*.29f*r.r(.4f,1),d.z*H*.27f*r.r(.35f,1.05f)};Rc[c]=H*r.r(.08f,.135f);}
-      for(int i=0;i<120;i++)for(int c=0;c<cl;c++){V3 q=qc[c];float R=Rc[c];V3 e=rdir(r);V3 a=norm(cross(e,rdir(r))),w=norm(cross(e,a));V3 pos=q+V3{e.x*R,e.y*R*.75f,e.z*R}*r.r(.75f,1.05f);V3 n=norm(e*.8f+norm(pos-V3{0,H*.55f,0})*.8f);float depth=clamp(len(pos-V3{0,H*.62f,0})/(H*.34f),0,1);gC=vary(hex(0x53652F),r.r(.75f,1.25f)*mix(.55f,1.05f,depth));float s=r.r(.085f,.15f)*(i<40?1.25f:1.f);rhomb(pos,a*s*1.35f,w*s*.75f,n);}end(TREE0+k);}
+      V3 top{.12f,H*.36f,.05f};for(int i=0;i<7;i++){float a=i*2.4f+r.f();V3 e{pfCos(a)*H*.27f*r.r(.6f,1),H*r.r(.50f,.82f),pfSin(a)*H*.27f*r.r(.6f,1)};rod(top,e,.11f,.035f,5);}}
+    Paint p(hex(0xFFFFFF),LEAF);int cl=k==1?30:24;V3 qc[32];float Rc[32];for(int c=0;c<cl;c++){V3 d=rdir(r);float rx=r.r(.45f,1.08f);qc[c]={d.x*H*.31f*rx,H*.62f+d.y*H*.30f*r.r(.45f,1),d.z*H*.31f*rx};Rc[c]=H*r.r(.085f,.155f);}
+      for(int i=0;i<230;i++)for(int c=0;c<cl;c++){V3 q=qc[c];float R=Rc[c];V3 e=rdir(r);V3 a=norm(cross(e,rdir(r))),w=norm(cross(e,a));V3 pos=q+V3{e.x*R,e.y*R*.75f,e.z*R}*r.r(.75f,1.05f);V3 n=norm(e*.8f+norm(pos-V3{0,H*.55f,0})*.8f);float depth=clamp(len(pos-V3{0,H*.62f,0})/(H*.34f),0,1);gC=vary(hex(0x53652F),r.r(.75f,1.25f)*mix(.55f,1.05f,depth));float s=r.r(.062f,.11f)*(i<60?1.25f:1.f);rhomb(pos,a*s*1.35f,w*s*.75f,n);}end(TREE0+k);}
   begin(SHRUB,330);{Rng r{5};Paint p(hex(0xFFFFFF),LEAF);for(int i=0;i<520;i++){V3 e=rdir(r);if(e.y<-.2f)e.y*=-.5f;float R=r.r(.72f,1.05f)+.22f*pfSin(e.x*5+1)*pfSin(e.z*6);V3 pos{e.x*R,e.y*R*.95f+.1f,e.z*R};V3 a=norm(cross(e,rdir(r))),w=norm(cross(e,a));gC=vary(hex(0x4E5E2E),r.r(.65f,1.3f)*mix(.6f,1.1f,clamp(e.y,0,1)));float s=r.r(.06f,.11f);rhomb(pos,a*s*1.4f,w*s*.75f,norm(e+V3{0,.4f,0}));}}end(SHRUB);
   begin(FOLIAGE,95);{Rng r{9};Paint p(hex(0xFFFFFF),LEAF);for(int i=0;i<120;i++){float a=r.r(0,2*PI),q=sqrt_(r.f())*.42f,h=(.44f-.55f*q*q)*r.r(.62f,1.05f);V3 pos{q*pfCos(a),h,q*pfSin(a)};float b=a+r.r(-1,1),tl=r.r(-.5f,.35f);V3 d{pfCos(b)*pfCos(tl),pfSin(tl),pfSin(b)*pfCos(tl)};V3 w=norm(cross(d,{r.r(-.4f,.4f),1,r.r(-.4f,.4f)}));V3 n=norm(cross(w,d));if(n.y<0)n=n*-1;gC=vary(hex(0x47522F),r.r(.6f,1.3f)*mix(.45f,1.12f,h/.44f));float s=r.r(.026f,.046f);roundleaf(pos,d*s*1.35f,w*s*.8f,norm(n+V3{pfCos(a)*.5f,.5f,pfSin(a)*.5f}));}}end(FOLIAGE);
   begin(TUFT,24);{Rng r{31};Paint p(hex(0xFFFFFF),LEAF);for(int i=0;i<26;i++){float a=r.r(0,2*PI),q=sqrt_(r.f())*.19f,h=r.r(.035f,.125f),b=r.r(0,2*PI),ln=r.r(.02f,.09f),w=r.r(.0019f,.0036f);V3 o{q*pfCos(a),-.012f,q*pfSin(a)},l{pfCos(b)*ln,0,pfSin(b)*ln},s{-pfSin(b)*w,0,pfCos(b)*w};V3 n=norm(V3{pfCos(b)*.35f,1,pfSin(b)*.35f});
@@ -31,7 +31,15 @@ inline void protos(){
   begin(CANNA,190);{Rng r{61};for(int i=0;i<5;i++){float a=i*1.26f+r.f(),q=.10f+.08f*r.f(),h=r.r(.75f,1.15f);{Paint p(hex(0x5E6F3B),LEAF);rod({q*pfCos(a),-.05f,q*pfSin(a)},{q*1.5f*pfCos(a),h,q*1.5f*pfSin(a)},.014f,.009f,4);}
       for(int k=0;k<4;k++)sheet({q*pfCos(a)*(1+.12f*k),h*(.18f+.2f*k),q*pfSin(a)*(1+.12f*k)},a+k*2.5f+r.f(),1.15f,.9f,r.r(.34f,.5f),.14f,.25f,vary(hex(0x566B38),r.r(.75f,1.15f)),(u32)(i*9+k),5,2,false);
       if(i==0){Paint p(hex(0xA8503A),PAINTWOOD);for(int k=0;k<6;k++){V3 e=rdir(r);rhomb(V3{q*1.55f*pfCos(a),h+.10f,q*1.55f*pfSin(a)}+e*.055f,norm(cross(e,{0,1,.2f}))*.06f,e*.045f,e);}}}}end(CANNA);
-  gProto[PALM]={};
+  // distant trees: the same crowns with a few large leaf clusters
+  for(int k=0;k<3;k++){begin(TREEF0+k,2600);Rng r{(u32)(k*91+7)};float H=k==0?9.5f:k==1?12.5f:7.0f;{Paint b(hex(0x5A4C3E),BARK);rod({0,-.3f,0},{.1f,H*.5f,.05f},.24f,.12f,4);}Paint p(hex(0xFFFFFF),LEAF);for(int i=0;i<150;i++){V3 e=rdir(r);float R=r.r(.55f,1.f)+.18f*pfSin(e.x*6+k)*pfSin(e.z*5+e.y*4);V3 pos{e.x*H*.34f*R,H*.62f+e.y*H*.36f*R,e.z*H*.34f*R};V3 a=norm(cross(e,rdir(r))),w=norm(cross(e,a));gC=vary(hex(0x53652F),r.r(.6f,1.1f)*mix(.6f,1.05f,R)*mix(.72f,1.05f,e.y*.5f+.5f));float s=H*r.r(.055f,.085f);rhomb(pos,a*s*1.2f,w*s*.85f,norm(e+V3{0,.25f,0}));}end(TREEF0+k);}
+  begin(PALM,260);{Rng r{71};{Paint p(hex(0x6b5b48),BARK);rod({0,0,0},{.05f,2.3f,0},.17f,.13f,9);for(int i=0;i<14;i++){float a=i*2.4f,y=.25f+i*.145f;rod({.12f*pfCos(a),y,.12f*pfSin(a)},{.23f*pfCos(a),y+.15f,.23f*pfSin(a)},.035f,.012f,4);}}
+    for(int i=0;i<22;i++){float a=i*2.39996f,up=mix(1.15f,-.25f,i/21.f),L=r.r(1.5f,2.1f);Paint p(vary(hex(0x55672f),r.r(.7f,1.2f)),LEAF);V3 q{.05f,2.35f,0};float an=up;V3 dir{};for(int k=0;k<9;k++){dir={pfCos(an)*pfCos(a),pfSin(an),pfCos(an)*pfSin(a)};V3 n=q+dir*(L/9);V3 sd{-pfSin(a),0,pfCos(a)};rod(q,n,.013f,.011f,3);if(k)for(int s=-1;s<=1;s+=2)for(int j=0;j<2;j++){V3 b=q+dir*(L/18*j);float l=.42f*pfSin(PI*(k+.5f)/10.f)+.08f;V3 t=b+sd*(s*l*.8f)+dir*(l*.55f)+V3{0,-.10f-.05f*k*.2f,0};V3 nn=norm(cross(dir,sd));if(nn.y<0)nn=nn*-1;u32 x=vert(b-dir*.022f,nn,0,.5f),y=vert(b+dir*.022f,nn,0,.6f),z=vert(t,nn,1,.5f);tri(x,y,z);}q=n;an-=.19f;}}
+    {Paint p(hex(0x8c5a40),PLASTER);RY t[]={{.34f,-.05f},{.42f,.42f},{.46f,.44f},{.46f,.5f},{.38f,.5f},{.36f,.44f},{0,.44f}};lathe(t,14,0,0);}}end(PALM);
+  begin(AGAVE,140);{Rng r{83};{Paint p(CREAM,PLASTER);RY t[]={{.30f,0},{.28f,.08f},{.40f,.42f},{.46f,.52f},{.46f,.58f},{.38f,.58f},{0,.54f}};lathe(t,16,0,0);}for(int i=0;i<26;i++){float a=i*2.39996f,u=i/25.f;sheet({.05f*pfCos(a),.55f,.05f*pfSin(a)},a,mix(1.35f,.25f,u),mix(.25f,.75f,u),r.r(.62f,.85f),.11f,.35f,vary(hex(0x7d8f73),r.r(.8f,1.1f)),i,6,2,false);}}end(AGAVE);
+  begin(BLOOM,150);{Rng r{97};Paint p(hex(0xFFFFFF),LEAF);for(int i=0;i<46;i++){float a=r.r(0,2*PI),q=sqrt_(r.f())*.26f,h=r.r(.10f,.30f);V3 pos{q*pfCos(a),h,q*pfSin(a)};V3 e=norm(V3{pfCos(a)*.5f,1,pfSin(a)*.5f});gC=vary(hex(0x4c5c30),r.r(.6f,1.2f));gM=LEAF;float s=r.r(.03f,.055f);roundleaf(pos,norm(cross(e,rdir(r)))*s*1.3f,norm(cross(e,rdir(r)))*s,e);if(i%2){gM=BLOSSOM;gC=vary(hex(0xffffff),r.r(.72f,1.f));V3 c=pos+V3{0,.045f,0};for(int k=0;k<3;k++){float b=k*2.1f+a;V3 d{pfCos(b)*.032f,.014f,pfSin(b)*.032f};rhomb(c+d,d*1.1f,{-d.z,.004f,d.x},norm(V3{d.x*6,1,d.z*6}));}}}}end(BLOOM);
+  begin(CROP,170);{Rng r{103};Paint p(hex(0x647a3a),LEAF);rod({0,0,0},{.02f,.95f,0},.016f,.008f,4);for(int i=0;i<11;i++){float a=i*2.4f,h=.12f+i*.075f;sheet({0,h,0},a,.75f,1.3f,r.r(.26f,.42f)*(1-.03f*i),.17f,.2f,vary(hex(0x647a3a),r.r(.7f,1.2f)),i,4,2,false);}}end(CROP);
+  begin(LILYPAD,220);{Rng r{109};for(int i=0;i<9;i++){float a=r.r(0,2*PI),q=sqrt_(r.f())*1.5f,R=r.r(.22f,.52f);Paint p(vary(hex(0x5c7038),r.r(.7f,1.15f)),LEAF);V3 c{q*pfCos(a),.025f+.004f*i,q*pfSin(a)};u32 o=vert(c,{0,1,0},0,.5f);float n0=r.r(0,6);for(int k=0;k<16;k++){float t0=n0+5.9f*k/16,t1=n0+5.9f*(k+1)/16;u32 u=vert(c+V3{R*pfCos(t0),.012f,R*pfSin(t0)},{0,1,0},1,.5f),v=vert(c+V3{R*pfCos(t1),.012f,R*pfSin(t1)},{0,1,0},1,.6f);tri(o,u,v);}if(i%4==0){Paint w(hex(0xEFE3DC),BLOSSOM);for(int k=0;k<12;k++){float b=k*.5236f,e=k&1?.9f:.45f;V3 d{pfCos(b)*pfCos(e),pfSin(e),pfSin(b)*pfCos(e)};rhomb(c+V3{0,.07f,0}+d*.07f,d*.075f,V3{-pfSin(b),0,pfCos(b)}*.028f,norm(V3{-d.x*.4f,1,-d.z*.4f}));}}}}end(LILYPAD);
 }
 inline void plantStatic(){ // the individually modelled foreground of S36
   fr={};auto L=[&](float d,float r,float h){V2 c=fromLocal(d,r);return V3{c.x,ground(c.x,c.z)+h,c.z};};
@@ -51,6 +59,50 @@ inline void plantStatic(){ // the individually modelled foreground of S36
   // the pale edging board that keeps the left-hand bed off the path
   {Paint p(BOARDW,PAINTWOOD);V3 a=L(12.6f,-2.45f,.03f),b=L(15.1f,-1.05f,.03f),d=norm(b-a),s{-d.z*.02f,0,d.x*.02f},u{0,.13f,0};quad(a-s,b-s,b-s+u,a-s+u,s*-1);quad(a+s,b+s,b+s+u,a+s+u,s);quad(a-s+u,b-s+u,b+s+u,a+s+u,{0,1,0});}
 }
+// ---- what the grounds were planted and furnished with ----
+struct Bed{float mx,my,yaw,hx,hz;u8 oval,kind;u32 col;}; // kind 0 flowers, 1 cotton, 2 tobacco / corn, 3 cannas edged with flowers
+constexpr Bed BEDS[]={{685,305,0,4.6f,4.6f,1,3,0xB23A34},{717,304,0,4.6f,4.6f,1,3,0xD49A3A},{657,267,0,21,12,0,1,0},{735,262,0,19,12,0,2,0},
+ {619,800,0,7,2.0f,1,0,0xC4473F},{619,842,0,7,2.0f,1,0,0xC4473F},{596,821,0,2.2f,6,1,0,0xE0C96A},{642,821,0,2.2f,6,1,0,0xE0C96A},{700,583,0,6,1.7f,1,0,0xB8453F},{700,617,0,6,1.7f,1,0,0xB8453F},
+ {584,204,-.14f,5,1.6f,1,3,0xB23A34},{566,196,-.14f,4,1.5f,1,0,0xE2D9C8},{602,196,-.14f,4,1.5f,1,0,0xC4473F},{885,925,.85f,4.5f,1.4f,1,0,0xC4473F},{908,908,.85f,4.5f,1.4f,1,0,0xE0C96A},
+ {560,700,0,2.2f,5,1,0,0xC4473F},{745,800,0,8,1.8f,1,0,0xB8453F},{680,800,0,8,1.8f,1,0,0xD6A6A8},{617,672,0,6,1.6f,1,0,0xD6A6A8},{617,729,0,6,1.6f,1,0,0xC4473F},{1070,563,0,5,1.6f,1,0,0xE0C96A},{1070,555,0,5,1.6f,1,0,0xB8453F},{668,356,0,7,1.8f,1,3,0xC4473F},{640,640,0,5,5,1,3,0xB23A34},{575.4f,632,0,6,1.5f,1,0,0xC4473F},{575.4f,669,0,6,1.5f,1,0,0xE0C96A},
+ {555,640,.5f,4,1.5f,1,0,0xD6A6A8},{596,640,-.5f,4,1.5f,1,0,0xD6A6A8},{768,622,0,7,1.6f,1,0,0xC4473F},{745,585,PI/2,6,1.6f,1,0,0xE0C96A},{880,430,PI/2,8,1.5f,1,0,0xC4473F},{880,455,PI/2,8,1.5f,1,0,0xE0C96A}};
+inline float grottoWalk(float x,float z){static const V2 g[]={M(660,394),M(668,384),M(686,379),M(704,384),M(710,395),M(703,408),M(688,416),M(671,417)};float d=1e9f;for(int i=0;i<7;i++)d=min_(d,dseg(g[i],g[i+1],x,z)-1.1f);return d;}
+inline float bedShape(const Bed&b,float x,float z){V2 c=M(b.mx,b.my);float dx=x-c.x,dz=z-c.z;if(abs_(dx)>26||abs_(dz)>26)return 9;float cs=pfCos(b.yaw),sn=pfSin(b.yaw),u=dx*cs+dz*sn,v=-dx*sn+dz*cs;return b.oval?(len(V2{u/b.hx,v/b.hz})-1)*min_(b.hx,b.hz):sdBox(u,v,b.hx,b.hz);}
+inline float mainBed(float x,float z,int*which=nullptr){float d=9;int i=0;for(auto&b:BEDS){float e=bedShape(b,x,z);if(e<d){d=e;if(which)*which=i;}i++;}if(d<3)d=max_(d,max_(.8f-planSd(x,z),.8f-builtSd(x,z)));return d;}
+inline bool inBounds(float x,float z,float in){return sdPoly(BOUND,x,z)<-in;}
+inline bool s36Cone(float x,float z){V2 c=local(x,z);return c.x>0&&c.x<430&&abs_(c.z)<c.x*.37f+3;}
+struct Spot{float x,z;}; inline Spot gSeat[400]; inline int gSeats=0;
+// clear sight lines from each landmark stop (map pixels: eye, target), kept in step with web/places.js by tests/run.mjs
+constexpr float SIGHT[][4]={{907,973,892,951},{668,806,714,862},{612,812,562,832},{582,762,540,751},{650,716,616,701},{668,694,711,748},{778,664,822,728},{748,602,676,571},{572,566,492,571},{776,552,815,567},{783,408,850,441},{1054,574,1105,558},{772,318,832,282},{700,262,700,195},{608,206,585,172},{628,364,566,300},{634,366,690,397},{402,391,352,318},{411,470,377,459}};
+inline float sightSd(float x,float z){float d=1e9f;for(auto&s:SIGHT){V2 a=M(s[0],s[1]),b=M(s[2],s[3]);V2 e=a+(b-a)*.8f;V2 p{x,z};V2 u=e-a;float l=dot(u,u),t=clamp(dot(p-a,u)/l,0.f,1.f);d=min_(d,len(p-a-u*t)-3.f-t*9.f);}return d;}
+inline void furnish(){Rng r{4711};static Spot lamps[900],trees[1500],seats[400];int nl=0,nt=0,ns=0;auto clear=[](Spot*a,int n,float x,float z,float d){for(int i=0;i<n;i++)if(len(V2{a[i].x-x,a[i].z-z})<d)return false;return true;};
+  for(int i=0;i<nWant;i++)if(gWant[i].kind==LAMP||gWant[i].kind==LAMPTALL)lamps[nl++]={gWant[i].i.x,gWant[i].i.z};
+  float bx0=-556,bx1=650,bz0=-470,bz1=390;
+  // lamps stand just off the walks about every 24 m (S27, R40, R46 show them; exact spots INFER)
+  for(float z=bz0;z<bz1;z+=1.7f)for(float x=bx0;x<bx1;x+=1.7f){float p=planSd(x,z);if(p<.5f||p>1.3f)continue;if(nl>=880||!clear(lamps,nl,x,z,24)||!inBounds(x,z,3)||builtSd(x,z)<1.6f||waterSd(x,z)<1.2f||lowSd(x,z)<3||sdGrotto(x,z)<4||mainBed(x,z)<.5f||s36Cone(x,z)||sightSd(x,z)<-1.5f||(x>148&&x<190&&z>-192&&z<0))continue;lamps[nl++]={x,z};float g=ground(x,z);want(hash2((int)x,(int)z)<.62f?LAMPTALL:LAMP,x,g,z,0,1);if(nObs<4000)gObs[nObs++]={x,z,1,0,.12f,.12f};}
+  // trees along the avenues and scattered through the lawns (S37, S39, R45 show both; exact spots INFER)
+  for(int i=0;i<52000&&nt<980;i++){float x=r.r(bx0,bx1),z=r.r(bz0,bz1);float p=planSd(x,z);if(p<2.0f||sightSd(x,z)<2.f)continue;bool row=p<4.6f;float dens=vnoise(x*.013f+3,z*.013f+8);if(!row&&dens<.50f)continue;if(!clear(trees,nt,x,z,row?10.f:7.5f)||!inBounds(x,z,3)||builtSd(x,z)<4.8f||waterSd(x,z)<4||lowSd(x,z)<4||s36Cone(x,z)||mainBed(x,z)<2.2f||!clear(lamps,nl,x,z,2.6f))continue;
+    if(sdBox(x-430,z+240,150,65)<0||len(V2{(x-287.6f)/62,(z-146.5f)/40})<1||sdBox(x+20,z-0,95,75)<0)continue; // drill field, athletic oval, the Parthenon's open lawns
+    trees[nt++]={x,z};float s=r.r(.62f,1.22f);want(TREE0+(int)(r.f()*3)%3,x,ground(x,z)-.1f,z,r.r(0,6.28f),s,vary(hex(0xFFFFFF),r.r(.72f,1.f)));if(nObs<4000)gObs[nObs++]={x,z,1,0,.24f,.24f};}
+  for(int i=0;i<520;i++){float a=2*PI*i/520,R=r.r(1.03f,1.5f);float x=50+650*R*pfCos(a),z=-40+470*R*pfSin(a);if(inBounds(x,z,-8))continue;want(TREE0+(i%3),x,ground(clamp(x,-580,690),clamp(z,-490,455))-.2f,z,r.r(0,6),r.r(.9f,1.7f),vary(hex(0xFFFFFF),r.r(.7f,.95f)));}
+  // benches face the walks
+  for(float z=bz0;z<bz1;z+=2.3f)for(float x=bx0;x<bx1;x+=2.3f){float p=planSd(x,z);if(p<.7f||p>1.5f||ns>=330||!clear(seats,ns,x,z,31)||!clear(lamps,nl,x,z,2.6f)||!inBounds(x,z,4)||builtSd(x,z)<2.2f||waterSd(x,z)<2||lowSd(x,z)<4||s36Cone(x,z)||mainBed(x,z)<.8f)continue;seats[ns++]={x,z};}
+  gSeats=0;for(int i=0;i<ns;i++)gSeat[gSeats++]={seats[i].x,seats[i].z};
+  // beds
+  int k=0;for(auto&b:BEDS){V2 c=M(b.mx,b.my);float sp=b.kind==1?.75f:b.kind==2?.8f:.36f;for(float v=-b.hz;v<b.hz;v+=sp)for(float u=-b.hx;u<b.hx;u+=(b.kind==1||b.kind==2)?.55f:sp){float cs=pfCos(b.yaw),sn=pfSin(b.yaw),ju=u+r.r(-.1f,.1f),jv=v+r.r(-.1f,.1f)*(b.kind?.4f:1);float x=c.x+ju*cs-jv*sn,z=c.z+ju*sn+jv*cs;int w=-1;float d=mainBed(x,z,&w);if(d>-.16f||w!=k)continue;float g=ground(x,z);Col cc=hex(b.col);if(b.kind==1){want(BLOOM,x,g+.12f,z,r.r(0,6),r.r(1.5f,2.2f),{235,232,222});continue;}if(b.kind==2){want(CROP,x,g,z,r.r(0,6),r.r(.9f,1.4f),vary2(r.r(.95f,1.24f)));continue;}
+      if(b.kind==3&&d<-1.5f){if(r.f()<.62f)want(CANNA,x,g,z,r.r(0,6),r.r(.9f,1.25f));continue;}bool edge=d>-.62f;Col e=edge?hex(0xD8D2C4):cc;want(BLOOM,x,g-.02f,z,r.r(0,6),r.r(.85f,1.2f)*(edge?.8f:1.05f),vary(e,r.r(.85f,1.1f)));}k++;}
+  // foundation planting, palms and tubbed agaves beside the great buildings (S27, R40, R57)
+  for(int i=0;i<30000;i++){float x=r.r(bx0,bx1),z=r.r(bz0,bz1),b=builtSd(x,z);if(b<.5f||b>2.0f||planSd(x,z)<1.0f||!inBounds(x,z,2)||waterSd(x,z)<2||s36Cone(x,z)||vnoise(x*.09f+31,z*.09f)<.48f)continue;want(SHRUB,x,ground(x,z)-.1f,z,r.r(0,6),r.r(.4f,.95f),vary(hex(0xFFFFFF),r.r(.7f,1.05f)));}
+  const u8 big[]={S_AGRI,S_AUD,S_GOV,S_MIN,S_HIST,S_CHILD,S_WOMAN,S_TERM,S_NY,S_ILL,S_KNOX,S_MACH};for(u8 id:big){Place f(gSite[id]);const Site&q=SITE[id];for(int s=-1;s<=1;s+=2)for(int d=-1;d<=1;d+=2)for(int j=0;j<2;j++){V3 p=W({s*(j?q.hx+1.8f:max_(4.f,q.hx*.32f)),0,d*(q.hz+2.4f)});if(planSd(p.x,p.z)<-1.2f&&j)continue;want(j?PALM:AGAVE,p.x,ground(p.x,p.z),p.z,j*2.1f+s,j?1.15f:1.f);if(nObs<4000)gObs[nObs++]={p.x,p.z,1,0,.4f,.4f};}}
+  for(int s=-1;s<=1;s+=2)for(int j=0;j<4;j++){Place f(gSite[S_ENT]);V3 p=W({s*(4.6f+j*.0f),0,-6.f-j*6.f});want(j&1?PALM:AGAVE,p.x,ground(p.x,p.z),p.z,j,1.1f);}
+  // Lily Lake: pads and reeds (S30)
+  for(int i=0;i<1500;i++){float x=r.r(-62,-15),z=r.r(-253,-150),d=sdPoly(LILY,x,z);if(d>-1.2f||vnoise(x*.16f,z*.16f)<.50f)continue;want(LILYPAD,x,.0f,z,r.r(0,6),r.r(.8f,1.5f),vary(hex(0xffffff),r.r(.8f,1.f)));}
+  for(int i=0;i<420;i++){int e=(int)(r.f()*15)%15;V2 a=LILY[e],b=LILY[(e+1)%15];float t=r.f();V2 p=a*(1-t)+b*t;p.x+=r.r(-.8f,.8f);p.z+=r.r(-.8f,.8f);if(planSd(p.x,p.z)<1||vnoise(p.x*.13f,p.z*.13f)<.45f)continue;want(REED,p.x,max_(0.f,ground(p.x,p.z)),p.z,r.r(0,6),r.r(.6f,1.2f));}
+  for(int i=0;i<700;i++){float x=r.r(150,640),z=r.r(-110,320),d=lowSd(x,z);if(d<.2f||d>3.6f||planSd(x,z)<1.4f)continue;if(r.f()<.55f)want(REED,x,ground(x,z),z,r.r(0,6),r.r(.6f,1.2f));else want(SHRUB,x,ground(x,z)-.1f,z,r.r(0,6),r.r(.6f,1.5f),vary(hex(0xffffff),r.r(.7f,1.f)));}
+}
+// grass grows around the visitor, always the same blades in the same place
+constexpr int GN=7,GCAP=1100;constexpr float GCS=6.5f;struct GCell{int ix,iz,n;}; inline GCell gGrass[GN*GN]; inline Inst gBlade[GCAP];
+inline int grassCell(int ix,int iz){Rng r{hash((u32)(ix*92821+iz*68917+77))};int n=0;for(int i=0;i<GCAP;i++){float x=(ix+r.f())*GCS,z=(iz+r.f())*GCS,a=r.r(0,6.28f),s=r.r(.9f,1.5f),t=r.r(.7f,1.f),y=r.r(.9f,1.6f),q=r.f();float p=planSd(x,z);if(sdGarden(x,z)<1)continue;float e=p+(vnoise(x*2.3f,z*2.3f)-.5f)*.5f;if(e<.05f&&q>.012f*smooth(-1.6f,-.3f,e)+.3f*smooth(-.4f,0,e))continue;if(builtSd(x,z)<.35f||(sdGrotto(x,z)<2&&grottoWalk(x,z)<.1f)||mainBed(x,z)<.05f)continue;float h=ground(x,z);if(h<.3f&&(h>-1.f||h<-2.1f)&&waterSd(x,z)<4)continue;if(h<-1.9f)continue;float k=.8f+.6f*vnoise(x*.5f,z*.5f);Col c=vary(hex(0xFFFFFF),t);gBlade[n++]={x,h,z,a,s*k,y*k,s*k,{c.r,c.g,c.b,255}};}return n;}
 inline void planting(){
   Rng r{2024};
   // island: grass, bedding, bright flower beds behind the camera
@@ -62,21 +114,14 @@ inline void planting(){
   // cannas before the pyramid's right-hand porch, shrubs by the corner (S36)
   for(int k=0;k<4;k++){Place f(sub(at(MX,0,MZ,MTH),0,0,0,k*PI/2));for(int i=0;i<(k==3?300:120);i++){float z=r.r(-11.5f,8.5f),x=r.r(23.0f,24.7f);V3 p=W({x,0,z});want(CANNA,p.x,ground(p.x,p.z)-.05f,p.z,r.r(0,6.28f),r.r(.8f,1.15f));}
     for(int i=0;i<12;i++){V3 p=W({r.r(20.8f,22.2f),0,(i&1?1:-1)*r.r(13.5f,19.f)});want(SHRUB,p.x,ground(p.x,p.z),p.z,r.r(0,6.28f),r.r(.3f,.6f));}}
-  // east bank and island-facing lawns
-  for(int i=0;i<62000;i++){float x=r.r(150,184),z=r.r(-190,-8);float s=shore(x,z);if(s<.5f||s>14)continue;if(pathSd(x,z)<.1f)continue;if(r.f()>smooth(18,5,s)*.9f+.1f)continue;float k=.8f+.6f*vnoise(x*.5f,z*.5f);want(TUFT,x,ground(x,z),z,r.r(0,6.28f),r.r(.9f,1.5f)*k,vary(hex(0xFFFFFF),r.r(.7f,1.f)),r.r(.9f,1.7f)*k);}
   for(int i=0;i<900;i++){int e=(int)(r.f()*56);V2 a=LAKE[e],b=LAKE[e+1];float t=r.f();V2 p=a*(1-t)+b*t;if(vnoise(p.x*.11f+40,p.z*.11f)<.62f)continue;if(len(p-EASTLAND)<6||len(p-LANDING)<22||local(p.x,p.z).x>60)continue;p.x+=r.r(-.6f,.6f);p.z+=r.r(-.6f,.6f);want(REED,p.x,max_(0.f,ground(p.x,p.z)),p.z,r.r(0,6),r.r(.5f,1.f));}
-  for(int i=0;i<70;i++){int e=(int)(r.f()*18)%18;V2 a=LILY[e],b=LILY[(e+1)%18];float t=r.f();V2 p=a*(1-t)+b*t;p.x+=r.r(-1,1);p.z+=r.r(-1,1);if(e>=16||e<2)continue;if(i%3)want(REED,p.x,max_(0.f,ground(p.x,p.z)),p.z,r.r(0,6),r.r(.8f,1.3f));else want(SHRUB,p.x,max_(.2f,ground(p.x,p.z)),p.z,r.r(0,6),r.r(.8f,1.9f),vary(hex(0xFFFFFF),r.r(.7f,1.f)));}
   // grotto island: thickly planted rockwork (R45)
-  for(int i=0;i<420;i++){V2 p{r.r(12,64),r.r(-179,-139)};float t=sdGrotto(p.x,p.z);if(t>-1)continue;want(SHRUB,p.x,ground(p.x,p.z)-.2f,p.z,r.r(0,6),r.r(.7f,1.9f),vary(hex(0xFFFFFF),r.r(.7f,1.f)));}
-  for(int i=0;i<16;i++){V2 p{r.r(18,58),r.r(-176,-144)};if(sdGrotto(p.x,p.z)>-4)continue;want(TREE0+(i%3),p.x,ground(p.x,p.z)-.2f,p.z,r.r(0,6),r.r(.45f,.75f));}
+  for(int i=0;i<420;i++){V2 p{r.r(12,64),r.r(-179,-139)};float t=sdGrotto(p.x,p.z);if(t>-1||grottoWalk(p.x,p.z)<1.1f||builtSd(p.x,p.z)<0)continue;want(SHRUB,p.x,ground(p.x,p.z)-.2f,p.z,r.r(0,6),r.r(.7f,1.9f),vary(hex(0xFFFFFF),r.r(.7f,1.f)));}
+  for(int i=0;i<16;i++){V2 p{r.r(18,58),r.r(-176,-144)};if(sdGrotto(p.x,p.z)>-3||grottoWalk(p.x,p.z)<1.4f)continue;want(TREE0+(i%3),p.x,ground(p.x,p.z)-.2f,p.z,r.r(0,6),r.r(.45f,.75f));}
   // lamps: photo-placed where S36 shows them, otherwise spaced along the walks (INFER)
   auto lampL=[&](int k,float d,float q){V2 c=fromLocal(d,q);want(k,c.x,ground(c.x,c.z),c.z,0,1);};lampL(LAMPTALL,89,-21.5f);lampL(LAMPTALL,128,-25.5f);lampL(LAMPTALL,144,-21.6f);lampL(LAMP,90.f,10.08f);lampL(LAMPTALL,150,44.f);
   for(float z=-184;z<-12;z+=26){float x=156;while(shore(x,z)<4.9f&&x<200)x+=.25f;if(abs_(z+122)<4)continue;want(LAMPTALL,x,ground(x,z),z,0,1);}
-  // trees: none stand in the S36 view; the east side, north shore and outer grounds had them (S37, R45). Exact positions INFER
-  for(int i=0;i<330;i++){float x,z;if(i<120){x=r.r(212,300);z=r.r(-330,90);}else if(i<190){x=r.r(-60,230);z=r.r(-330,-232);}else if(i<240){x=r.r(190,300);z=r.r(20,230);}else{x=r.r(-235,300);z=r.r(130,250);}
-    if(sdBox(x-180,z+270,34,62)<8||sdBox(x-52,z+352,84,34)<8||sdBox(x+77,z+237,34,68)<6||pathSd(x,z)<3||shore(x,z)<4)continue;want(TREE0+(i%3),x,ground(x,z)-.1f,z,r.r(0,6.28f),r.r(.8f,1.35f),vary(hex(0xFFFFFF),r.r(.72f,1.f)));}
-  {float t[][2]={{181,-68},{184,-56},{181,-40},{183,-26},{182,-178},{184,-190},{60,-150}};int i=0;for(auto&q:t){if(shore(q[0],q[1])<3)continue;want(TREE0+(i++%3),q[0],ground(q[0],q[1]),q[1],q[1],.62f);if(nObs<600)gObs[nObs++]={q[0],q[1],1,0,.3f,.3f};}}
-  for(int i=0;i<190;i++){float a=2*PI*i/190+r.f()*.02f,R=r.r(395,520);float x=20+R*pfCos(a),z=-30+R*pfSin(a);want(TREE0+(i%3),x,3.f,z,r.r(0,6),r.r(1.1f,1.9f),vary(hex(0xFFFFFF),r.r(.7f,.95f)));}
+  furnish();
 }
 // ---- terrain ----
 inline void patch(float x0,float z0,int nx,int nz,float s,float hx0,float hz0,float hx1,float hz1,int snap){Paint p({255,255,255},GROUND);u32 b=(u32)nV;
@@ -84,10 +129,14 @@ inline void patch(float x0,float z0,int nx,int nz,float s,float hx0,float hz0,fl
     if(snap&&(i==0||i==nx||j==0||j==nz)){float S=s*snap;if(j==0||j==nz){float a=floor_((x-x0)/S)*S+x0,t=(x-a)/S;h=mix(ground(a,z),ground(a+S,z),t);}else{float a=floor_((z-z0)/S)*S+z0,t=(z-a)/S;h=mix(ground(x,a),ground(x,a+S),t);}}else h=ground(x,z);
     float e=s*.5f;V3 n{ground(x-e,z)-ground(x+e,z),2*e,ground(x,z-e)-ground(x,z+e)};vert({x,h,z},n,x,z);}
   for(int j=0;j<nz;j++)for(int i=0;i<nx;i++){float x=x0+(i+.5f)*s,z=z0+(j+.5f)*s;if(x>hx0&&x<hx1&&z>hz0&&z<hz1)continue;u32 k=b+j*(nx+1)+i;tri(k,k+1,k+nx+2);tri(k,k+nx+2,k+nx+1);}}
-inline void terrain(){
-  patch(-264,-344,152,152,4,40,-200,192,16,0);            // whole ground, 4 m
-  patch(40,-200,152,216,1,112,-180,160,-130,4);           // lake shores, 1 m
-  patch(112,-180,192,200,.25f,1e9f,1e9f,-1e9f,-1e9f,4);   // garden island, 0.25 m
-  // beyond the grounds: a skirt of country rising to low hills
-  Paint p({0,0,0},GROUND);u32 b=(u32)nV;constexpr int S=96;float R[]={300,420,600,900,1400,2100,2900};for(int k=0;k<7;k++)for(int i=0;i<=S;i++){float a=2*PI*(i%S)/S;float x=20+R[k]*1.02f*pfCos(a),z=-40+R[k]*1.02f*pfSin(a);float h=k<2?(k?3.f:.6f):(R[k]/2900.f)*(12+46*fbm(pfCos(a)*3.1f+k*.7f+9,pfSin(a)*3.1f+4))+3;vert({x,h,z},{0,1,0},x,z);}
+constexpr float TX0=-584,TZ0=-496,TSZ=32;constexpr int TNX=40,TNZ=30;
+inline int tileStep(int i,int j){if(i<0||j<0||i>=TNX||j>=TNZ)return 4;float x=TX0+(i+.5f)*TSZ,z=TZ0+(j+.5f)*TSZ;float w=waterSd(x,z);if((w<26&&w>-26)||sdGarden(x,z)<28||sdGrotto(x,z)<26||lowSd(x,z)<26)return 1;for(int k=0;k<nPad;k++)if(padSd(gPad[k],x,z)<30)return 2;float r=len(V2{(x-M(240,400).x)/215.f,(z-M(240,400).z)/200.f});return r<1?2:4;}
+inline void tile(int i,int j){float x0=TX0+i*TSZ,z0=TZ0+j*TSZ;int s=tileStep(i,j),n=(int)TSZ/s;int nb[4]={tileStep(i-1,j),tileStep(i+1,j),tileStep(i,j-1),tileStep(i,j+1)};static float h[35][35];
+  for(int b=-1;b<=n+1;b++)for(int a=-1;a<=n+1;a++)h[b+1][a+1]=ground(x0+a*s,z0+b*s);
+  Paint p({255,255,255},GROUND);u32 base=(u32)nV;for(int b=0;b<=n;b++)for(int a=0;a<=n;a++){float y=h[b+1][a+1];int S=0,along=0;bool ver=false;if(a==0&&nb[0]>s){S=nb[0]/s;along=b;ver=true;}else if(a==n&&nb[1]>s){S=nb[1]/s;along=b;ver=true;}else if(b==0&&nb[2]>s){S=nb[2]/s;along=a;}else if(b==n&&nb[3]>s){S=nb[3]/s;along=a;}
+    if(S&&along%S){int q=along/S*S;float t=(float)(along-q)/S;y=ver?mix(h[q+1][a+1],h[q+S+1][a+1],t):mix(h[b+1][q+1],h[b+1][q+S+1],t);}
+    vert({x0+a*s,y,z0+b*s},{h[b+1][a]-h[b+1][a+2],2.f*s,h[b][a+1]-h[b+2][a+1]},x0+a*s,z0+b*s);}
+  for(int b=0;b<n;b++)for(int a=0;a<n;a++){float x=x0+(a+.5f)*s,z=z0+(b+.5f)*s;if(x>112&&x<160&&z>-180&&z<-130)continue;u32 k=base+b*(n+1)+a;tri(k,k+1,k+n+2);tri(k,k+n+2,k+n+1);}}
+inline void skirt(){ // country beyond the grounds, rising to low hills
+  Paint p({0,0,0},GROUND);u32 b=(u32)nV;constexpr int S=128;float R[]={0,.04f,.25f,.6f,1.2f,2.0f,3.2f};for(int k=0;k<7;k++)for(int i=0;i<=S;i++){float a=2*PI*(i%S)/S,c=pfCos(a),s=pfSin(a);float e=min_(638.f/max_(abs_(c),1e-4f),478.f/max_(abs_(s),1e-4f));float q=e*(1+R[k]);float x=56+q*c,z=-16+q*s;float h=k==0?ground(x,z)-.12f:k==1?1.9f:1.9f+(R[k]/3.2f)*(14+58*fbm(c*3.1f+k*.7f+9,s*3.1f+4))+2.5f*R[k];vert({x,h,z},{0,1,0},x,z);}
   for(int k=0;k<6;k++)for(int i=0;i<S;i++){u32 q=b+k*(S+1)+i;tri(q,q+1,q+S+2);tri(q,q+S+2,q+S+1);}}

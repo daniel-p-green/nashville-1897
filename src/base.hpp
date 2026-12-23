@@ -16,6 +16,7 @@ IMPORT(pfLog) void pfLog(const char*,int,float);
 IMPORT(gpuProgram) int gpuProgram(const char* vs,int vl,const char* fs,int fl);
 IMPORT(gpuMesh) int gpuMesh(const void* v,int vbytes,const void* i,int icount);
 IMPORT(gpuInstances) int gpuInstances(const void* d,int bytes);
+IMPORT(gpuInstanceWrite) void gpuInstanceWrite(int inst,int first,const void* d,int bytes);
 IMPORT(gpuTexture) int gpuTexture(int w,int h,const void* rgba,int repeat);
 IMPORT(gpuTarget) int gpuTarget(int w,int h,int depthOnly);          // returns texture id usable in gpuBind
 IMPORT(gpuPass) void gpuPass(int target,int w,int h,float r,float g,float b); // target -1 = screen
@@ -28,6 +29,7 @@ IMPORT(gpuDraw) void gpuDraw(int mesh,int first,int count,int inst,int instFirst
 }
 using u8=uint8_t; using u32=uint32_t;
 #ifdef __wasm__
+namespace std{template<class E>class initializer_list{const E*b;size_t n;constexpr initializer_list(const E*x,size_t k):b(x),n(k){}public:constexpr initializer_list():b(nullptr),n(0){}constexpr size_t size()const{return n;}constexpr const E*begin()const{return b;}constexpr const E*end()const{return b+n;}};} // freestanding wasm has no library copy
 extern "C" { inline void* memset(void*d,int c,size_t n){auto p=(u8*)d;while(n--)*p++=(u8)c;return d;} inline void* memcpy(void*d,const void*s,size_t n){auto p=(u8*)d;auto q=(const u8*)s;while(n--)*p++=*q++;return d;} }
 #else
 #include <string.h>
