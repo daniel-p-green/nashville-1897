@@ -17,7 +17,7 @@ static float opNight(float t){return opEase(OP_HOLD,OP_GO+.2f,t)*(1-opEase(OP_RE
 // the camera comes down like a crane, from above the trees to the visitor's own eyes
 static Pose opPose(float t){float d=t/OP_LEN,k=opEase(4.6f,OP_LEN-1.7f,t),a=opEase(5.4f,OP_LEN-.6f,t);float lead=(1-d)*(1-d);Pose p=opEnd;float fx=-pfCos(p.yaw),fz=pfSin(p.yaw);
   float back=-22*lead*(1-k)+9*opEase(3,9,t)*(1-opEase(8,OP_LEN-.2f,t));p.x-=fx*back;p.z-=fz*back;float side=16*(1-d)*(1-k);p.x+=-pfSin(p.yaw)*side;p.z+=-pfCos(p.yaw)*side;
-  p.y+=(58-12.f*d)*(1-k);p.yaw-=.085f*(1-d)*(1-k);p.pitch=mix(-.092f,p.pitch,a);return p;}
+  p.y+=(58-12.f*d)*(1-k);p.yaw-=.085f*(1-d)*(1-k);p.pitch=mix(-.092f-.045f*(1-opEase(OP_HOLD-.5f,OP_GO+2.5f,t)),p.pitch,a);return p;}
 static void opLens(float t){float a=opEase(OP_GO-.6f,OP_REACH+1.4f,t);float nx=opTX,ny=opTY,s=max_(nx*.40f,min_(nx,.18f))/nx,q=s+(1-s)*a;tanX=nx*q;tanY=ny*q;}
 static void opSun(float t){float back=(1-opEase(OP_HOLD-.6f,OP_REACH+2.6f,t))*3.3f,el=SE-.30f*opNight(t);float az=pfAtan2(SUN.z,SUN.x)+back,c=pfCos(el);gSun=back==0&&el==SE?SUN:V3{pfCos(az)*c,pfSin(el),pfSin(az)*c};}
 static float opTurn(float t){return (1-opEase(OP_HOLD-.6f,OP_REACH+2.6f,t))*3.3f/(2*PI);}

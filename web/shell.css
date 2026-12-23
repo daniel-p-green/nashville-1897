@@ -86,3 +86,16 @@ body.reading #tools{right:calc(min(400px,100vw) + 18px)}
 body.reading #picture{display:none}
 @media (max-width:760px){#pic{font-size:13px;padding:4px}#picture{right:0;left:0;bottom:0;width:100%;max-height:82vh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}#levels label{padding:11px 8px}}
 @media (max-height:480px){#picture{max-height:100vh;bottom:0}}
+
+/* the opening: the year stands where the title stood */
+#arrive #now{margin:18px 0 0;font-size:14px;opacity:.85}
+#opening{position:fixed;left:0;right:0;bottom:0;padding:0 max(18px,env(safe-area-inset-right)) calc(6vh + 12px) max(6vw,var(--pad));pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.5);transition:opacity .8s}#opening.late{opacity:0}
+#opening::before{content:'';position:absolute;z-index:-1;left:0;bottom:0;width:min(78vw,1100px);height:min(52vh,460px);background:radial-gradient(ellipse at 0 100%,rgba(12,16,18,.66),rgba(12,16,18,0) 70%)}
+#when{font:500 clamp(46px,8.4vw,124px)/.95 var(--show);letter-spacing:-.01em;margin:0 0 .16em}#year{white-space:nowrap;font-variant-numeric:lining-nums}#year i{display:inline-block;width:.5em;text-align:center;font-style:normal}
+#onote{margin:0;min-height:1.5em;font-size:clamp(17px,1.5vw,21px)}
+#skip{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(6vh + 12px);pointer-events:auto}
+#before{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+body.opening #tools,body.opening #here,body.opening #boat,body.opening #hint{display:none!important}
+#again{margin:14px 18px 0;width:calc(100% - 36px)}
+@media (prefers-reduced-motion:no-preference){#opening{animation:late .9s .25s backwards}}
+@media (max-width:760px){#skip{bottom:calc(18px + env(safe-area-inset-bottom))}#opening{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
