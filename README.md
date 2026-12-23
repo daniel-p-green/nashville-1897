@@ -36,17 +36,21 @@ Needs Homebrew `llvm`, `lld` and `sdl3`, and Node. Nothing is downloaded.
 
 If you change any building or planting, run `make` before opening the page. The baked light is tied to the exact world and is ignored if it does not match, which makes everything look flat.
 
+`./out/shoreline profile 2880 1800 72.6 25.6 0.35` prints the milliseconds spent in each drawing pass from a map position and heading.
+
+After any change to the shapes, run `./out/shoreline bake web/ao.bin` (about 25 seconds). The baked light carries the world's fingerprint and is ignored if it no longer matches.
+
 ## Where things are
 
 - `src/` the world and renderer. `plan.hpp` is the traced plan, `fair.hpp` and `quarter.hpp` the buildings, `plants.hpp` the planting, `shaders.hpp` the materials and light.
 - `web/` the page. `places.js` holds the stops and their text. `local-reference/` holds photograph copies and is for this computer only.
 - `evidence/ledger.md` what is documented and what is guessed.
-- `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` this version.
+- `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` the first full fairground; `07-light-and-people` this version.
 - `logs/timeline.txt` setup and working times.
 
 ## Picking it up again
 
-Read the ledger, then `make test`. The next jobs, in order: people; the 40 plan-only buildings, starting with Vanity Fair; the Knights of Pythias conflict in S29; interiors.
+Read the ledger, then `make test`. The next jobs, in order: the pediment sculpture and door detail up close; the 40 plan-only buildings, starting with Vanity Fair; the Knights of Pythias conflict in S29; interiors.
 
 ## How changes land
 

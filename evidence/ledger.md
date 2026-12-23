@@ -49,7 +49,13 @@ S39 was very probably taken from the Giant See-saw: the solved camera is 50 m up
 
 Tree, bench, lamp and flower-bed positions; young evergreens beyond the few seen by the Parthenon; ticket stands, banners, barrels and pennants along Vanity Fair; paint colours except where a text names one; time of day outside S36; all interiors (doors are closed). These are marked `INFER` in the source where they are placed.
 
-There are no people. Nothing convincing could be built in this pass, and a crowd of cut-outs would have been worse.
+## The visitors
+
+About 1,600 modelled figures stroll, talk, queue and sit. What the photographs support: women in white or light shirtwaists with full sleeves, long skirts, trimmed straw hats and black parasols; men in dark suits with boaters, soft hats and canes; a boy in a dark suit and cap; a queue at the gabled ticket booths (plates R42 and R46).
+
+Everything else about them is `INFER`: how many there are, where they walk, the colours of cloth, and who stands with whom. They are not a count of who came. Black and white visitors are shown among each other throughout; that is a modelling choice and not evidence that the grounds were integrated. No figure is a portrait of a real person. Side-by-side comparisons with photographs leave the figures out, because none of them stands where a real visitor stood.
+
+The flower and shrub borders along the walks are also `INFER` beyond the lakeside ones visible in R42.
 
 ## Handling the history
 

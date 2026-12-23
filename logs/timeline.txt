@@ -23,3 +23,6 @@ SUMMARY  phase 1: setup 2 min 57 s (12:42:57 to 12:45:54); first usable scene 24
 SUMMARY  phase 2: began 13:23:00, separate from the comparison figures above
 14:14:33 checkpoint 06 saved: all suites pass, 19 stops captured at 1920 x 1080, the twentieth (S36) as a matched pair
 14:15:39 people pass begins
+14:26:59 image-quality rebuild begins (user: 'low budget video game'; bar = bikenyc.netlify.app)
+14:51:13 image rebuild and visitors complete; browser holds 60 frames a second at 2880 x 1800; suites running
+14:54:30 checkpoint 07 saved: run 25/25, site 10/10, browser walk 12, compare 8, shapes 5, speed 7; 19 stops captured at 1920 x 1080
