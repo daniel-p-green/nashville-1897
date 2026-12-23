@@ -17,6 +17,7 @@ Then go to http://127.0.0.1:8197/. If the port is busy it is probably already ru
 | M | map; choose any of 20 stops |
 | P | picture quality: Low, Standard, High or Film, with what it is running on |
 | E | read about the nearest place |
+| V | sound on or off; it starts with your first click, and the browser remembers the choice |
 | R | back to the last stop |
 | Esc | close |
 
@@ -31,6 +32,7 @@ Needs Homebrew `llvm`, `lld` and `sdl3`, and Node. The build downloads nothing.
 | `make` | builds the native program, the baked light (about 40 s) and the browser module |
 | `make test` | movement and whole-site tests |
 | `node tests/browser.mjs CHROMIUM OUTDIR walk` | the real page in a Chromium you already have; also `compare`, `shapes`, `picture`, `speed`. Set `PORT` to test another copy's server |
+| `node tools/soundcheck.mjs`; `node tools/soundwalk.mjs CHROMIUM [OUTDIR]` or `... CHROMIUM --route route.csv OUT.wav` | writes each sound, a 38 s walk, or the sound of a recorded walk as WAV files, with their levels |
 | `node tools/mapcheck.mjs` | site plan against the second map and printed dimensions |
 | `tools/pairs.sh OUTDIR` | the three photographs beside the same views |
 | `./out/shoreline tour LIST OUTDIR 1920 1080` | stills; `node tools/tourlist.mjs` prints a list of the stops |
