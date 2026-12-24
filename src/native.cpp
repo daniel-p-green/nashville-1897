@@ -104,7 +104,8 @@ static std::vector<u8> grab(int w,int h){capTarget(w,h);screenFbo=cf;resize(w,h)
 static void save(const std::string&path,const std::vector<u8>&p,int w,int h){char c[1200];snprintf(c,1200,"ffmpeg -v error -y -f rawvideo -pix_fmt rgb24 -s %dx%d -i - %s \"%s\"",w,h,path.find(".jpg")!=std::string::npos?"-q:v 2":"",path.c_str());FILE*f=popen(c,"w");fwrite(p.data(),1,p.size(),f);pclose(f);}
 int main(int n,char**a){std::string cmd=n>1?a[1]:"walk";
   for(int i=0;i<6;i++)if(appInit(i)<0){fprintf(stderr,"capacity overflow in part %d\n",i);return 3;}
-  if(cmd=="bake"){bake(a[2]);return 0;} if(cmd=="hash"){printf("%08x %d %d\n",meshHash(),nV,nI);return 0;}
+  if(cmd=="bake"){bake(a[2]);return 0;} if(cmd=="flat"){int bad=0;for(int i=0;i+2<nI;i+=3)if(gV[gI[i]].mat!=gV[gI[i+1]].mat||gV[gI[i]].mat!=gV[gI[i+2]].mat)bad++;printf("%d\n",bad);return 0;} // triangles whose corners disagree about their material
+  if(cmd=="hash"){printf("%08x %d %d\n",meshHash(),nV,nI);return 0;}
   std::string ao=getenv("AO")?getenv("AO"):"web/ao.bin";if(!loadAO(ao.c_str()))fprintf(stderr,"note: no matching baked light (%s)\n",ao.c_str());
   if(!SDL_Init(SDL_INIT_VIDEO)){fprintf(stderr,"%s\n",SDL_GetError());return 1;}SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION,4);SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION,1);SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK,SDL_GL_CONTEXT_PROFILE_CORE);SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE,24);bool win=cmd=="walk";if(win){SDL_GL_SetAttribute(SDL_GL_MULTISAMPLEBUFFERS,1);SDL_GL_SetAttribute(SDL_GL_MULTISAMPLESAMPLES,4);}
   SDL_Window*w=SDL_CreateWindow("Nashville 1897 - shoreline (reconstruction)",1280,800,SDL_WINDOW_OPENGL|SDL_WINDOW_HIGH_PIXEL_DENSITY|(win?SDL_WINDOW_RESIZABLE:SDL_WINDOW_HIDDEN));SDL_GLContext g=SDL_GL_CreateContext(w);if(!g){fprintf(stderr,"%s\n",SDL_GetError());return 1;}
