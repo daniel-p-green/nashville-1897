@@ -24,7 +24,7 @@ inline void entrance(){Place f(gSite[S_ENT]);Paint p(CREAM,PLASTER); // R46: two
   box(-6.15f,6.15f,4.0f,4.34f,-2.05f,2.05f,3);box(-6.22f,6.22f,4.34f,4.42f,-2.12f,2.12f,3);box(-6.12f,6.12f,4.42f,4.84f,-2.02f,2.02f,3);
   for(int d=-1;d<=1;d+=2){for(int i=0;i<62;i++){float x=-6.1f+i*.2f;box(x-.05f,x+.05f,4.42f,4.5f,min_(d*2.02f,d*2.09f),max_(d*2.02f,d*2.09f));}for(int i=0;i<24;i++){float x=-5.75f+i*.5f;box(x-.03f,x+.03f,4.6f,4.66f,min_(d*2.02f,d*2.05f),max_(d*2.02f,d*2.05f));}}
   {float e[]={.12f,.3f,.46f,.5f},y[]={4.84f,4.94f,5.03f,5.13f,5.2f};for(int i=0;i<4;i++)box(-6.12f-e[i],6.12f+e[i],y[i],y[i+1],-2.02f-e[i],2.02f+e[i],3);}
-  box(-6.05f,6.05f,5.2f,5.72f,-1.95f,1.95f,3);box(-1.7f,1.7f,5.72f,5.98f,-1.35f,1.35f);box(-1.15f,1.15f,5.98f,6.24f,-1.0f,1.0f);box(-.55f,.55f,6.24f,6.5f,-.5f,.5f);pallas({0,6.5f,0},2.75f,.0150f);
+  box(-6.05f,6.05f,5.2f,5.72f,-1.95f,1.95f,3);box(-1.7f,1.7f,5.72f,5.98f,-1.35f,1.35f);box(-1.15f,1.15f,5.98f,6.24f,-1.0f,1.0f);box(-.55f,.55f,6.24f,6.5f,-.5f,.5f);pallas({0,6.5f,0},2.75f,.0050f);
   // gates and rails between the piers (dark, as in the plate) with the middle ways open
   for(int i=0;i<6;i++){if(i>0&&i<5)continue;float x=(i-2.5f)*SP;Paint t(hex(0x2c2a26),IRON);for(int k=0;k<9;k++)rod({x-.62f+k*.155f,.1f,-ZR},{x-.62f+k*.155f,1.5f,-ZR},.014f,.014f,5);box(x-.68f,x+.68f,1.46f,1.51f,-ZR-.02f,-ZR+.02f);box(x-.68f,x+.68f,.3f,.35f,-ZR-.02f,-ZR+.02f);block(x-.7f,x+.7f,-ZR-.1f,-ZR+.1f);}
   // open-fronted, gabled booths on dark posts
