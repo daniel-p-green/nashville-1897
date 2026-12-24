@@ -54,14 +54,12 @@ inline void flag(float x,float y,float z,float w,float h,Col c,float yaw,bool us
 
 // ============ THE PARTHENON ============
 // The great doorway. S17 shows the east one standing open, a dark hall behind and a man on the sill, so its leaves are folded back; the west one is shut.
-// Leaves, panelling and the bare first bay of the hall are INFER. Local +z is outward, the wall face at 0.
+// Leaves and panelling are INFER; the hall behind is naos.hpp. Local +z is outward, the wall face at 0.
 inline void leafFace(float,float,float,float,float,int,bool,float,float);
 inline void templeDoor(int s,float x){Place q(sub(fr,x,0,0,s>0?-PI/2:PI/2));constexpr float W=2.45f,H=9.7f,D=.95f;const Col wood=hex(0x8A6A4E);
   for(int e=-1;e<=1;e+=2)quad({e*W,0,-D},{e*W,0,0},{e*W,H,0},{e*W,H,-D},{(float)-e,0,0},1.2f);quad({-W,H,-D},{W,H,-D},{W,H,0},{-W,H,0},{0,-1,0},1.2f);{Paint t(STONE,PLASTER);box(-W,W,-.05f,.07f,-D,.12f,1.2f);}
   auto leaf=[&](Frame f,bool back){Place l(f);Paint p(wood,PAINTWOOD);leafFace(0,W-.02f,.09f,H-.03f,.05f,2,false,2.3f,.06f);if(back){Place r(sub(fr,W-.02f,0,0,PI));leafFace(0,W-.02f,.09f,H-.03f,.05f,2,false,2.3f,.06f);}box(W-.02f,W+.0f,.09f,H-.03f,-.05f,.05f);box(0,W-.02f,H-.05f,H-.03f,-.05f,.05f);};
   if(s<0){leaf(sub(fr,-W,0,-D+.05f),false);{Place m(sub(fr,0,0,-D+.05f));Paint p(wood,PAINTWOOD);leafFace(.02f,W,.09f,H-.03f,.05f,2,false,2.3f,.06f);box(-.05f,.05f,.09f,H-.03f,.03f,.09f);}{Paint b(hex(0x5E4C2C),IRON);for(int e=-1;e<=1;e+=2){box(e*.22f-.05f,e*.22f+.05f,1.3f,1.9f,-D+.10f,-D+.12f);blob({e*.22f,1.6f,-D+.17f},{.07f,.07f,.06f},9,6);}}return;}
-  constexpr float X=6.2f,B=-19.f;const float Y=13.f;{Paint w(hex(0x9C917C),PLASTER);for(int e=-1;e<=1;e+=2){quad({e*X,0,B},{e*X,0,-D},{e*X,Y,-D},{e*X,Y,B},{(float)-e,0,0},1.5f);quad({e*W,0,-D},{e*X,0,-D},{e*X,Y,-D},{e*W,Y,-D},{0,0,-1},1.5f);}quad({-W,H,-D},{W,H,-D},{W,Y,-D},{-W,Y,-D},{0,0,-1},1.5f);quad({-X,0,B},{X,0,B},{X,Y,B},{-X,Y,B},{0,0,1},1.5f);quad({-X,Y,B},{X,Y,B},{X,Y,-D},{-X,Y,-D},{0,-1,0},1.5f);}
-  {Paint f(hex(0x7D715E),PLASTER);quad({-X,.02f,B},{X,.02f,B},{X,.02f,-D},{-X,.02f,-D},{0,1,0},1.5f);}
   leaf(sub(fr,-W+.06f,0,-D-.02f,-PI*.36f),true);{Place m(sub(fr,W-.06f,0,-D-.02f,PI+PI*.36f));leaf(fr,true);}}
 inline void precinct();
 // The east stair, from T PDF 14, first picture: a flight to a wide landing, a wider flight below it parted by a block with a lion, great blocks
@@ -87,9 +85,9 @@ inline void parthenon(){
      float x=s*cx;quad({x,0,-cz},{x,0,-2.45f},{x,h,-2.45f},{x,h,-cz},{(float)s,0,0},1.6f);quad({x,0,2.45f},{x,0,cz},{x,h,cz},{x,h,2.45f},{(float)s,0,0},1.6f);quad({x,9.7f,-2.45f},{x,9.7f,2.45f},{x,h,2.45f},{x,h,-2.45f},{(float)s,0,0},1.6f);
      templeDoor(s,x);
      box(min_(x,x+s*.25f),max_(x,x+s*.25f),0,10.2f,-2.95f,-2.45f);box(min_(x,x+s*.25f),max_(x,x+s*.25f),0,10.2f,2.45f,2.95f);box(min_(x,x+s*.3f),max_(x,x+s*.3f),9.7f,10.4f,-3.1f,3.1f);}
-   block(-cx-2.2f,cx+2.2f,-cz-.8f,cz+.8f);
+   for(int e=-1;e<=1;e+=2){block(-cx-2.2f,cx+2.2f,min_(e*9.8f,e*(cz+.8f)),max_(e*9.8f,e*(cz+.8f)));block(23.65f,cx+.3f,min_(e*2.45f,e*9.8f),max_(e*2.45f,e*9.8f));block(21.5f,23.65f,min_(e*2.35f,e*3.35f),max_(e*2.35f,e*3.35f));}block(-cx-2.2f,-4.9f,-9.8f,9.8f);
    box(-29,-27.3f,CH-.35f,h,-cz-.8f,cz+.8f,3);box(27.3f,29,CH-.35f,h,-cz-.8f,cz+.8f,3);
-   {Paint d(hex(0xB9AE99),PLASTER);quad({-33.f,h+.5f,-13.7f},{33.f,h+.5f,-13.7f},{33.f,h+.5f,13.7f},{-33.f,h+.5f,13.7f},{0,-1,0},2.2f);}}
+   {Paint d(hex(0xB9AE99),PLASTER);auto lid=[&](float x0,float x1,float z0,float z1){quad({x0,h+.5f,z0},{x1,h+.5f,z0},{x1,h+.5f,z1},{x0,h+.5f,z1},{0,-1,0},2.2f);};for(int e=-1;e<=1;e+=2){lid(-33,33,min_(e*10.6f,e*13.7f),max_(e*10.6f,e*13.7f));lid(min_(e*24.6f,e*33.f),max_(e*24.6f,e*33.f),-10.6f,10.6f);}}}
   float ex=34.55f,ez=15.25f; ringBox(ex,ez,1.7f,CH,CH+1.27f,2.2f); ringBox(ex+.09f,ez+.09f,.5f,CH+1.27f,CH+1.37f);
   // frieze: triglyphs and metopes with carved figures (red ground documented; blue triglyphs INFER)
   float fy=CH+1.37f,fh=1.34f; {Paint m(hex(0xA2513C),PLASTER);ringBox(ex-.10f,ez-.10f,1.2f,fy,fy+fh,2.2f);}
@@ -124,6 +122,7 @@ inline void parthenon(){
   box(-34,34,apex-.05f,apex+.14f,-.18f,.18f);
   for(int i=-3;i<=3;i++){Paint t(TILEC,TILE);box(i*7.2f-1.1f,i*7.2f+1.1f,apex-.2f,apex+.42f,-.6f,.6f);}
   eastStair();
+  {Paint g(STAFF2,PLASTER);for(int i=0;i<9;i++)box(34.75f+.29f*i,34.75f+.29f*(i+1)+.02f,-1.7f,-.1825f*(i+1)+.0f,-2.6f,2.6f,1.4f);} // easy steps let into the three great ones before the east door (INFER), so that a visitor can go in
   // flank stairs INFER from M01
   {Place q(at(0,0,0));Paint g(STAFF2,PLASTER);
     for(int i=0;i<15;i++){float y=5.22f-i*.165f,z=-23.7f-i*.34f;box(-3.4f,3.4f,y-1.2f,y,z-.38f,z,3);}}

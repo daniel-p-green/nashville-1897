@@ -106,13 +106,28 @@ T is the museum tour in Books, PDF page 14. E and W are the period notices liste
 
 | Feature | Source | Inferred |
 |---|---|---|
-| Athena: raised right arm, left forearm held out, helmet, mantle rolled across the waist, square pedestal with cut corners, dentils and spreading foot | T, first and fourth pictures | The back, the face, what the left hand held, every single fold |
-| Athena's height, 40 to 41 feet with the pedestal, and that Enid Yandell made it | E, W. Another notice gives the figure alone as 25 feet, and that is what is built | How the total divides |
+| Athena: raised right arm, left forearm held out, helmet pushed back, mantle rolled across the waist, plain square pedestal with dentils and spreading foot. The type is the Pallas of Velletri | T, first and fourth pictures | The back, the face, what the left hand held, every single fold |
+| Athena's height, 40 to 41 feet with the pedestal, and that Enid Yandell made it | E, W. Another notice gives the figure alone as 25 feet. Measured through the solved camera of T's first picture (`athena-camera.md`) she is 7.16 m, or 23.5 feet, on about 5 m of pedestal, and that is what is built | How the total divides |
+| The lawn under her stands about 2.85 m above the walk in front | The same camera: with the ground lower she sinks out of the photograph | How far the rise runs north and south |
 | Athena faces east | E: toward the State House | The exact angle |
 | Helmeted figure with a raised arm over the main entrance | R46 | That it was the same model |
 | East stair: two flights, a landing, side blocks with a lion each, a third lion on a block in the lower flight, a pier at the north | T, first picture | The pier at the south, the lions' faces and legs, and all sizes, read against the columns |
 | Open lawn between Athena and the temple | T, first and fourth pictures | Which small evergreens stand there |
 | Bandstand: white, eight-sided, dome with an onion cupola, pointed arches in fretwork, spindle rail | T, fourth picture | The ceiling, the floor and the side away from the camera |
+
+### Inside the Parthenon
+
+J is Justi's *Official History* (1898), by PDF page. A is the present Parthenon's Athena Parthenos by Alan LeQuire. Modelled in `src/naos.hpp`.
+
+| Feature | Source | Inferred |
+|---|---|---|
+| Brick to waist height, pale board at the floor, dark plain wall, pictures frame to frame in four or five rows with small number cards, post and rail, plank floor | J 130 and 132, the two gallery photographs | Which rooms these were, every colour, and that this one room shows them |
+| Light from the roof | J 139 | The pattern of the panes |
+| One large room, 28.5 by 19.6 m | Nothing for 1897; the temple held several galleries | All of it. Partitions are left out |
+| The pictures | None is a real work. J says 1,175 were shown; no source used here says which hung where | All of them: indications of land, sea and sitters |
+| Steps let into the east front, so a visitor can walk in | Nothing | All of it |
+| **Not 1897:** the Athena Parthenos, 41 ft 10 in with her base, plain white | A, unveiled 20 May 1990 and painted and gilded in 2002. Added at Daniel's request and named as a later addition on the page. Proportions read from published photographs, by eye | The back, the inside of the shield, the figures on the base |
+| **Not 1897:** two-storey colonnade, beams and coffers | The present building, finished in 1931 | Spacing and sizes |
 
 ### Vanity Fair
 

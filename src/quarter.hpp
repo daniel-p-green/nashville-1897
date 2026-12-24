@@ -2,7 +2,7 @@
 // Plans from M01. Where a photograph shows the building it is named; everything else is a plain period building of the right footprint (INFER).
 #pragma once
 #include "fair.hpp"
-#include "pallas.hpp"
+#include "naos.hpp"
 inline void windowsRow(float x0,float x1,int n,float w,float y0,float y1,float z,int nx=2,int ny=4){for(int i=0;i<n;i++)sash(mix(x0,x1,(i+.5f)/n),w,y0,y1,z,nx,ny);}
 // wooden house: siding, corner boards, windows on all sides, gabled or hipped roof, optional porch on +z
 inline void house(float hx,float hz,float h,float rh,Col wall,Col roof,bool hipped,float porch,int fl=1,Mat wm=CLAP){

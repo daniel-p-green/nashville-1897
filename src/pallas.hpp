@@ -13,7 +13,8 @@ template<class F> inline void drape(int nt,int ny,float t0,float t1,float thick,
   V3 mid{0,0,0};if(shut){for(int i=0;i<nt;i++)mid=mid+at_(t0+(t1-t0)*i/nt,0.f)*(1.f/nt);mid.y+=thick*2;}
   for(int j=0;j<R;j++)for(int i=0;i<=nt;i++){float t=t0+(t1-t0)*(wrap?i%nt:i)/nt;V3 p=at_(t,max_(0.f,(j-2)/(float)ny));if(j<2){V3 q=at_(t,1.f/ny);V3 in{-pfSin(t),0,-pfCos(t)};p=p+in*(thick*(j?.5f:1.6f))+V3{0,j?-thick*.18f:thick*.5f,0};(void)q;}if(shut&&!j)p=mid;g[j*(nt+1)+i]=p;}
   for(int j=0;j<R;j++)for(int i=0;i<=nt;i++){auto P=[&](int a,int b){if(wrap)a=(a+nt)%nt;else a=(int)clamp((float)a,0,(float)nt);return g[(int)clamp((float)b,0,(float)(R-1))*(nt+1)+a];};V3 p=g[j*(nt+1)+i],n=cross(P(i+1,j)-P(i-1,j),P(i,j+1)-P(i,j-1));vert(p,n,p.x+p.z*.7f,p.y);}
-  for(int j=0;j+1<R;j++)for(int i=0;i<nt;i++){u32 k=(u32)(v0+j*(nt+1)+i);tri(k,k+1,k+nt+2);tri(k,k+nt+2,k+nt+1);}
+  for(int j=0;j+1<R;j++)for(int i=0;i<nt;i++){u32 k=(u32)(v0+j*(nt+1)+i),d=k+nt+2,e=k+nt+1;auto turn=[](u32 x,u32 y){int8_t*p=gV[x].n,*q=gV[y].n;return p[0]*q[0]+p[1]*q[1]+p[2]*q[2];}; // cut each cell along the fold, or a slanting ridge comes out as a saw
+      if(turn(k,d)>=turn(k+1,e)){tri(k,k+1,d);tri(k,d,e);}else{tri(k,k+1,e);tri(k+1,d,e);}}
   if(tol>0)thin(v0,i0,tol,.80f);
   int*to=gKeep;int n=nV-v0;for(int i=0;i<n;i++)to[i]=-1;for(int i=i0;i<nI;i++)to[gI[i]-v0]=0;int w=v0;for(int i=0;i<n;i++)if(!to[i]){to[i]=w;gV[w++]=gV[v0+i];}for(int i=i0;i<nI;i++)gI[i]=(u32)to[gI[i]-v0];nV=w;}
 // one run of folds: rounded on top, sharp in the valley, no two alike
@@ -36,7 +37,7 @@ inline void pallas(V3 o,float H,float fine){
     else{float sag=1.5f*max_(dx,0.f)*max_(.24f-dx,0.f),g=pfAtan2(dy-sag,max_(dx,0.f)+.018f);h=ply(g*4.4f+.4f,8)*smooth(.01f,.07f,sqrt_(dx*dx+dy*dy));h=mix(h,ply(t*5.2f,6)*.9f,smooth(.9f,1.35f,t));}
     h=mix(h,ply((y+.35f*(t+PI)*.118f)*24,5)*.8f,smooth(-1.7f,-2.2f,t));return h;};
   auto hem=[&](float t){float s=t*.118f;float f=t<-1.25f?mix(.062f,.050f,smooth(-1.25f,-2.6f,t)):t<.95f?.062f+.112f*smooth(-1.6f,1.05f,t):mix(.174f,.062f,smooth(.95f,2.6f,t));(void)s;return f;};
-  drape(N(330),N(130),-PI,PI,.008f*H,tol,[&](float t,float v){float h0=hem(t),y=mix(h0,.572f+.012f*pfSin(t),v),s=t*.118f,g,f=fan(s,y,g);float r=knots(y,B,6)+limb(t,y);float roll=smooth(.445f,.475f,y)*(1-smooth(.560f,.575f,y));
+  drape(N(330),N(148),-PI,PI,.008f*H,tol,[&](float t,float v){float h0=hem(t),y=mix(h0,.572f+.012f*pfSin(t),v),s=t*.118f,g,f=fan(s,y,g);float r=knots(y,B,6)+limb(t,y);float roll=smooth(.445f,.475f,y)*(1-smooth(.560f,.575f,y));
     float back=smooth(1.5f,2.1f,abs_(t));float hi=mix(f*(.013f+.004f*roll),ply((y+.16f*t*.118f)*30,9)*.010f,back);r+=mix(under(t,y)*.0095f,hi+.010f*roll,smooth(.40f,.45f,y));r-=.004f*smooth(.03f,.0f,v);return put(t,y,r,.86f);});
   // the upper fall of it across the front, whose edge drops from her right hip to a point and climbs again to her left
   auto edge=[](float t){float s=t*.118f;return s<.030f?mix(.243f,.432f,clamp((.030f-s)/.158f,0,1.25f)):.243f+.092f*smooth(0,.10f,s-.030f);};
