@@ -100,7 +100,9 @@ def chromium():
     c=os.environ.get('CHROMIUM') or next((os.path.join(d,'Google Chrome for Testing') for d,_,f in os.walk(os.path.expanduser('~/Library/Caches/ms-playwright')) if 'Google Chrome for Testing' in f and d.endswith('MacOS')),None)
     return c or sys.exit('no test browser found; set CHROMIUM')
 def page():
-    port=opt('--port','8199');srv=sp.Popen(['node','tools/serve.mjs'],env={**os.environ,'PORT':port},stdout=sp.DEVNULL,stderr=sp.DEVNULL);res={}
+    import socket,time;q=socket.socket();q.bind(('127.0.0.1',0));port=opt('--port',str(q.getsockname()[1]));q.close() # a free port: on a fixed one, another copy's server would answer and be tested instead
+    srv=sp.Popen(['node','tools/serve.mjs'],env={**os.environ,'PORT':port},stdout=sp.DEVNULL,stderr=sp.DEVNULL);res={};time.sleep(1)
+    if srv.poll() is not None:sys.exit(f'port {port} is already in use, so the page tested would not be this one')
     try:
         for part in opt('--parts',','.join(re.search(r'\[([a-z|]+)\]',open('tests/browser.mjs').read()).group(1).split('|'))).split(','):
             p=sp.run(['node','tests/browser.mjs',chromium(),CAP,part],env={**os.environ,'PORT':port},capture_output=True,text=True,timeout=1800);res[part]=[l for l in p.stdout.split('\n') if l.strip()];print('==',part,*res[part],sep='\n',flush=True)

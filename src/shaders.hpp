@@ -104,10 +104,11 @@ void main(){ vec3 q=aP,m=aN; vM=int(aMat+.5);
  vE=aE; vW=p; vN=n; vC=aC*vec4((vM==19&&aUV.x>=4.)?vec3(dot(iC.rgb,vec3(.3,.5,.2))*.45+.55):iC.rgb,1.); vC.a=(vM==21||vM==22)?aC.a:(vM==3&&iC.a<.999)?.9:aC.a*iC.a; vUV=aUV; if((vM==21||vM==22)&&aUV.x<48.||aUV.x>=64.&&vM==21)vUV.x=mod(aUV.x,8.); gl_Position=uVP*vec4(p,1.); }
 )";
 static const char FS_DEPTH[]=R"(
-in vec3 vW; in vec3 vN; in vec4 vC; in vec2 vUV; flat in int vM; out vec4 o; uniform sampler2DArray uAlb;
+in vec3 vW; in vec3 vN; in vec4 vC; in vec2 vUV; flat in int vM; out vec4 o; uniform sampler2DArray uAlb; uniform vec4 uNew; // x: share of the visitors not yet faded in
 )" OPEN_U OPEN_FS R"(
 // leaves let part of the light by, so a crown shades itself and the grass softly instead of like a wall
 void main(){
+ if(uNew.x>0.&&fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)<uNew.x)discard;
 )" OPEN_GONE R"(
  if(vM==19){ float k=floor(vUV.x*.5); if(texture(uAlb,vec3(vUV.x-k*2.,vUV.y,10.+min(k,1.))).a<.40)discard; vec3 q=floor(vW*11.); if(vW.y-floor(vW.y)>=0.&&fract(sin(dot(q,vec3(12.9898,78.233,37.719)))*43758.5453)<.46)discard; } o=vec4(1.); }
 )";
@@ -158,7 +159,7 @@ vec3 ambient(vec3 n){ vec3 up=vec3(.66,.76,1.10),hz=vec3(.74,.72,.76),gd=vec3(.5
 )"
 static const char FS_WORLD[]=COMMON R"(
 in vec3 vW; in vec3 vN; in vec4 vC; in vec2 vUV; in vec4 vE; flat in int vM; out vec4 o;
-uniform vec4 uClip; uniform sampler2D uMask; uniform sampler2D uMaskI; uniform sampler2D uFascia; uniform sampler2D uSign; uniform sampler2DArray uAlb; uniform sampler2DArray uNrm;
+uniform vec4 uClip; uniform vec4 uNew; uniform sampler2D uMask; uniform sampler2D uMaskI; uniform sampler2D uFascia; uniform sampler2D uSign; uniform sampler2DArray uAlb; uniform sampler2DArray uNrm;
 vec3 gN; vec3 tC; vec4 tN; float tH; vec3 dX,dY;
 )" OPEN_FS R"(
 // lay a painted surface on the plane spanned by T and B
@@ -170,7 +171,7 @@ vec3 bump(vec3 n,float a,float b){ vec3 r1=cross(dY,n),r2=cross(n,dX); float det
 float ggx(vec3 N,vec3 V,vec3 L,float r){ vec3 H=normalize(V+L); float nh=max(dot(N,H),0.),nv=max(dot(N,V),.02),nl=max(dot(N,L),0.),a=r*r,a2=a*a; float d=nh*nh*(a2-1.)+1.; float k=(r+1.)*(r+1.)*.125; return a2/(3.1416*d*d)*.25/((nv*(1.-k)+k)*(nl*(1.-k)+k)); }
 vec3 envR(vec3 R,float lod){ vec3 s=skyL(vec3(R.x,max(R.y,.01),R.z),lod); return mix(vec3(.085,.095,.060)+.10*s,s,smoothstep(-.03,.10+lod*.03,R.y)); }
 void main(){
- if(uClip.x>.5&&vW.y<-.03)discard;
+ if(uClip.x>.5&&vW.y<-.03)discard; if(uNew.x>0.&&fract(sin(dot(floor(gl_FragCoord.xy),vec2(12.9898,78.233)))*43758.5453)<uNew.x)discard;
  dX=dFdx(vW); dY=dFdy(vW); vec3 V=normalize(uCam.xyz-vW); vec3 G=normalize(vN); gN=G; float dist=length(uCam.xyz-vW); vec3 c=pow(vC.rgb,vec3(2.2)); float ao=vC.a,rough=.85,f0=.04,cav=1.,trans=0.,hgt=0.,glow=0.,alpha=1.,wrap=0.,skin=0.; vec3 emis=vec3(0.); bool soft=false;
 )" OPEN_GONE OPEN_TODAY R"(
  float px=max(length(dX),length(dY));

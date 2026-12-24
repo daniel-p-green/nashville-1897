@@ -97,6 +97,8 @@ About 1,600 modelled figures stroll, talk, queue and sit. What the photographs s
 
 Their bodies and faces are shaped from MakeHuman, a modern CC0 model of a human figure. Every face, age, build and expression is `INFER`; none is a likeness of a named person.
 
+Until 23 December 2026 the maker, `tools/folk`, gave slightly different figures on each run: it thinned cloth by colours it had not set yet. Commit 228c7b2 and earlier hold one such run. Since then two runs give the same file to the byte (checked on one computer with one compiler), and the figures in `web/folk.z` are from the corrected maker.
+
 What each part of a figure rests on:
 
 | Feature | Rests on | Inferred |

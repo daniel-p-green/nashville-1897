@@ -66,9 +66,11 @@ static View makeView(const Pose&p,bool mirror){float cy=pfCos(p.yaw),sy=pfSin(p.
   M4 pr{};pr.m[0]=1/tanX;pr.m[5]=1/tanY;pr.m[9]=-shiftY/tanY;pr.m[10]=-(fa+n)/(fa-n);pr.m[11]=-1;pr.m[14]=-2*fa*n/(fa-n);
   if(mirror){M4 m{{1,0,0,0,0,-1,0,0,0,0,1,0,0,0,0,1}};v=mul(v,m);}return{mul(pr,v),r,u,f,e};}
 #include "opening.hpp"
-static void folkDraw(int prog,bool near){if(opOn)opSet(prog);for(int i=0;i<nBatch;i++){const Batch&b=gBatch[i];int l=near?b.lod:1;Body r=gBody[b.look][l];if(!r.count)r=gBody[b.look][1-l];if(!r.count)continue;gpuDraw(r.mesh,0,r.count,iFolk,b.first,b.n);drawn++;tris+=r.count/3*b.n;}}
 static M4 ortho(V3 c,float half,float depth,int px){V3 f=gSun*-1,r=norm(cross(f,{0,1,0})),u=cross(r,f);float t=2*half/px;float a=dot(r,c),b=dot(u,c);a=floor_(a/t)*t;b=floor_(b/t)*t;float d=dot(f,c);return{{r.x/half,u.x/half,f.x/depth,0,r.y/half,u.y/half,f.y/depth,0,r.z/half,u.z/half,f.z/depth,0,-a/half,-b/half,-d/depth,1}};}
 static void U4(int p,const char*n,float a,float b,float c,float d){float v[]={a,b,c,d};gpuVec(p,n,slen(n),v,1);} static void UM(int p,const char*n,const M4&m){gpuMat(p,n,slen(n),m.m,1);}
+// Visitors arrive after the grounds do. Nobody is drawn until all are here; then they fade in together, so no one pops up beside you.
+static float folkT=-1; static bool folkHere=false;
+static void folkDraw(int prog,bool near){if(!folkHere)return;float hide=1-(gT-folkT)/1.5f;if(hide>0)U4(prog,"uNew",min_(hide,1.f),0,0,0);if(opOn)opSet(prog);for(int i=0;i<nBatch;i++){const Batch&b=gBatch[i];int l=near?b.lod:1;Body r=gBody[b.look][l];if(!r.count)r=gBody[b.look][1-l];if(!r.count)continue;gpuDraw(r.mesh,0,r.count,iFolk,b.first,b.n);drawn++;tris+=r.count/3*b.n;}if(hide>0)U4(prog,"uNew",0,0,0,0);}
 static void draw(const Range&r,int first=0,int n=1){if(!r.count||!n)return;gpuDraw(mWorld,r.first,r.count,first<0?iGrass:iAll,first<0?-1-first:first,n);drawn++;tris+=r.count/3*n;}
 static void scene(int prog,const Pose&p,int pass){ // pass 0 main, 1 reflection, 2 near shadow, 3 far shadow, 4 middle shadow
   if(opOn)opSet(prog);U4(prog,"uObj",0,0,0,0);float cy=pfCos(p.yaw),sy=pfSin(p.yaw),cp=pfCos(p.pitch),sp=pfSin(p.pitch);V3 F{-cy*cp,sp,sy*cp};float th=sqrt_(tanX*tanX+(tanY+abs_(shiftY))*(tanY+abs_(shiftY)));float cosk=1/sqrt_(1+th*th),sink=sqrt_(1-cosk*cosk);
@@ -134,6 +136,7 @@ EXPORT(scanDone) void scanDone(){gpuMips(tAlb);gpuMips(tNrm);}
 static u8 aoBuf[MAXV];
 EXPORT(worldMesh) int worldMesh(){return mWorld;}
 // the visitors arrive in their own file, one figure at a time, any time after the world is up: put the bytes at aoPtr, then call this. Returns its corners, or -1
+EXPORT(folkShow) void folkShow(int fade){folkHere=true;folkT=fade?gT:gT-9;}
 EXPORT(folkAdd) int folkAdd(int bytes){int k=bytes>0&&bytes<=(int)sizeof aoBuf?folkUnpack(aoBuf,bytes):-1;if(k<0)return -1;gBody[k/2][k&1]={gpuMesh(fV,fNV*(int)sizeof(Vtx),fI,fNI),fNI};return fNV;}
 EXPORT(aoCount) int aoCount(){return nBaked;}
 EXPORT(aoPtr) u8* aoPtr(){return aoBuf;}
