@@ -6,7 +6,7 @@
  {"id":"athena","name":"Pallas Athena and the Parthenon's east front","camera":"by eye","ref":"museum:14:322,110,291,202","local":true,"still":[112,-99,14,-0.30,0.11,0.56,0.39,0,0]},
  {"id":"bandstand","name":"Bandstand, flagstaff and the Parthenon","camera":"by eye","ref":"museum:14:326,835,284,187","local":true,"still":[141,4.9,20,0.12,0.06,0.50,0.35,0,0]},
  {"id":"crowd-gate","name":"The crowd at the main entrance (plate 46)","camera":"plan","ref":"local:R46","stop":[902,966.4,892,951,0,0.119,0.62],"judge":"people"},
- {"id":"crowd-general","name":"Visitors on the walks (plate 42)","camera":"by eye","ref":"plate:R42:.60,.70,.185,.20","stop":[615,392,692,400,0,0.05,0.62],"judge":"people"},
+ {"id":"crowd-general","name":"Visitors on the walks (plate 42)","camera":"solved from bearings, foreground by eye","ref":"plate:R42:.60,.70,.185,.20","stop":[605,413,701.7,387.7,2.37,-0.022,0.58],"judge":"people"},
  {"id":"parthenon","name":"The Parthenon","camera":"plan","ref":"local:S17","stop":[722.2,599.1,676,571,0,0.145,0.68],"levels":true},
  {"id":"womans","name":"Woman's Building","camera":"plan","ref":"local:R56","stop":[594,810.1,562,832,0,0.115,0.68]},
  {"id":"negro-building","name":"Negro Building","camera":"plan","ref":"local:S37","stop":[765,500,848,441,0,0.05,0.68],"levels":true},
