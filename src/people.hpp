@@ -2,7 +2,7 @@
 // Bodies start from MakeHuman's base mesh (CC0). The clothes follow plates R42 and R46: shirtwaists with full sleeves over long gored
 // skirts, trimmed straw hats, black parasols, dark sack and frock suits, boaters, bowlers, canes. Every face is invented: nobody here is a named person.
 // Local space: metres, standing on y=0, facing +z. The texture coordinate also carries which limb a vertex belongs to (u = limb*8 + pattern):
-// 0 body, 1 left leg, 2 right leg, 3 left arm, 4 right arm, 5 skirt, 6 hat, 8-15 part left arm, 16-23 part right arm; the vertex shader swings them.
+// 0 body, 1 left leg, 2 right leg, 3 left arm, 4 right arm, 5 skirt, 6 hat, 32-62 part left arm, 64-94 part right arm; the vertex shader swings them.
 #pragma once
 #include "geo.hpp"
 struct Look{u8 kind;}; // 0 a dress, 1 a suit
