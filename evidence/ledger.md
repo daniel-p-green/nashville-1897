@@ -25,15 +25,38 @@ M02 centres were read by eye, to about 3 m. Heights of ground away from the lake
 |---|---|---|---|
 | S36, Memphis and the Parthenon from the garden island | solved | 4.1 px rms on a 2440 x 2590 px frame | High. The Commerce dome and flagstaff were left out of the fit and landed within 0.16 and 0.09 degrees |
 | S39, bird's-eye | solved from the Parthenon alone | 3.6 px rms | High. The pyramid, 280 m away, lands 1.4 to 3.5 m off |
-| S29, Lily Lake | held to the bank shown on M01 | 6.2 px rms on the pyramid | **Conflict.** The best free fit stands somewhere M01 does not allow. Held to the bank, the Knights of Pythias dome is 124 px out. Either that pavilion moved or M01 draws it wrongly. The reeds and planting are not matched |
+| S29, Lily Lake | held to the bank shown on M01 | 6.2 px rms on the pyramid | **Conflict.** The best free fit stands somewhere M01 does not allow. Held to the bank, the Knights of Pythias dome is 124 px out. S39 now confirms M01's place for that pavilion (see below), so the fault lies in this camera, not in the pavilion |
 
 S39 was very probably taken from the Giant See-saw: the solved camera is 50 m up and 31 m from the see-saw's place on the plan. That is our inference; no caption says so.
 
 ## What photographs changed
 
-- **Commerce, north end.** S39 shows an open porch where a fourth tower had been assumed. Measured through the solved camera, its front falls at z -81.4 m; M01 alone had put it at -82. Tower height, pale dome and column spacing come from the same photograph. The wording on its pediment cannot be read and is left blank. The two southern towers repeat the measured one.
+- **Commerce, north end.** S39 shows an open porch where a fourth tower had been assumed. Measured through the solved camera, its front falls at z -81.4 m; M01 alone had put it at -82. Tower height, pale dome and column spacing come from the same photograph. The wording on its pediment cannot be read and is left blank. The two southern towers repeat the measured one (`INFER`).
+- **Whose tower is at the right of S39.** Commerce's north-east tower, not the Auditorium's. Its three upright edges stand at bearings 27.43, 29.35 and 32.88 degrees; read as a square block set parallel to the plan, both visible sides give the same width, 0.084 of its distance. With its east face on the Commerce wall that M01 prints, the side is 8.49 m and the north face falls at z -78.5 m, against -79.3 on M01. The Auditorium bears about 44 degrees, outside the frame, whose right edge is at about 37. S16 shows the same tower on Commerce.
 - **Main entrance.** Two rows of seven square piers, from R46. The admission booths are inferred.
 - **Illinois.** The turf bank with its name in white letters is from S15.
+
+## The west side: Education, Commerce's tower, Knights of Pythias and the grotto rock
+
+Code: `src/west.hpp`; roads in `src/site.hpp`; planting in `src/plants.hpp`.
+
+| Feature | Documented | `INFER` |
+|---|---|---|
+| Education: paired arched windows, five-bay columned entrance, cornice, parapet with raised blocks, figures at two corners, long low lantern storey | S39, west and south sides | The north and east sides, which repeat the others; column order in detail; doors; what the figures are |
+| Education: size | M01's block, 157 ft a side. S39 agrees at the printed centre. The booklet's 144 ft (E, written before it was built) would need the building 15 m further west | Ground 1.5 m higher there, to fit S39 |
+| Commerce tower: one large arch a face, paired pilasters, four pediments, low pale dome | S39, S16 | The infill of the arches, pale in S39, is built as pale boards. The dome's ribs and peeling paint are not modelled |
+| Commerce, north-west corner | S39 shows no tower. W128's plan prints a corner room there | Built without a tower |
+| Knights of Pythias: columned and pedimented porch, wing with tall windows, star on the wall, pale ribbed dome with a lantern | S29; S39, distant | East and south sides, all sizes, colour of the dome |
+| Grotto rock: tall two-stage round tower with battlements and flag, awning-roofed deck, pavilion, rustic arch | S29, plate 42 (R42), R45 | Heights: rock 9 m, tower top 18.5 m, flag 25 m, each give or take 2 m because the three pictures differ (S29 about 20 m to the top, R42 17 to 21, R45 14 to 20). Rocks, planting, the grotto mouth. S29's arch reads "Blue Grotto"; ours is blank |
+| Roads and round bed west of Education | S39, traced through its camera. The photograph and M01 differ by up to 9 m here; the photograph is followed | Everything outside the frame; the flowers |
+| Trees on that lawn: fifteen, by place and height; two poles; a small hip-roofed shelter | S39 | Kinds of tree |
+| Restaurant moved about 6 m north, and the Gas exhibit about 4 m | S39 shows open road and lawn where they stood; M01's blocks agree with the new places | |
+| Reeds, three great leaves and bushes at the foot of S29 | S29 | Species, exact places, and everything behind the camera |
+
+### Open questions for the owner
+
+- **S29's camera.** S39's bearing to the Knights of Pythias dome passes within 0.02 m of M01's place for it, so the pavilion stays where the plan has it and is still about 124 px out in S29. A camera fitted to the pyramid and the castle together stands near M01 (636.6, 371), 11.5 m up, and puts the dome within 3 px without having been told of it. It would need a lens of about 41% of the focal length of the other two cameras, and would leave the great leaves in the foreground some 9 m up in the air. Neither camera is satisfactory, and nothing has been moved to suit either.
+- **Plate 42.** The building behind at the left is Machinery Hall (two square towers and a pedimented porch, as in S23), not Agriculture; the one at the right, with two domed towers, is the Negro Building. With the castle on its plan rock they line up from about M01 (567, 413), looking over the south end of Lily Lake, to within 36 px. The largest misfit is Machinery Hall's towers: ours stand 31 m apart, the plate suggests 22 to 24 m.
 
 ## From words, not pictures
 
