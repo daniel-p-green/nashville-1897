@@ -15,7 +15,7 @@ Then go to http://127.0.0.1:8197/. If the port is busy it is probably already ru
 | W A S D or arrows, Shift | walk, hurry |
 | Drag | look around |
 | M | map; choose any of 20 stops |
-| P | picture quality: Low, Standard, High or Film, with what it is running on |
+| P | picture quality: Low, Standard, High or Film, with what it is running on; and Show people, which is off to begin with |
 | E | read about the nearest place |
 | V | sound on or off; it starts with your first click, and the browser remembers the choice |
 | R | back to the last stop |
@@ -38,6 +38,10 @@ Needs Homebrew `llvm`, `lld` and `sdl3`, and Node. The build downloads nothing.
 | `./out/shoreline tour LIST OUTDIR 1920 1080` | stills; `node tools/tourlist.mjs` prints a list of the stops |
 
 If you change any building or planting, run `make` before opening the page. The baked light is tied to the exact world and is ignored if it does not match, which makes everything look flat.
+
+## Showing people
+
+The fair opens without its visitors. Daniel chose this on 23 December 2026, for now: up close they are still a little unsettling. Tick Show people in the picture settings (P) to bring them in; the browser remembers it. Their voices and footsteps come and go with them, and their file (`web/folk.z`, 6 MB) is fetched only when they are wanted. A link ending in `people=on` or `people=off` settles it for that visit alone.
 
 ## Picture quality
 
@@ -71,7 +75,7 @@ The visitors' bodies start from the base mesh and shape files of [MakeHuman](htt
 - `src/` the world and renderer. `plan.hpp` is the traced plan, `fair.hpp` and `quarter.hpp` the buildings, `plants.hpp` the planting, `shaders.hpp` the materials and light.
 - `web/` the page. `places.js` holds the stops and their text. `local-reference/` holds photograph copies and is for this computer only.
 - `evidence/ledger.md` what is documented and what is guessed.
-- `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` the first full fairground; `10-close-up` sculpture, sound, grown trees, bounced light and the opening from 2026, and the version checks compare with; `11-people-and-streets` visitors shaped from real body forms, Vanity Fair rebuilt from the guides and newspapers, and the western buildings; `12-crowds-and-lake` this version, and the one later checks compare with, with fuller crowds placed from plates 42 and 46, Lily Lake seen from the west bank, the Illinois dome, and the fixes from the independent audit corrected from S39 and S29.
+- `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` the first full fairground; `10-close-up` sculpture, sound, grown trees, bounced light and the opening from 2026; `11-people-and-streets` visitors shaped from real body forms, Vanity Fair rebuilt from the guides and newspapers, and the western buildings; `12-crowds-and-lake` this version, and the one later checks compare with, with fuller crowds placed from plates 42 and 46, Lily Lake seen from the west bank, the Illinois dome, and the fixes from the independent audit corrected from S39 and S29.
 - `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/PERFORMANCE.md` what good looks like and the speed goals.
 - `tools/verify/` the one way to check a version: `verify.sh pictures`, `page`, `speed`, `film`, `report`, `selftest`. Results are in `evidence/verify/`.
 - `logs/timeline.txt` setup and working times.

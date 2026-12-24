@@ -17,6 +17,7 @@ The orchestrating session owns these. They are measured after every integration 
 | Download as stored / compressed | 24 / 16 MB | 17.5 MB today; the new people alone want 15.8 MB, so this will force a decision |
 
 - **Two ways in are timed apart.** Most visitors come through the front page and the opening; a link to a stop goes round both. Until 23 December 2026 only the link was timed, so earlier opening times (up to checkpoint 11) are for the link alone. For the front page we add the wait until it draws smoothly to the wait between Skip and smooth walking; time spent watching the opening is not counted.
+- **People are switched on for the speed check**, though the page opens without them, because that is the heavier case and the one earlier checkpoints were measured in. `PEOPLE=off node tools/verify/perf.mjs CHROMIUM OUT.json` measures what a first-time visitor gets.
 - "Smooth" is the first moment after the page says it is ready that is followed by 50 pictures within one second. Pictures are counted when the engine draws them, not when the screen refreshes.
 - Every figure must be taken at High, and the check fails if the page stepped down on its own.
 - "Cold" makes the browser compile the graphics programs afresh. It does not include internet download time; everything is served from this computer.
