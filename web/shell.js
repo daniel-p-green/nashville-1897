@@ -160,13 +160,20 @@ $('edge').addEventListener('keydown',e=>{const d={ArrowLeft:-.04,ArrowRight:.04}
 // ---- the people ----
 // Off unless this browser was told otherwise; ?people=on or off settles it for one visit and is not remembered. Their file is fetched the first time they are wanted,
 // after the grounds are drawn, so nobody waits at the gate for them; a page without them still works.
-let folkOn=(()=>{const a=q.get('people');if(a==='on'||a==='off')return a==='on';try{return localStorage.getItem('people')==='on';}catch{return false;}})(),folkIn=null;
+let folkOn=(()=>{const a=q.get('people');if(a==='on'||a==='off')return a==='on';try{return localStorage.getItem('people')==='on';}catch{return false;}})(),folkIn=null,folkRun=0,folkStop=null;
 function markPeople(t=''){$('folk').checked=folkOn;$('folkmsg').textContent=t;}
-async function people(){const W=X;if(!W)return;markPeople();if(!folkOn){W.setCrowd(0);return;}if(folkIn===W){if(window.__folk){W.setCrowd(1);W.folkShow(1);}else markPeople('On their way…');return;}
- folkIn=W;let n=0;markPeople('On their way…');try{const r=await fetch('folk.z');if(!r.ok)throw Error('folk.z '+r.status);const b=await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(),d=new DataView(b);
-  for(let o=0;o+4<=b.byteLength;n++){const k=d.getUint32(o,true);o+=4;if(k>3e6||o+k>b.byteLength)break;await new Promise(requestAnimationFrame);if(X!==W)return;new Uint8Array(W.memory.buffer,W.aoPtr(),k).set(new Uint8Array(b,o,k));if(W.folkAdd(k)<0)break;o+=k;}if(!n)throw Error('nobody in folk.z');
- }catch(e){console.warn('the visitors did not arrive:',e.message);if(X===W){folkIn=null;folkOn=false;markPeople('They did not arrive. Tick the box to try again.');}return;}
- if(X!==W)return;window.__folk=n;markPeople();if(folkOn){W.setCrowd(1);W.folkShow(1);}}
+// the whole file, unpacked; given up after 20 s in which nothing comes
+async function fetchPeople(stop){let t=0;const more=()=>{clearTimeout(t);t=setTimeout(()=>stop.abort(Error('nothing came for 20 s')),20000);};more();
+ try{const r=await fetch('folk.z',{signal:stop.signal});if(!r.ok)throw Error('folk.z '+r.status);const b=await new Response(r.body.pipeThrough(new TransformStream({transform(d,c){more();c.enqueue(d);}})).pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(),d=new DataView(b);
+  // every record must be whole before anyone is let in, so a cut-off file never passes for a small crowd
+  let o=0,n=0;for(;o+4<=b.byteLength;n++){const k=d.getUint32(o,true);if(!k||k>3e6||o+4+k>b.byteLength)break;o+=4+k;}if(!n||o!==b.byteLength)throw Error('folk.z is damaged');return b;}finally{clearTimeout(t);}}
+// Each change of the switch starts a new run, and only the newest may speak. Turning it off stops the download, or the unpacking, which goes on from the same figure next time.
+async function people(){const W=X,run=++folkRun,mine=()=>run===folkRun&&X===W;folkStop?.abort();folkStop=null;markPeople();if(!W)return;if(!folkOn){W.setCrowd(0);return;}
+ if(folkIn?.W!==W)folkIn={W,buf:null,o:0,n:0,all:false};const f=folkIn,show=()=>{W.setCrowd(1);W.folkShow(1);};if(f.all){show();return;}markPeople('On their way…');
+ try{if(!f.buf){const b=await fetchPeople(folkStop=new AbortController());if(!mine())return;f.buf=b;}const d=new DataView(f.buf);
+  while(f.o<f.buf.byteLength){await new Promise(requestAnimationFrame);if(!mine())return;const k=d.getUint32(f.o,true);new Uint8Array(W.memory.buffer,W.aoPtr(),k).set(new Uint8Array(f.buf,f.o+4,k));if(W.folkAdd(k)<0){const n=f.n;f.buf=null;f.o=f.n=0;throw Error('figure '+n+' would not unpack');}f.o+=4+k;f.n++;}
+ }catch(e){if(!mine())return;console.warn('the visitors did not arrive:',e.message);folkOn=false;W.setCrowd(0);markPeople('They did not arrive. Tick the box to try again.');return;}
+ f.all=true;f.buf=null;window.__folk=f.n;markPeople();show();}
 $('folk').onchange=()=>{folkOn=$('folk').checked;try{localStorage.setItem('people',folkOn?'on':'off');}catch{}people();};markPeople();
 
 // ---- picture quality ----
