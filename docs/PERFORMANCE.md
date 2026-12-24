@@ -26,7 +26,7 @@ The orchestrating session owns these. They are measured after every integration 
 
 ## Budgets for work in progress
 
-The world holds at most 3,000,000 vertices; checkpoint 11 uses 2,433,425, because the visitors now arrive in a file of their own. At most 4,400 collision boxes, of which 4,185 are used; any beyond that are dropped without a word, so count them (`nObs`). Each piece reports its count before it is combined.
+The world holds at most 3,000,000 vertices; checkpoint 12 uses 2,460,071, because the visitors now arrive in a file of their own. At most 4,400 collision boxes, of which 4,185 are used; any beyond that are dropped without a word, so count them (`nObs`). Each piece reports its count before it is combined.
 
 Latest results: the newest folder in `evidence/verify/`.
 

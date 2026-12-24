@@ -149,13 +149,36 @@ inline void womans(){Place f(gSite[S_WOMAN]);Paint p(IVORY,PLASTER);box(-24.8f,2
   block4(24.7f,10.9f);block(-13.7f,13.7f,10,11.9f);}
 
 // ---- Illinois (S15; one-sixth of Chicago's Administration Building; gilded dome) ----
+// The Illinois dome as S15 shows it: eight-sided, three dark sunk panels to a side between pale raised ribs, a hanging ornament in each panel, beaded ribs on the
+// corners, a band of dark openings with swags below, a slotted collar above and a ring of small figures. Colours, the pattern of the ornament and what the figures are: INFER
+inline void illinoisDome(){constexpr float PH=PI/8,R=3.7f,Y=11.05f,H=3.35f,B1=1.12f,B2=1.205f;const float A=R*pfCos(PH),HW=R*pfSin(PH);const Col DK=hex(0x4a4037);
+  {RY d[]={{3.72f,8.3f},{3.72f,8.55f},{3.6f,8.6f},{3.6f,9.95f}};lathe(d,8,0,0,PH);RY c[]={{3.62f,9.95f},{3.74f,10.0f},{3.98f,10.16f},{3.98f,10.27f},{3.72f,10.31f},{3.0f,10.31f}};lathe(c,8,0,0,PH);RY in[]={{3.46f,10.3f},{3.46f,10.9f}};{Paint k(DK,PLASTER);lathe(in,8,0,0,PH);}RY t[]={{3.3f,10.86f},{3.80f,10.86f},{3.86f,10.93f},{3.80f,11.0f},{3.70f,11.05f}};lathe(t,8,0,0,PH);}
+  for(int k=0;k<8;k++){Place q(sub(fr,0,0,0,k*PI/4));
+    {const float z=3.6f*pfCos(PH);for(int i=-1;i<=1;i++){for(int e=-1;e<=1;e+=2)box(i*.86f+e*.37f-.03f,i*.86f+e*.37f+.03f,8.72f,9.8f,z-.02f,z+.045f);for(int e=0;e<2;e++)box(i*.86f-.4f,i*.86f+.4f,(e?9.77f:8.7f),(e?9.83f:8.76f),z-.02f,z+.045f);}}
+    // the band: posts with dark openings between them, a swag across each
+    for(int i=-1;i<=2;i++){float x=(i-.5f)*.88f;box(x-.10f,x+.10f,10.3f,10.88f,A-.24f,A);}
+    for(int i=-1;i<=1;i++)for(int j=0;j<6;j++){float a=-.34f+j*.68f/6,b=a+.68f/6;auto y=[](float v){return 10.50f+.24f*(v/.34f)*(v/.34f);};rod({i*.88f+a,y(a),A-.08f},{i*.88f+b,y(b),A-.08f},.045f,.045f,5);}
+    // one side of the dome: u across it, -1 to 1; b up the curve; o outward
+    auto at=[&](float b,float u,float o){V3 n=norm(V3{0,A*pfSin(b),H*pfCos(b)});return V3{u*HW*pfCos(b),Y+H*pfSin(b),A*pfCos(b)}+n*o;};
+    auto face=[&](float b0,float b1,float u0,float u1,float o0,float o1,int n){for(int i=0;i<n;i++){float p=mix(b0,b1,(float)i/n),r=mix(b0,b1,(i+1.f)/n);V3 a=at(p,u0,o0),b=at(p,u1,o1),c=at(r,u1,o1),d=at(r,u0,o0);V3 m=o0==o1?norm(V3{0,A*pfSin((p+r)*.5f),H*pfCos((p+r)*.5f)}):V3{o0>o1?1.f:-1.f,.15f,0};quad(a,b,c,d,m);}};
+    constexpr float U[]={-1,-.80f,-.42f,-.21f,.21f,.42f,.80f,1};constexpr float DP=-.13f;
+    for(int i=0;i<7;i++)if(i&1){{Paint d(DK,PLASTER);face(.05f,B1,U[i],U[i+1],DP,DP,10);}face(.05f,B1,U[i],U[i],0,DP,10);face(.05f,B1,U[i+1],U[i+1],DP,0,10);{V3 a=at(.05f,U[i],0),b=at(.05f,U[i+1],0),c=at(.05f,U[i+1],DP),d=at(.05f,U[i],DP);quad(a,b,c,d,{0,1,.3f});a=at(B1,U[i],0);b=at(B1,U[i+1],0);c=at(B1,U[i+1],DP);d=at(B1,U[i],DP);quad(a,b,c,d,{0,-1,.3f});}
+        Rng r{(u32)(k*7+i)};float m=(U[i]+U[i+1])*.5f;for(int j=0;j<9;j++){float b=.92f-j*.075f,s=(j&1?.050f:.082f)*(j>6?.7f:1.f);blob(at(b,m,DP+.03f),{s,s*1.2f,.045f},6,4,.2f,j+i*9);}}
+      else{face(0,B1,U[i],U[i+1],0,0,10);if(i>0&&i<6)for(int e=0;e<2;e++)for(int j=0;j<9;j++){float u=mix(U[i],U[i+1],e?.88f:.12f);rod(at(mix(.03f,B1,j/9.f),u,.02f),at(mix(.03f,B1,(j+1)/9.f),u,.02f),.032f,.026f,5);}}
+    face(0,.05f,-.8f,.8f,0,0,1);face(B1,B2,-1,1,0,0,2);
+    // the corner rib, a stout roll set with beads
+    for(int j=0;j<10;j++)rod(at(B2*j/10,1,.02f),at(B2*(j+1)/10,1,.02f),.10f-.004f*j,.096f-.004f*j,7);for(int j=0;j<13;j++)blob(at(.05f+j*.088f,1,.12f),{.055f,.055f,.055f},5,4);
+    // collar: a dark slot in each side, a figure on each corner and a low scroll between
+    {const float R2=R*pfCos(B2)+.04f,y=Y+H*pfSin(B2),z=R2*pfCos(PH),w=R2*pfSin(PH);if(!k){RY c[]={{R2+.10f,y-.05f},{R2+.10f,y+.03f},{R2,y+.06f},{R2-.02f,y+.34f},{R2+.13f,y+.42f},{R2+.13f,y+.50f},{0,y+.55f}};lathe(c,8,0,0,PH);}{Paint d(DK,PLASTER);box(-w*.72f,w*.72f,y+.10f,y+.29f,z-.05f,z+.012f);}
+      {Place s(sub(fr,0,0,0,PH));statue(0,y+.5f,R2-.02f,.72f,k*3+61);}for(int e=-1;e<=1;e++){float x=e*w*.45f;for(int t=-1;t<=1;t++)rod({x,y+.46f,z},{x+t*.13f,y+.80f-.11f*abs_((float)t)+(e?0:.12f),z+.04f},.065f,.018f,5);}}}}
 inline void illinois(){Place f(gSite[S_ILL]);Paint p(IVORY,PLASTER);
   auto win=[&](float x,float y0,float y1){sash(x,1.0f,y0,y1-.4f,.02f,3,4);{Paint g(GLASSD,GLASS);for(int i=0;i<8;i++){float a0=PI*i/8,a1=PI*(i+1)/8;u32 a=vert({x,y1-.4f,.02f},{0,0,1}),b=vert({x+.5f*pfCos(a0),y1-.4f+.5f*pfSin(a0),.02f},{0,0,1}),c=vert({x+.5f*pfCos(a1),y1-.4f+.5f*pfSin(a1),.02f},{0,0,1});tri(a,b,c);}}Paint t(BOARDW,PAINTWOOD);for(int i=0;i<8;i++){float a0=PI*i/8,a1=PI*(i+1)/8;rod({x+.55f*pfCos(a0),y1-.4f+.55f*pfSin(a0),.04f},{x+.55f*pfCos(a1),y1-.4f+.55f*pfSin(a1),.04f},.06f,.06f,4);}};
   for(int s=-1;s<=1;s+=2)for(int d=-1;d<=1;d+=2){Place q(sub(fr,s*4.75f,0,d*4.75f));box(-2.05f,2.05f,0,3.7f,-2.05f,2.05f,2);box(-2.2f,2.2f,0,.3f,-2.2f,2.2f);box(-2.15f,2.15f,2.95f,3.2f,-2.15f,2.15f);box(-2.45f,2.45f,3.2f,3.45f,-2.45f,2.45f);box(-2.1f,2.1f,3.45f,3.9f,-2.1f,2.1f);for(int k=0;k<4;k++){Place w(sub(fr,0,0,0,k*PI/2));Place v(sub(fr,0,0,2.07f));win(-.75f,.9f,2.5f);win(.75f,.9f,2.5f);for(int e=-1;e<=1;e+=2)box(e*1.85f-.16f,e*1.85f+.16f,.3f,2.95f,-.02f,.1f);if(k<2){balus(-1.9f,1.9f,3.9f,-.1f,.45f,2);}}statue(s*1.4f,3.9f,d*1.4f,1.05f,s*3+d+20);pole(-s*1.4f,3.9f,-d*1.4f,1.5f,FL_R,.7f);}
   box(-4.3f,4.3f,0,4.3f,-4.3f,4.3f,2);for(int k=0;k<4;k++){Place q(sub(fr,0,0,0,k*PI/2));Place w(sub(fr,0,0,5.0f));core(-2.6f,2.6f,0,4.3f,-1.6f,0,0,.85f,2);Place v(sub(fr,0,0,.02f));arcadeWall(-2.6f,2.6f,0,4.3f,1,1.7f,.02f,2.0f,true,.8f,hex(0x3a342c),false,0);door(0,1.0f,0,1.9f,-.74f);for(int e=-1;e<=1;e+=2)box(e*2.3f-.2f,e*2.3f+.2f,.2f,3.6f,0,.16f);box(-2.8f,2.8f,3.6f,3.8f,-.1f,.25f);box(-3.1f,3.1f,3.8f,4.1f,-.2f,.5f);box(-2.6f,2.6f,4.1f,4.7f,-.4f,.1f);letters("ILLINOIS",0,4.2f,.1f,.36f,hex(0xB08A3C),.04f);statue(-2.0f,4.7f,-.1f,1.1f,k+61);statue(2.0f,4.7f,-.1f,1.1f,k+71);}
-  // octagonal colonnaded stage and the gilded dome
+  // octagonal colonnaded stage; the drum and dome above it are illinoisDome()
   constexpr float PH=PI/8;RY s1[]={{4.5f,4.3f},{4.5f,5.0f}};lathe(s1,8,0,0,PH);RY s2[]={{3.7f,5.0f},{3.7f,7.6f}};lathe(s2,8,0,0,PH);for(int k=0;k<8;k++){Place q(sub(fr,0,0,0,k*PI/4));for(int i=0;i<5;i++)col(-1.36f+i*.68f,4.0f,.12f,5.0f,7.6f,SLIM,false);{Paint g(hex(0x4a463e),GLASS);box(-.9f,.9f,5.3f,7.2f,3.4f,3.45f);}if(k%2)statue(0,8.3f,4.0f,1.05f,k+44);else pole(0,8.3f,4.f,1.4f,k%4?FL_B:FL_R,.7f);}
-  RY s3[]={{4.35f,7.6f},{4.4f,7.9f},{4.65f,8.1f},{4.65f,8.3f},{3.7f,8.32f}};lathe(s3,8,0,0,PH);RY s4[]={{3.6f,8.3f},{3.6f,9.1f},{3.75f,9.2f},{3.75f,9.4f},{3.3f,9.45f}};lathe(s4,40,0,0);ribDome(0,0,9.4f,3.35f,4.1f,20,hex(0xB3B09C),hex(0xE9E2CC),0,40);{RY l[]={{1.0f,13.2f},{1.1f,13.5f},{.95f,13.7f},{0,13.72f}};lathe(l,20,0,0);for(int i=0;i<12;i++){float a=2*PI*i/12;blob({.98f*pfCos(a),13.8f,.98f*pfSin(a)},{.09f,.18f,.09f},5,4);}}
+  RY s3[]={{4.35f,7.6f},{4.4f,7.9f},{4.65f,8.1f},{4.65f,8.3f},{3.7f,8.32f}};lathe(s3,8,0,0,PH);
+  illinoisDome();
   block4(7.1f,7.1f);
   // lettered bank and flight of steps toward the avenue (west)
   {Place q(sub(fr,0,0,0,0));stairs(-1.7f,1.7f,-.05f,-2.0f,8.8f,.42f);for(int s=-1;s<=1;s+=2){Paint t(hex(0xF1ECDC),PLASTER);float x0=s*6.3f-3.6f;auto on=[&](float x,float v,int e){float X=x0+x*1.41f,z=12.14f-v*1.89f;V3 q=W({X,0,z});return V3{X,ground(q.x,q.z)-fr.y+(e?.11f:-.08f),z};};Pen<decltype(on)> pen(on,EGYPT,true,3);pen.line("ILLINOIS");}
