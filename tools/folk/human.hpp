@@ -39,7 +39,7 @@ struct Human{vector<V3> p;float scale=1;V3 off{};bool woman=false;
     for(int a=0;a<3;a++){float k=age(a);if(k<=0)continue;string e=string("-")+G+"-"+A[a];add(macro("african"+e),q.afr*k);add(macro("asian"+e),q.asn*k);add(macro("caucasian"+e),cau*k);
       const char*Mn[]={"minmuscle","averagemuscle","maxmuscle"},*Wn[]={"minweight","averageweight","maxweight"};for(int i=0;i<3;i++)for(int j=0;j<3;j++){float a1=1-fabsf(q.muscle-(i-1)),b1=1-fabsf(q.weight-(j-1));if(a1>0&&b1>0)add(macro(string("universal")+e+"-"+Mn[i]+"-"+Wn[j]),a1*b1*k);}}
     for(auto&s:q.s){if(s.n.find("+")==s.n.find('/')+1){string r=s.n;r.erase(r.find('+'),1);both(r,s.w);}else if(s.n[0]=='@'){string u=s.n.substr(1);add("expression/units/caucasian/"+u,s.w*cau);add("expression/units/african/"+u,s.w*q.afr);add("expression/units/asian/"+u,s.w*q.asn);}else add(s.n,s.w);}
-    if(q.age<.5f){V3 nk=joint("neck"),hd=joint("head");for(auto&x:p){float w=sm(nk.y-.15f,hd.y+.25f,x.y);if(w>0&&fabsf(x.x)<2.f)x=x+(x-hd)*(.15f*w);}}
+    if(q.age<.5f){V3 nk=joint("neck"),hd=joint("head");for(auto&x:p){float w=sm(nk.y-.15f,hd.y+.25f,x.y);if(w>0&&fabsf(x.x)<2.f)x=x+(x-hd)*(.22f*w);}}
     float lo=1e9f,hi=-1e9f;for(int i=0;i<NBODY;i++){lo=std::min(lo,p[i].y);hi=std::max(hi,p[i].y);}scale=height/(hi-lo);V3 o{0,lo,0};for(auto&x:p)x=(x-o)*scale;
     float cz=jointZ().z+.012f;for(auto&x:p)x.z-=cz;}
   V3 jointZ()const{return (joint("l-shoulder")+joint("r-shoulder"))*.5f;}

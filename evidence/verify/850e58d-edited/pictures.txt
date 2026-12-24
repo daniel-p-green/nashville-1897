@@ -1,0 +1,16 @@
+before: /Users/danielgreen/Downloads/Nashville 1897/Opus 5.6 - Shoreline/threads/people/../../checkpoints/10-close-up
+[after] world 130ceca3  vertices 2299811  level 2  baked light yes
+stop captures/verify/850e58d-edited/crowd-gate.after.png
+stop captures/verify/850e58d-edited/crowd-general.after.png
+stop captures/verify/850e58d-edited/close-people.after.png
+
+[before] world bba0bbf2  vertices 2611696  level 2  baked light yes
+stop captures/verify/850e58d-edited/crowd-gate.before.png
+stop captures/verify/850e58d-edited/crowd-general.before.png
+stop captures/verify/850e58d-edited/close-people.before.png
+
+[standard] world 130ceca3  vertices 2299811  level 1  baked light yes
+stop captures/verify/850e58d-edited/close-people.standard.png
+
+[film] world 130ceca3  vertices 2299811  level 3  baked light yes
+stop captures/verify/850e58d-edited/close-people.film.png
