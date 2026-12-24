@@ -4,6 +4,8 @@
 !/.gitignore
 !/Makefile
 !/README.md
+!/CLAUDE.md
+!/.claude/
 !/src/
 !/tools/
 !/tests/
@@ -14,7 +16,7 @@
 /logs/*
 !/logs/timeline.txt
 /web/local-reference/
-/web/ao.bin
+/web/ao.z
 /web/shoreline.wasm
 .DS_Store
 __pycache__/

@@ -22,7 +22,8 @@ IMPORT(gpuTarget) int gpuTarget(int w,int h,int kind);               // 0 colour
 IMPORT(gpuArray) int gpuArray(int size,int layers);                       // mipmapped, repeating texture array the engine paints itself
 IMPORT(gpuLayer) void gpuLayer(int tex,int layer,int size);               // draw into one layer of it
 IMPORT(gpuMips) void gpuMips(int tex);
-IMPORT(gpuScene) int gpuScene(int w,int h);                               // multisampled scene; returns its resolved colour, depth is the next id
+IMPORT(gpuLayerWrite) void gpuLayerWrite(int tex,int layer,int size,const void* rgba);
+IMPORT(gpuScene) int gpuScene(int w,int h,int samples);                               // multisampled scene; returns its resolved colour, depth is the next id
 IMPORT(gpuResolve) void gpuResolve();
 IMPORT(gpuPass) void gpuPass(int target,int w,int h,float r,float g,float b); // target -1 = screen, -2 = scene
 IMPORT(gpuUse) void gpuUse(int prog);
