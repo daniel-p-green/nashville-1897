@@ -4,7 +4,7 @@
 enum Mat:u8{PLASTER,GREYBOARD,TILE,PAINTWOOD,IRON,LEAF,BARK,GROUND,FLAG,GLASS,GLOBE,FASCIA,BANDED,ROCK,ROOF,CLAP,CLOTH,BRICK,BLOSSOM,CARD,HEDGE,WOOL,SKIN};
 struct Vtx{float p[3];int8_t n[3];u8 mat;u8 c[4];float u,v;};
 static_assert(sizeof(Vtx)==28);
-constexpr int MAXV=3000000,MAXI=11400000;
+constexpr int MAXV=3000000,MAXI=9600000;
 inline Vtx gV[MAXV]; inline u32 gI[MAXI]; inline int nV=0,nI=0; inline bool gOverflow=false;
 struct Col{u8 r,g,b;};
 constexpr Col hex(u32 h){return{(u8)(h>>16),(u8)(h>>8),(u8)h};}

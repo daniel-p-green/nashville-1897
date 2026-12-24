@@ -1,5 +1,7 @@
 // folk MAKEHUMAN_DATA OUT.bin [PREVIEW_DIR [first last]] : makes the visitors of the fair and packs them for the world.
 #include "dress.hpp"
+#include <unordered_map>
+#include <zlib.h>
 struct Person{float h;Who w;u32 iris;u8 beard,curl;u32 glove;float gx;};
 // woman, age (0 child 1 young 2 old), African, Asian share, muscle, weight, then shapes; head yaw, tilt, nod. Invented, every one.
 static Who who(bool w,float age,float afr,float asn,float mu,float we,u32 seed,vector<Shape> s,float yaw,float tilt,float nod){Rng r{seed*7919+13};auto two=[&](const char*a,const char*up,const char*dn,float k){float x=(r.f()+r.f()-1)*k;s.push_back({string(a)+(x>0?up:dn),fabsf(x)});};
@@ -33,18 +35,26 @@ static void make(int me,const Person&p,Figure&F){const Look&L=LOOKS[me];Human h;
   V3 pv=h.joint("neck");M3 R=mul(about({0,1,0},p.w.yaw),mul(about({0,0,1},p.w.tilt),about({1,0,0},p.w.nod)));float hy0=h.joint("head").y+.01f;for(size_t i=first;i<F.parts.size();i++)for(auto&v:F.parts[i].v){float w=F.parts[i].name=="skin"?sm(pv.y-.030f,hy0,v.p.y):1;V3 a=pv+R*(v.p-pv);v.p=v.p*(1-w)+a*w;v.n=norm(v.n*(1-w)+(R*v.n)*w);}
   shade(F);}
 static void put(vector<u8>&o,const void*p,size_t n){const u8*q=(const u8*)p;o.insert(o.end(),q,q+n);}
-// what src/people.hpp reads: counts, then positions, normals, colours, pattern and limbs one after another, then triangles as small steps
-static void pack(vector<u8>&o,const Figure&F,bool far){vector<Pt> v;vector<u32> I;for(auto&P:F.parts){Part Q=P;if(far){if(P.far<=0)continue;weld(Q);thin(Q,std::max(24,(int)(P.v.size()*P.far*.62f)));float was=area(P),now=area(Q);if(getenv("AREAS"))fprintf(stderr,"%-13s %5zu > %4zu points, area %.0f%%\n",P.name.c_str(),P.v.size(),Q.v.size(),now/was*100);if(was>.02f&&now<was*.6f){fprintf(stderr,"from a distance the %s would be lost: %.0f%% left\n",P.name.c_str(),now/was*100);exit(5);}}u32 b=(u32)v.size();vector<int> id(Q.v.size(),-1);for(size_t k=0;k+2<Q.i.size();k+=3){u32 a=Q.i[k],c=Q.i[k+1],d=Q.i[k+2];if(a==c||c==d||a==d)continue;for(u32 x:{a,c,d}){if(id[x]<0){id[x]=(int)v.size();v.push_back(Q.v[x]);}I.push_back(id[x]);}}(void)b;}
-  if(v.size()>65535){fprintf(stderr,"figure too large\n");exit(3);}u32 h[2]={(u32)v.size(),(u32)I.size()};put(o,h,8);auto s16=[&](float x,float k){int16_t q=(int16_t)lrintf(std::min(std::max(x*k,-32767.f),32767.f));put(o,&q,2);};
-  for(int a=0;a<3;a++){int l=0;for(auto&q:v){int x=(int)lrintf((a==0?q.p.x:a==1?q.p.y:q.p.z)*10000);int16_t d=(int16_t)(x-l);l=x;put(o,&d,2);}}
-  for(int a=0;a<3;a++)for(auto&q:v){V3 m=norm(q.n);int8_t x=(int8_t)lrintf((a==0?m.x:a==1?m.y:m.z)*126);put(o,&x,1);}
-  for(int a=0;a<4;a++)for(auto&q:v){float x=a==0?q.c.x:a==1?q.c.y:a==2?q.c.z:q.ao;u8 c=(u8)lrintf(clamp(x,0,1)*255);put(o,&c,1);}
-  for(auto&q:v)s16(clamp(q.u,0,7.98f),4000);for(auto&q:v)s16(clamp(q.v,0,15.98f),2000);for(auto&q:v){u8 c=q.limb;put(o,&c,1);}for(auto&q:v){u8 c=(u8)(q.kind|(q.mat==WOOL?0:q.mat==SKIN?16:32));put(o,&c,1);}
-  int l=0;for(u32 i:I){int d=(int)i-l;l=(int)i;u32 z=d<0?(u32)(-d)*2-1:(u32)d*2;while(z>127){o.push_back((u8)(z|128));z>>=7;}o.push_back((u8)z);}}
+// One figure as src/people.hpp reads it: slot, counts, then the walk over the triangles and the corners as differences, like bytes together so they
+// deflate well. Nothing is rounded beyond a tenth of a millimetre. The walk crosses shared edges, so most corners are guessed from the triangle before.
+struct Cn{int p[3],n[3],c[4],t[2],l[2];};
+static void squeeze(vector<u8>&o,u32 slot,const vector<Cn>&V,const vector<u32>&I){int T=(int)I.size()/3;std::unordered_map<uint64_t,int> E;auto key=[](u32 a,u32 b){return (uint64_t)a<<32|b;};for(int t=0;t<T;t++)for(int e=0;e<3;e++)E[key(I[t*3+e],I[t*3+(e+1)%3])]=t*3+e;
+  vector<u8> F,X,B[19];vector<char> done(T);vector<int> id(V.size(),-1);int nn=0,last=-1;struct Edge{int a,b,o;};vector<Edge> S;const Cn Z{};auto z16=[](int x){x=(int16_t)x;return (unsigned)((x<<1)^(x>>31))&65535;};auto z8=[](int x){x=(int8_t)x;return (u8)((x<<1)^(x>>31));};
+  auto corner=[&](int v,int a,int b,int p,int ref){if(id[v]>=0){F.push_back(0);u32 z=nn-1-id[v];while(z>127){X.push_back((u8)(z|128));z>>=7;}X.push_back((u8)z);return;}F.push_back(1);id[v]=nn++;const Cn&q=V[v],&A=a<0?Z:V[a],&R=ref<0?Z:V[ref];
+    for(int j=0;j<3;j++){int e=b<0?A.p[j]:A.p[j]+V[b].p[j]-V[p].p[j],m=b<0?A.n[j]:(A.n[j]+V[b].n[j])/2;unsigned z=z16(q.p[j]-e);B[j*2].push_back(z&255);B[j*2+1].push_back(z>>8);B[6+j].push_back(z8(q.n[j]-m));}
+    for(int j=0;j<4;j++)B[9+j].push_back((u8)(q.c[j]-R.c[j]));for(int j=0;j<2;j++){unsigned z=z16(q.t[j]-R.t[j]);B[13+j*2].push_back(z&255);B[14+j*2].push_back(z>>8);B[17+j].push_back((u8)(q.l[j]-R.l[j]));}};
+  for(int s=0;s<T;s++){if(done[s])continue;done[s]=1;F.push_back(3);for(int e=0;e<3;e++){int v=I[s*3+e];corner(v,last,-1,-1,last);last=v;}for(int e=0;e<3;e++)S.push_back({(int)I[s*3+(e+1)%3],(int)I[s*3+e],(int)I[s*3+(e+2)%3]});
+    while(!S.empty()){Edge g=S.back();S.pop_back();auto it=E.find(key(g.a,g.b));if(it==E.end()||done[it->second/3]){F.push_back(2);continue;}int t=it->second/3,v=I[t*3+(it->second+2)%3];done[t]=1;corner(v,g.a,g.b,g.o,g.a);S.push_back({v,g.b,g.a});S.push_back({g.a,v,g.b});}}
+  u32 h[6]={(u32)(20+F.size()+X.size()+nn*19),slot,(u32)nn,(u32)T,(u32)F.size(),(u32)X.size()};put(o,h,24);put(o,F.data(),F.size());put(o,X.data(),X.size());for(auto&b:B)put(o,b.data(),b.size());}
+static void pack(vector<u8>&o,const Figure&F,u32 slot){vector<Pt> v;vector<u32> I;for(auto&P:F.parts){Part Q=P;if(slot&1){if(P.far<=0)continue;weld(Q);thin(Q,std::max(24,(int)(P.v.size()*P.far*.62f)));float was=area(P),now=area(Q);if(getenv("AREAS"))fprintf(stderr,"%-13s %5zu > %4zu points, area %.0f%%\n",P.name.c_str(),P.v.size(),Q.v.size(),now/was*100);if(was>.02f&&now<was*.6f){fprintf(stderr,"from a distance the %s would be lost: %.0f%% left\n",P.name.c_str(),now/was*100);exit(5);}}u32 b=(u32)v.size();vector<int> id(Q.v.size(),-1);for(size_t k=0;k+2<Q.i.size();k+=3){u32 a=Q.i[k],c=Q.i[k+1],d=Q.i[k+2];if(a==c||c==d||a==d)continue;for(u32 x:{a,c,d}){if(id[x]<0){id[x]=(int)v.size();v.push_back(Q.v[x]);}I.push_back(id[x]);}}(void)b;}
+  if(v.size()>40000||I.size()>200000){fprintf(stderr,"figure too large\n");exit(3);}vector<Cn> C;for(auto&q:v){Cn c;V3 m=norm(q.n);auto r=[](float x){return (int)lrintf(x);};c={{r(q.p.x*10000),r(q.p.y*10000),r(q.p.z*10000)},{r(m.x*126),r(m.y*126),r(m.z*126)},{},{r(clamp(q.u,0,7.98f)*4000),r(clamp(q.v,0,15.98f)*2000)},{q.limb,q.kind|(q.mat==WOOL?0:q.mat==SKIN?16:32)}};
+    for(int a=0;a<4;a++)c.c[a]=r(clamp(a==0?q.c.x:a==1?q.c.y:a==2?q.c.z:q.ao,0,1)*255);C.push_back(c);}squeeze(o,slot,C,I);}
 int main(int n,char**a){if(n<3||!SRC.load(a[1])){fprintf(stderr,"folk MAKEHUMAN_DATA OUT.bin [PREVIEW_DIR [first last]]\n");return 1;}auto W=people();int f0=n>4?atoi(a[4]):0,f1=n>5?atoi(a[5]):NLOOK-1;vector<Figure> F(NLOOK);{Mask warm{"ears/l-ear-wing-incr"};}
   for(int i=f0;i<=f1;i++){Human h;h.build(W[i].w,1.7f);} // read every shape file once, in order
   par(f1-f0+1,[&](int i){make(i+f0,W[i+f0],F[i+f0]);});size_t total=0;for(int i=f0;i<=f1;i++){printf("%2d %6zu:",i,F[i].nv());for(auto&p:F[i].parts)printf(" %s %zu",p.name.c_str(),p.v.size());puts("");total+=F[i].nv();}printf("near total %zu\n",total);
   if(n>3){string d=a[3];vector<View> A,B;for(int i=f0;i<=f1;i++){bool s=LOOKS[i].extra&32;float hd=(s?1.18f:1.60f);A.push_back({&F[i],{0,s?.75f:.90f,0},(i%2?-.35f:.35f),1.02f});}for(float y:{0.f,.75f})for(int i=f0;i<=f1;i++){V3 c{};float m=0;for(auto&p:F[i].parts)if(p.name=="eyes")for(auto&v:p.v){c=c+v.p;m++;}c=c*(1/m);B.push_back({&F[i],{c.x*.5f,c.y-.03f,c.z-.06f},W[i].w.yaw+y,.19f});}
     int k=f1-f0+1;sheetOut(d+"/full.jpg",A,std::min(k,6),k>6?330:560);sheetOut(d+"/faces.jpg",B,std::min(k,8),k>8?290:420);}
-  if(f0==0&&f1==NLOOK-1){vector<vector<u8>> o(NLOOK*2);par(NLOOK*2,[&](int k){pack(o[k],F[k/2],k&1);});vector<u8> all;size_t fv=0;for(int k=0;k<NLOOK*2;k++){if(k&1)fv+=*(u32*)o[k].data();put(all,o[k].data(),o[k].size());}FILE*f=fopen(a[2],"wb");if(!f)return 4;fwrite(all.data(),1,all.size(),f);fclose(f);printf("far total %zu, %.1f MB\n",fv,all.size()/1e6);}
+  // far versions first, so everybody is there early and sharpens as the rest arrives
+  if(f0==0&&f1==NLOOK-1){vector<vector<u8>> o(NLOOK*2);par(NLOOK*2,[&](int k){pack(o[k],F[k/2],k);});vector<u8> all;size_t c[2]={};for(int l=1;l>=0;l--)for(int k=l;k<NLOOK*2;k+=2){c[l]+=((u32*)o[k].data())[2];put(all,o[k].data(),o[k].size());}
+    uLongf z=compressBound(all.size());vector<u8> out(z);if(compress2(out.data(),&z,all.data(),all.size(),9)!=Z_OK)return 4;FILE*f=fopen(a[2],"wb");if(!f)return 4;fwrite(out.data(),1,z,f);fclose(f);printf("packed near %zu, far %zu corners, %.2f MB\n",c[0],c[1],z/1e6);}
   return 0;}

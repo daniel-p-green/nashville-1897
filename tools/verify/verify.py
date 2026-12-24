@@ -38,7 +38,7 @@ def build(root,out):
     src=[os.path.join(root,'src',f) for f in os.listdir(os.path.join(root,'src'))]+[f'{HERE}/still.cpp']
     if os.path.exists(out) and os.path.getmtime(out)>max(map(os.path.getmtime,src)):return
     b=['-DHAS_BOUNCE'] if 'applyBounce' in open(f'{root}/src/native.cpp').read() else []
-    sp.run(['clang++','-std=c++20','-O2','-ffp-contract=off','-w',*b,f'-I{root}/src',f'-I{SDL}/include',f'{HERE}/still.cpp','-o',out,f'-L{SDL}/lib','-lSDL3',f'-Wl,-rpath,{SDL}/lib','-framework','OpenGL'],check=True)
+    sp.run(['clang++','-std=c++20','-O2','-ffp-contract=off','-w',*b,f'-I{root}/src',f'-I{SDL}/include',f'{HERE}/still.cpp','-o',out,f'-L{SDL}/lib','-lSDL3',f'-Wl,-rpath,{SDL}/lib','-framework','OpenGL','-lz'],check=True)
 def world(which,jobs,w,h,level=2):
     root='.' if which=='after' else BEFORE;exe=f'out/verify/{which}' if which=='after' else f'out/verify/before-{os.path.basename(BEFORE)}';build(root,exe)
     jf=os.path.abspath(f'{CAP}/jobs-{which}-{w}x{h}-{level}.txt');open(jf,'w').write('\n'.join(jobs)+'\n')

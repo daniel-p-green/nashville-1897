@@ -2,6 +2,7 @@
 #define GL_SILENCE_DEPRECATION
 #include <OpenGL/gl3.h>
 #include <SDL3/SDL.h>
+#include <zlib.h>
 #include <cstdio>
 #include <cstdlib>
 #include <cmath>
@@ -80,7 +81,9 @@ static void bake(const char*path){int T=(rStatic.first+rStatic.count)/3;std::vec
   FILE*f=fopen(path,"wb");u32 h[2]={(u32)nBaked,meshHash()};fwrite(h,4,2,f);for(int v=0;v<nBaked;v++){u8 b=(u8)clamp(ao[v]*255*1.04f,0,255);fputc(b,f);}for(int k=0;k<3;k++)for(int v=0;v<nBaked;v++){float x=k==0?E2[v].x:k==1?E2[v].y:E2[v].z;fputc((u8)clamp(sqrtf(clamp(x*.25f,0,1))*255+.5f,0,255),f);}fclose(f);printf("baked %d vertices, %d triangles, %d stayed buried, hash %08x\n",nBaked,T,nb,h[1]);}
 static std::vector<u8> bounce;
 static bool loadAO(const char*p){FILE*f=fopen(p,"rb");if(!f)return false;u32 h[2];if(fread(h,4,2,f)!=2||h[0]>MAXV){fclose(f);return false;}size_t n=fread(aoPtr(),1,h[0],f);std::vector<u8> e(h[0]*3ul);bounce.clear();if(fread(e.data(),1,e.size(),f)==e.size()&&!getenv("FLAT")){bounce.assign(nV*4ul,0);for(u32 v=0;v<h[0];v++){for(int k=0;k<3;k++)bounce[v*4ul+k]=e[v+(size_t)k*h[0]];bounce[v*4ul+3]=255;}}fclose(f);bool ok=n==h[0]&&aoApply((int)h[0],h[1]);if(!ok)bounce.clear();return ok;}
-static void applyBounce(){glVertexAttrib4f(8,0,0,0,0);if(bounce.empty())return;GLuint b;glGenBuffers(1,&b);glBindVertexArray(meshes[worldMesh()].vao);glBindBuffer(GL_ARRAY_BUFFER,b);glBufferData(GL_ARRAY_BUFFER,bounce.size(),bounce.data(),GL_STATIC_DRAW);glVertexAttribPointer(8,4,GL_UNSIGNED_BYTE,1,4,(void*)0);glEnableVertexAttribArray(8);}
+// the visitors, packed by tools/folk
+static int loadFolk(const char*p){FILE*f=fopen(p,"rb");if(!f)return 0;std::vector<u8> z(40000000);z.resize(fread(z.data(),1,z.size(),f));fclose(f);std::vector<u8> d(80000000);uLongf n=d.size();if(uncompress(d.data(),&n,z.data(),z.size())!=Z_OK)return 0;int k=0;for(size_t o=0;o+4<=n;){u32 b;memcpy(&b,&d[o],4);o+=4;if(b>n-o||b>MAXV)return 0;memcpy(aoPtr(),&d[o],b);if(folkAdd((int)b)<0)return 0;o+=b;k++;}return k;}
+static void applyBounce(){if(loadFolk(getenv("FOLK")?getenv("FOLK"):"web/folk.z")!=NLOOK*2)fprintf(stderr,"note: the visitors are missing (web/folk.z)\n");glVertexAttrib4f(8,0,0,0,0);if(bounce.empty())return;GLuint b;glGenBuffers(1,&b);glBindVertexArray(meshes[worldMesh()].vao);glBindBuffer(GL_ARRAY_BUFFER,b);glBufferData(GL_ARRAY_BUFFER,bounce.size(),bounce.data(),GL_STATIC_DRAW);glVertexAttribPointer(8,4,GL_UNSIGNED_BYTE,1,4,(void*)0);glEnableVertexAttribArray(8);}
 // ---- photographed surfaces ----
 static std::vector<u8> readImg(const std::string&p,int w,int h){std::vector<u8> o((size_t)w*h*4);char c[1400];snprintf(c,1400,"ffmpeg -v error -i \"%s\" -f rawvideo -pix_fmt rgba -s %dx%d -",p.c_str(),w,h);FILE*f=popen(c,"r");size_t n=f?fread(o.data(),1,o.size(),f):0;if(f)pclose(f);if(n!=o.size())o.clear();return o;}
 // how each photograph is used: which layer, how much of its colour shows through ours, how far it is evened out, and how strong its slopes are

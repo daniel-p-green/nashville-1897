@@ -1,5 +1,5 @@
 // Core tests: run the shipped wasm in Node with the drawing calls stubbed. Movement, limits, return, compare, boat, resize, build identity.
-import fs from 'node:fs';import {execFileSync} from 'node:child_process';import path from 'node:path';import {fileURLToPath} from 'node:url';
+import fs from 'node:fs';import {execFileSync} from 'node:child_process';import path from 'node:path';import zlib from 'node:zlib';import {fileURLToPath} from 'node:url';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');process.chdir(root);let pass=0,fail=0;
 const ok=(n,c,x='')=>{c?pass++:fail++;console.log(`${c?'pass':'FAIL'}  ${n}${x!==''?'  ['+x+']':''}`);};
 let ids=0,passes=[];const env=new Proxy({},{get:(_,k)=>k==='gpuTarget'?(w,h,kind)=>kind<0?-kind:++ids:k==='gpuTexture'?()=>++ids:k==='gpuPass'?(t,w,h)=>{passes.push([t,w,h]);}:()=>0});
@@ -16,6 +16,9 @@ function soundTests(){const K=[['wind',0],['leaves',1],['murmur',2],['fountain',
  const pace=fast=>{X.setPose(228,-99,228,0,0);X.soundTick(1/60);X.key(0,1);X.key(4,fast);for(let i=0;i<40;i++){X.tick(1/60);X.soundTick(1/60);}const a=X.soundSteps();for(let i=0;i<240;i++){X.tick(1/60);X.soundTick(1/60);}X.key(0,0);X.key(4,0);const n=X.soundSteps()-a;for(let i=0;i<60;i++){X.tick(1/60);X.soundTick(1/60);}return n/4;},w=pace(0),h=pace(1),b=X.soundSteps();for(let i=0;i<120;i++){X.tick(1/60);X.soundTick(1/60);}ok('steps keep time with the walk and the hurry, and stop when you stop',w>1.7&&w<2.6&&h>2.8&&h<4.2&&X.soundSteps()===b,w.toFixed(2)+' and '+h.toFixed(2)+' a second');}
 const g=k=>X.get(k),P=()=>[g(0),g(1),g(2),g(3),g(4)],d=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]),run=s=>{for(let i=0;i<Math.round(s*60);i++)X.tick(1/60);},hold=(k,s)=>{X.key(k,1);run(s);X.key(k,0);run(.8);};
 const hex=(X.worldHash()>>>0).toString(16).padStart(8,'0');const nat=execFileSync('./out/shoreline',['hash']).toString();ok('browser and native worlds are bit-identical',nat.includes(hex),hex);ok('baked light belongs to this world',aoOK===1);
+// the visitors come in their own file: every figure must unpack, near and far, and a damaged one must be refused
+{const b=zlib.inflateSync(fs.readFileSync('web/folk.z')),put=u=>{new Uint8Array(X.memory.buffer,X.aoPtr(),u.length).set(u);return X.folkAdd(u.length);};let n=0,bad=0,sum=0,far=0,big=null;for(let o=0;o+4<=b.length;){const k=b.readUInt32LE(o),u=b.subarray(o+4,o+4+k),c=put(u);if(c<0)bad++;else{n++;sum+=c;if(u.readUInt32LE(0)&1)far=Math.max(far,c);}big=big||u;o+=4+k;}
+ ok('all visitors unpack, near and far',n===46&&!bad&&sum>100000,`${n} figures, ${sum} corners`);ok('  and those in the distance are light',far>500&&far<6000,far);ok('  a figure cut short is refused',put(big.subarray(0,big.length>>1))<0&&put(big.subarray(0,10))<0);}
 X.resize(1280,720);X.frame();const s36=P();ok('first visit opens on the S36 camera',Math.abs(s36[0]-147.653)<.001&&Math.abs(s36[2]+163.18)<.001&&Math.abs(s36[1]-2.982)<.001&&Math.abs(s36[3]-.73133)<1e-4);
 run(5);ok('standing still does not drift',d(P(),s36)<1e-4);
 hold(3,2);const side=P();ok('steps sideways to the right',d(side,s36)>1.5,d(side,s36).toFixed(2)+' m');const f=[-Math.cos(.73133),Math.sin(.73133)];ok('sideways step is sideways',Math.abs((side[0]-s36[0])*f[0]+(side[2]-s36[2])*f[1])<.5);
