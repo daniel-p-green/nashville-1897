@@ -4,7 +4,7 @@
 cd "$(dirname "$0")/.."; O=${1:-captures}; H=${2:-1295}; EV=${EV:-out/ref}; mkdir -p "$O"
 eval "$(python3 - "$H" <<'P'
 import json,sys
-H=int(sys.argv[1]);d=json.load(open('evidence/fit_other.json'));import math;d['S29']=[-44.6,8.9,-246.4,math.radians(134.3),-0.16579,2989.8,0.01774,849.0] # bank-constrained solution, same as web/places.js; the free fit in fit_other.json contradicts M01
+H=int(sys.argv[1]);d=json.load(open('evidence/fit_other.json'));sys.path.insert(0,'tools');from s29cam import s29;d['S29']=s29() # the camera on the west bank, from web/places.js; the free fit in fit_other.json contradicts M01
 k=H/2590
 for n in('S39','S29'):
     x,y,z,yaw,pit,f,ro,cx=d[n];hw=max(cx,2440-cx);W=round(2*hw*k);W+=W%2

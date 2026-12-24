@@ -1,0 +1,119 @@
+{
+ "_build": "adf4fc8bb2c414f1",
+ "s36": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "No people in this view and no change seen. The reference picture is not on this computer, so the marks are carried over from the earlier comparison."
+ },
+ "s39": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Seen from above, people stand in small groups on the walks. Buildings unchanged. The reference picture is not on this computer, so the marks are carried over from the earlier comparison."
+ },
+ "s29": {
+  "silhouette": true,
+  "placement": false,
+  "proportion": false,
+  "material": false,
+  "light": true,
+  "note": "The bridge and the lakeside walk now carry a crowd. From this height the people left of the bridge read as a line along the water's edge. The rest is unchanged: too much lawn, too little open water, dome too far right, straw-yellow reeds. The reference picture is not on this computer, so this repeats the earlier comparison."
+ },
+ "athena": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Strollers now cross in front of the Parthenon, one with a white parasol near the statue; the photograph shows nobody. Face, hands and folds of the statue are still soft up close, and our stop is further back than the photograph."
+ },
+ "bandstand": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Couples now walk behind the bandstand. A woman's head and a hat are cut off by the bottom edge of the picture, which looks like a mistake from this camera. The dome shows hard facets, and nobody is playing."
+ },
+ "crowd-gate": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "About twenty people now press round the booths with their backs to us, three black parasols and one white among them, and a couple stands apart at the left as in the photograph. Still short of it: the photograph has more people and deeper ranks, and ours stand more upright and evenly lit."
+ },
+ "crowd-general": {
+  "silhouette": false,
+  "placement": false,
+  "proportion": false,
+  "material": true,
+  "light": true,
+  "note": "No better, and the foreground is emptier than before: the two people who stood here are gone. The photograph has a hundred people on a broad walk; our camera looks over a lawn where that walk should be, so there is nowhere to stand them, and a lamp post cuts the view. The crowd by the lake is at the Blue Grotto stop, which these 14 pictures do not include. The view or the ground has to change, not the crowd."
+ },
+ "parthenon": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Parties of two to four along the walk, close to the photograph's three figures in kind but more in number. The front is in shade at our hour and sunlit in the photograph. Fountain jets are solid white lines."
+ },
+ "womans": {
+  "silhouette": false,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": false,
+  "note": "A few people stand looking at the front. The building is unchanged: from our stop the roof pavilion that makes it recognisable is out of sight, and the front is flat grey shade."
+ },
+ "negro-building": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "People are small dots at the doors, as before. Good match in towers, arches, roof frame and reflection. One large tree still covers the right wing, where the photograph shows open bank."
+ },
+ "illinois": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "People now stand and walk toward the building. Nobody is on the bank with the lettering, but from this stop the two couples and the group at the left still cover part of both names. The dome should have open ribs with dark panels between, not pale tiles."
+ },
+ "vanity-fair": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "No longer empty: a knot of people at the Ostrich Farm counter, couples strolling up the street, more in the distance. No photograph of this crowd was used, so who stands where is a guess. The left half of the street is still bare, and the bank by the Cyclorama is too low."
+ },
+ "close-people": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "Different people from the last picture, because the crowd was laid out again: a man, a woman and a girl near the fountain. The figures themselves are unchanged. Skin and cloth are still too smooth, and the man's face is stiff."
+ },
+ "close-porch": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "No change seen. The lion's face is still simple."
+ },
+ "_summary": {
+  "issue": "The general view (plate 42) still fails: its camera looks over a lawn where the photograph has a broad walk full of people. After that, sameness: there are only 23 figures, so the same clothes come round again.",
+  "decision": "Move the general view to the lakeside walk, where the crowd now is, or lay the missing walk in front of it?"
+ }
+}

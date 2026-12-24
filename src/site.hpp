@@ -12,7 +12,7 @@ constexpr V2 LAKE[]={P(1193,910),P(1165,870),P(1140,822),P(1113,762),P(1085,714)
 constexpr V2 M(float mx,float my){return{(mx-643.6f)*.9237f,(my-571.4f)*.9237f};}
 constexpr V2 QN(float a,float b){return M(520+a/2.6f,130+b/2.6f);} constexpr V2 QE(float a,float b){return M(850+a/2.6f,320+b/2.6f);}
 constexpr V2 QS(float a,float b){return M(440+a/2.6f,580+b/2.6f);} constexpr V2 QW(float a,float b){return M(60+a/2.6f,180+b/2.6f);}
-constexpr V2 LILY[]={QN(205,470),QN(225,458),QN(246,464),QN(262,500),QN(266,540),QN(258,590),QN(255,628),QN(270,655),QN(240,676),QN(214,668),QN(204,640),QN(182,597),QN(178,570),QN(204,560),QN(211,520)};
+constexpr V2 LILY[]={QN(205,470),QN(225,458),QN(246,464),QN(262,500),QN(266,540),QN(260,590),QN(260,628),QN(270,655),QN(240,676),QN(214,668),QN(204,640),QN(182,597),QN(178,570),QN(204,560),QN(211,520)};
 constexpr V2 KATH[]={QS(905,935),QS(960,930),QS(1010,915),QS(1058,900),QS(1088,905),QS(1096,955),QS(1060,990),QS(1000,1000),QS(930,1010),QS(880,1030),QS(812,1040),QS(803,1010),QS(830,985),QS(880,972)};
 constexpr V2 SEVIER[]={QE(600,675),QE(625,675),QE(690,695),QE(735,710),QE(780,745),QE(815,768),QE(740,790),QE(680,820),QE(620,860),QE(570,890),QE(557,870),QE(572,830),QE(575,785),QE(605,740)};
 // the canal and creek below Lake Katherine (the guide: water "falls ten feet" at the entrance bridge); line from M01, depth INFER
@@ -45,9 +45,10 @@ inline float groundRaw(float x,float z){
   float l=shore(x,z);
   if(l<0){ float g=sdGarden(x,z); float h=-1.3f*smooth(0,3.5f,-l)-.02f;
     if(g<3.f){V2 c=local(x,z);float top=1.42f-.95f*smooth(9,30,c.x)-.12f*smooth(2,7,abs_(c.z));float in=smooth(1.2f,-2.6f,g);float land=mix(-1.0f,top,in)+.05f*(fbm(x*1.3f,z*1.3f)-.5f)*in;h=max_(h,land);}
-    float t=sdGrotto(x,z); if(t<4){float land=mix(-1.f,1.4f+2.6f*smooth(2,-9,t)+1.2f*(fbm(x*.35f,z*.35f)-.5f),smooth(1.5f,-3,t));h=max_(h,land);}
+    float t=sdGrotto(x,z); if(t<4){float land=mix(-1.f,1.4f+2.6f*smooth(2,-9,t)+1.2f*(fbm(x*.35f,z*.35f)-.5f),smooth(1.5f,-3,t));V2 q=M(693,393);land+=5.4f*smooth(1.f,.42f,len(V2{(x-q.x)/13,(z-q.z)/12}))*smooth(-1,-5,t);h=max_(h,land);} // the grotto mound, crest about 9 m (S29 and R42 give 9 to 12 m, R45 less; INFER)
     return h;}
   float bank=1.35f*smooth(-.2f,4.2f,l)+.35f*smooth(4,16,l); float h=bank;
+  h+=1.5f*smooth(62,30,len(V2{x+66,z+98}))*smooth(0,20,l); // the ground stands higher round the Education building (S39; the shape of the rise is INFER)
   float pt=sdBox(x,z,43,23.5f); h=mix(h,2.6f,smooth(34,14,pt)*smooth(3,14,l)); h=mix(h,5.25f,smooth(6.5f,.3f,pt));
   h+=1.4f*smooth(-20,-120,x)*smooth(0,20,l);
   // a level pad under the pyramid
@@ -64,7 +65,11 @@ inline float groundRaw(float x,float z){
 struct Pad{float x,z,c,s,hx,hz,y,rise;}; inline Pad gPad[200]; inline int nPad=0;
 inline float padSd(const Pad&p,float x,float z){float a=x-p.x,b=z-p.z;return sdBox(a*p.c+b*p.s,-a*p.s+b*p.c,p.hx,p.hz);}
 inline float pad(V2 c,float yaw,float hx,float hz,float rise=0){Pad p{c.x,c.z,pfCos(yaw),pfSin(yaw),hx,hz,0,rise};p.y=groundRaw(c.x,c.z)+rise;if(nPad<200)gPad[nPad++]=p;else gOverflow=true;return p.y;}
-inline float ground(float x,float z){float h=groundRaw(x,z);for(int i=0;i<nPad;i++){const Pad&p=gPad[i];float e=p.hx+p.hz+10;if(abs_(x-p.x)>e||abs_(z-p.z)>e)continue;float d=padSd(p,x,z);if(d<9)h=mix(h,p.y,smooth(p.rise>.8f?p.rise*2.2f:7.5f,.6f,d));}return h;}
+// flights of steps let into a bank: the turf is cut away beneath them, and a visitor stands on the steps. Local +z runs down the flight
+struct Cut{float x,z,c,s,hw,z0,z1,y0,y1;}; inline Cut gCut[8]; inline int nCut=0;
+inline bool stepAt(float x,float z,float&h){for(int i=0;i<nCut;i++){const Cut&k=gCut[i];float a=x-k.x,b=z-k.z,u=a*k.c+b*k.s,v=-a*k.s+b*k.c;if(abs_(u)<k.hw&&v>=k.z0&&v<k.z1){h=mix(k.y0,k.y1,(v-k.z0)/(k.z1-k.z0));return true;}}return false;}
+inline float ground(float x,float z){float h=groundRaw(x,z);for(int i=0;i<nPad;i++){const Pad&p=gPad[i];float e=p.hx+p.hz+10;if(abs_(x-p.x)>e||abs_(z-p.z)>e)continue;float d=padSd(p,x,z);if(d<9)h=mix(h,p.y,smooth(p.rise>.8f?p.rise*2.2f:7.5f,.6f,d));}
+  for(int i=0;i<nCut;i++){const Cut&k=gCut[i];float a=x-k.x,b=z-k.z,u=abs_(a*k.c+b*k.s),v=-a*k.s+b*k.c;if(u<k.hw+1.4f&&v>=k.z0&&v<k.z1){float y=mix(k.y0,k.y1,(v-k.z0)/(k.z1-k.z0))-.34f;if(y<h)h=mix(y,h,smooth(k.hw+.1f,k.hw+1.4f,u));}}return h;}
 inline float builtSd(float x,float z){float d=40;for(int i=0;i<nPad;i++){const Pad&p=gPad[i];float e=p.hx+p.hz+12;if(abs_(x-p.x)>e||abs_(z-p.z)>e)continue;d=min_(d,padSd(p,x,z));}return d;}
 // ---- the walks, from the plan itself ----
 inline float gPlan[PLW*PLH],gTmp[PLW*PLH];
@@ -73,7 +78,14 @@ inline void edt(float*f,int w,int h){ // exact squared distance (Felzenszwalb & 
     for(int q=1;q<n;q++){float s;for(;;){int r=v[k];s=((in[q]+(float)q*q)-(in[r]+(float)r*r))/(2.f*(q-r));if(s<=z[k]&&k>0)k--;else break;}if(s<=z[k]){v[0]=q;k=0;z[0]=-1e18f;z[1]=1e18f;}else{k++;v[k]=q;z[k]=s;z[k+1]=1e18f;}}
     k=0;for(int q=0;q<n;q++){while(z[k+1]<q)k++;float d=(float)(q-v[k]);p[q*st]=d*d+in[v[k]];}};
   for(int j=0;j<h;j++)line(f+j*w,w,1);for(int i=0;i<w;i++)line(f+i,h,w);}
+// The road that sweeps across the lawn between Education and Commerce. M01 prints it, but its ink seals it off from the traced mask; edges read off S39 on the ground plane (map pixels)
+constexpr V2 RD_MAIN[]={{498,419},{492,424},{488,431},{483.5f,443},{478.3f,458},{477,469},{468.5f,467},{465,457.6f},{469.5f,448.5f},{472,448.5f},{474.4f,447},{476.4f,441},{480,429},{484,422},{488,418.5f}};
+constexpr V2 RD_NW[]={{461,419},{465,428},{468,440},{469.5f,448.5f},{471,458},{465,457.6f},{463,453},{461,446},{455,436},{452,424},{455,417}};
+constexpr V2 RD_PORCH[]={{478,467},{468.5f,467},{467,471},{461,472.4f},{452,473},{447,475.6f},{405,476},{405,480},{452,479.6f},{458,480},{467,480.5f},{474,482},{477,480},{481,474}};
+constexpr V2 RD_EAST[]={{476,465},{480,461.6f},{485,467},{494,474},{503,481},{508,490},{508,540},{512,552},{504,552},{503,492},{500,489},{490.5f,480.3f},{483.7f,473.2f},{478.8f,468.4f}};
+constexpr V2 LAWN_BED[]={{463,406},{461.5f,419},{465,428},{468,440},{469.8f,447.5f},{472,447.5f},{474.4f,446.5f},{476.4f,441},{480,429},{484,422},{488,416},{489,406}}; // the lawn with the round bed, which the traced mask cuts through
 inline void planInit(){static u8 bit[PLW*PLH];const u8*r=PLAN+PLH;for(int j=0;j<PLH;j++){int x=0,on=0;for(int k=0;k<PLAN[j];k++){int v=0;while(*r==255){v+=255;r++;}v+=*r++;int e=x+v;for(;x<e;x++)bit[j*PLW+x]=on;on^=1;}for(;x<PLW;x++)bit[j*PLW+x]=0;}
+  for(int j=328;j<486;j++)for(int i=345;i<460;i++){float a=i+PLX,b=j+PLY;if(min_(min_(sdPoly(RD_MAIN,a,b),sdPoly(RD_NW,a,b)),min_(sdPoly(RD_PORCH,a,b),sdPoly(RD_EAST,a,b)))<0)bit[j*PLW+i]=1;if(sdPoly(LAWN_BED,a,b)<0)bit[j*PLW+i]=0;}
   for(int i=0;i<PLW*PLH;i++){gPlan[i]=bit[i]?0:1e6f;gTmp[i]=bit[i]?1e6f:0;}edt(gPlan,PLW,PLH);edt(gTmp,PLW,PLH);for(int i=0;i<PLW*PLH;i++)gPlan[i]=clamp(sqrt_(gPlan[i])-sqrt_(gTmp[i]),-14,14)*.9237f;
   for(int pass=0;pass<2;pass++){for(int j=0;j<PLH;j++)for(int i=0;i<PLW;i++){float a=0;for(int k=-1;k<=1;k++)a+=gPlan[j*PLW+(int)clamp(i+k,0,PLW-1)]*(k?1.f:2.f);gTmp[j*PLW+i]=a*.25f;}
     for(int j=0;j<PLH;j++)for(int i=0;i<PLW;i++){float a=0;for(int k=-1;k<=1;k++)a+=gTmp[(int)clamp(j+k,0,PLH-1)*PLW+i]*(k?1.f:2.f);gPlan[j*PLW+i]=a*.25f;}}}

@@ -1,18 +1,31 @@
 // Core tests: run the shipped wasm in Node with the drawing calls stubbed. Movement, limits, return, compare, boat, resize, build identity.
-import fs from 'node:fs';import {execFileSync} from 'node:child_process';import path from 'node:path';import {fileURLToPath} from 'node:url';
+import fs from 'node:fs';import {execFileSync} from 'node:child_process';import path from 'node:path';import zlib from 'node:zlib';import {fileURLToPath} from 'node:url';
 const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');process.chdir(root);let pass=0,fail=0;
 const ok=(n,c,x='')=>{c?pass++:fail++;console.log(`${c?'pass':'FAIL'}  ${n}${x!==''?'  ['+x+']':''}`);};
 let ids=0,passes=[];const env=new Proxy({},{get:(_,k)=>k==='gpuTarget'?(w,h,kind)=>kind<0?-kind:++ids:k==='gpuTexture'?()=>++ids:k==='gpuPass'?(t,w,h)=>{passes.push([t,w,h]);}:()=>0});
 const m=new WebAssembly.Module(fs.readFileSync('web/shoreline.wasm'));ok('browser module imports only the drawing interface',WebAssembly.Module.imports(m).every(i=>i.module==='env'&&/^(gpu|pf)/.test(i.name)));
-const X=new WebAssembly.Instance(m,{env}).exports;const ao=fs.readFileSync('web/ao.bin');let aoOK=0;
-for(let i=0;i<X.appParts();i++){if(i===6){new Uint8Array(X.memory.buffer,X.aoPtr(),X.aoCount()).set(ao.subarray(8));aoOK=X.aoApply(ao.readUInt32LE(0),ao.readUInt32LE(4));}if(X.appInit(i)<0){ok('build part '+i,false);}}
+const X=new WebAssembly.Instance(m,{env}).exports;const ao=zlib.inflateSync(fs.readFileSync('web/ao.z'));for(let k=0,n=(ao.length-8)/4,i=8;k<4;k++){let q=0;for(const e=i+n;i<e;i++){q=(q+ao[i])&255;ao[i]=q>127?255:q*2;}}let aoOK=0;
+for(let i=0;i<X.appParts();i++){if(i===6){new Uint8Array(X.memory.buffer,X.aoPtr(),X.aoCount()).set(ao.subarray(8,8+X.aoCount()));aoOK=X.aoApply(ao.readUInt32LE(0),ao.readUInt32LE(4));}if(X.appInit(i)<0){ok('build part '+i,false);}}
+// sound: every generator, the surfaces underfoot, and steps in time with the walk
+function soundTests(){const K=[['wind',0],['leaves',1],['murmur',2],['fountain',3],['lake edge',4],['flags',5],['band',6]],mem=(p,n)=>new Float32Array(X.memory.buffer,p,n),make=(slot,kind,seed,sr,q,sec)=>{const n=X.soundOpen(slot,kind,seed,sr,q)||sec*sr,o=new Float32Array(n);for(let i=0;i<n;){const k=Math.min(512,n-i);o.set(mem(X.soundRender(slot,k),k),i);i+=k;}return o;},peak=a=>a.reduce((m,v)=>Number.isFinite(v)?Math.max(m,Math.abs(v)):Infinity,0),level=a=>Math.sqrt(a.reduce((m,v)=>m+v*v,0)/a.length),same=(a,b)=>a.every((v,i)=>v===b[i]);
+ let loud='',flat='',again='';for(const[n,k]of K){const a=make(k,k,7,24000,0,30),p=peak(a),r=level(a);if(!(p<1))loud+=`${n} ${p.toFixed(2)} `;if(r<.01||r>.2||Math.abs(a.reduce((m,v)=>m+v,0)/a.length)>.005)flat+=n+' ';for(let i=48000;i+2400<a.length;i+=2400)if(same(a.subarray(24000,24000+240),a.subarray(i,i+240)))again+=n+' ';}
+ ok('sounds that run on never clip',loud==='',loud);ok('  they sit at a sensible level with no offset',flat==='',flat);ok('  and do not loop',again==='',again);
+ const st=[];for(let q=0;q<4;q++)for(let i=0;i<12;i++)st.push(make(12,7,i*7+3,48000,q+(i&1)*.5));ok('no footstep clips, and no two are the same',st.every(a=>peak(a)<1&&peak(a)>.05)&&st.every((a,i)=>st.every((b,j)=>i===j||a.length!==b.length||!same(a.subarray(500,4000),b.subarray(500,4000)))));
+ const bd=[];for(let i=0;i<24;i++)bd.push(make(12,8,i*7+3,48000,0));ok('birds and the oar are heard and never clip',bd.every(a=>peak(a)<1&&peak(a)>.1)&&peak(make(12,9,5,48000,0))<1);
+ while(X.soundPrep(4000));ok('knows gravel, grass, planks and stone underfoot',X.underfoot(-16.7,230.6)===0&&X.underfoot(228,228)===1&&X.underfoot(155,-7)===2&&X.underfoot(-122,-6)===3,[[-16.7,230.6],[228,228],[155,-7],[-122,-6]].map(p=>X.underfoot(...p)).join(' '));
+ const pace=fast=>{X.setPose(228,-99,228,0,0);X.soundTick(1/60);X.key(0,1);X.key(4,fast);for(let i=0;i<40;i++){X.tick(1/60);X.soundTick(1/60);}const a=X.soundSteps();for(let i=0;i<240;i++){X.tick(1/60);X.soundTick(1/60);}X.key(0,0);X.key(4,0);const n=X.soundSteps()-a;for(let i=0;i<60;i++){X.tick(1/60);X.soundTick(1/60);}return n/4;},w=pace(0),h=pace(1),b=X.soundSteps();for(let i=0;i<120;i++){X.tick(1/60);X.soundTick(1/60);}ok('steps keep time with the walk and the hurry, and stop when you stop',w>1.7&&w<2.6&&h>2.8&&h<4.2&&X.soundSteps()===b,w.toFixed(2)+' and '+h.toFixed(2)+' a second');}
 const g=k=>X.get(k),P=()=>[g(0),g(1),g(2),g(3),g(4)],d=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2]),run=s=>{for(let i=0;i<Math.round(s*60);i++)X.tick(1/60);},hold=(k,s)=>{X.key(k,1);run(s);X.key(k,0);run(.8);};
+ok('all three corners of every triangle carry the same material (the page relies on it)',execFileSync('./out/shoreline',['flat']).toString().trim()==='0'&&/provokingVertexWEBGL\(e\.FIRST/.test(fs.readFileSync('web/shell.js','utf8')));
 const hex=(X.worldHash()>>>0).toString(16).padStart(8,'0');const nat=execFileSync('./out/shoreline',['hash']).toString();ok('browser and native worlds are bit-identical',nat.includes(hex),hex);ok('baked light belongs to this world',aoOK===1);
+// the visitors come in their own file: every figure must unpack, near and far, and a damaged one must be refused
+{const b=zlib.inflateSync(fs.readFileSync('web/folk.z')),put=u=>{new Uint8Array(X.memory.buffer,X.aoPtr(),u.length).set(u);return X.folkAdd(u.length);};let n=0,bad=0,sum=0,far=0,big=null;for(let o=0;o+4<=b.length;){const k=b.readUInt32LE(o),u=b.subarray(o+4,o+4+k),c=put(u);if(c<0)bad++;else{n++;sum+=c;if(u.readUInt32LE(0)&1)far=Math.max(far,c);}big=big||u;o+=4+k;}
+ ok('all visitors unpack, near and far',n===46&&!bad&&sum>100000,`${n} figures, ${sum} corners`);ok('  and those in the distance are light',far>500&&far<6000,far);ok('  a figure cut short is refused',put(big.subarray(0,big.length>>1))<0&&put(big.subarray(0,10))<0);}
 X.resize(1280,720);X.frame();const s36=P();ok('first visit opens on the S36 camera',Math.abs(s36[0]-147.653)<.001&&Math.abs(s36[2]+163.18)<.001&&Math.abs(s36[1]-2.982)<.001&&Math.abs(s36[3]-.73133)<1e-4);
 run(5);ok('standing still does not drift',d(P(),s36)<1e-4);
 hold(3,2);const side=P();ok('steps sideways to the right',d(side,s36)>1.5,d(side,s36).toFixed(2)+' m');const f=[-Math.cos(.73133),Math.sin(.73133)];ok('sideways step is sideways',Math.abs((side[0]-s36[0])*f[0]+(side[2]-s36[2])*f[1])<.5);
 X.action(0);X.look(Math.PI,0);const turned=P();ok('turns right round on the spot',d(turned,s36)<1e-4&&Math.abs(Math.abs(turned[3]-s36[3])-Math.PI)<.01);hold(0,1);ok('walks the way it now faces',(g(0)-s36[0])*f[0]+(g(2)-s36[2])*f[1]<-.4);
 X.action(0);ok('return button restores S36 exactly',P().every((v,i)=>Math.abs(v-s36[i])<1e-5));
+soundTests();X.action(0);
 X.key(0,1);let t=0,l=P(),sp=0;while(t<3){X.tick(1/60);t+=1/60;if(t>2)sp=d(P(),l)*60;l=P();}X.key(0,0);ok('walks at a person’s pace',sp>1.1&&sp<1.65,sp.toFixed(2)+' m/s');
 // random walk: never off walkable ground, never a jump, never lost
 let bad=0,startOK=true,jump=0,eye=0,R=7;const rnd=()=>(R=(R*16807)%2147483647)/2147483647;
@@ -21,6 +34,9 @@ ok('random walks (12 min of walking) never leave the ground',startOK&&bad===0,ba
 // compare returns you to where you were
 X.action(0);hold(0,3);X.look(.6,-.1);const here=P();X.action(1);ok('compare moves to the photograph’s camera',d(P(),s36)<1e-5&&Math.abs(g(3)-s36[3])<1e-6);X.key(0,1);run(1);X.key(0,0);ok('compare holds still',d(P(),s36)<1e-5);X.action(2);ok('compare returns to the same place and heading',P().every((v,i)=>Math.abs(v-here[i])<1e-5));
 // the crossing
+{X.setMode(0);X.setPose(147.65,-99,-163.18,0,0);X.key(0,1);X.key(4,1);run(1);X.key(0,0);X.key(4,0);X.setPose(147.65,-99,-163.18,0,0);run(2);ok('arriving somewhere at a run, you stand still',Math.hypot(g(0)-147.65,g(2)+163.18)<.02);}
+for(const[dir,over]of[[1,0],[-1,1]]){X.setMode(0);X.resumeBoat(over,dir,.5);run(.1);const on=g(5)===1&&g(17)>.5&&g(18)===dir&&g(19)===over;run(14);ok(`put back aboard halfway ${dir>0?'out':'back'}, the crossing ends on land`,on&&g(5)===0&&X.walkable(g(0),g(2))===1&&(dir>0)===(g(0)>160));}
+X.setMode(0);X.resumeBoat(0,1,-1);
 run(1);X.setPose(149.2,-99,-166.2,0,0);ok('boat offered at the island step',X.nearBoat()===1);X.action(3);run(5);ok('aboard',X.nearBoat()===3&&g(17)>.15);run(22);ok('lands on the east bank on walkable ground',g(5)===0&&X.walkable(g(0),g(2))===1&&Math.abs(g(0)-170.7)<.5);ok('return trip offered',X.nearBoat()===2);X.action(3);run(.5);X.action(3);run(.1);ok('crossing can be skipped back to the island',g(5)===0&&X.walkable(g(0),g(2))===1&&g(0)<152);
 X.action(3);run(4);X.action(0);ok('return works mid-crossing',P().every((v,i)=>Math.abs(v-s36[i])<1e-5)&&g(5)===0);
 // resizing keeps the whole photograph framed

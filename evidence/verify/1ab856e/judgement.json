@@ -1,0 +1,26 @@
+{
+ "crowd-gate": {
+  "silhouette": true,
+  "placement": false,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "One woman where plate 46 shows a dense crowd of dozens at the booths. Same as before this change; the crowd's placing was not touched."
+ },
+ "crowd-general": {
+  "silhouette": true,
+  "placement": false,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "The nearest pair look natural from behind, and the man's coat collar sits flat. Plate 42 shows scores of people along these walks and we show about ten. Same as before this change."
+ },
+ "close-people": {
+  "silhouette": false,
+  "placement": true,
+  "proportion": true,
+  "material": false,
+  "light": false,
+  "note": "Not good enough. Daniel, 2026-12-23: the people 'look super weird', the scene 'is not photorealistic', it 'looks like low budget video game still'. Enlarged, that is right: skin is painted by formula, hair is one solid lump, blouses look like clay, grass is flat tufts on a smooth bank. The belt, tie and round elbow are fixed, but the neck ribbon on the older woman still has a ragged edge and the inside of the elbow has a dark nick. Better than checkpoint 11, and still short of the bar."
+ }
+}
