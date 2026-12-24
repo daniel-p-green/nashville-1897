@@ -1,0 +1,30 @@
+{
+ "crowd-gate": {
+  "silhouette": true,
+  "placement": false,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "One man where plate 46 shows a dense crowd of dozens at the booths. Same as before this change; the crowd's placing was not touched."
+ },
+ "crowd-general": {
+  "silhouette": true,
+  "placement": false,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "The nearest pair now have natural proportions. Plate 42 shows scores of people along these walks and we show about ten. Same as before this change."
+ },
+ "close-people": {
+  "silhouette": true,
+  "placement": "n/a",
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "Natural heads, necks, eyes and shoulders where the old figures were mannequins. Still weak at 1.5 m: sleeves crinkle like paper instead of hanging in gathers, skin is smooth and doll-like, and the two women have nearly the same face, age and hairstyle."
+ },
+ "_summary": {
+  "issue": "The people are too alike and their sleeves crinkle close up; the entrance and walks are far emptier than the photographs.",
+  "decision": "Compressed download is 19.1 MB against the 16 MB goal, 5.4 MB of it the people. Keep the detail or make them simpler?"
+ }
+}

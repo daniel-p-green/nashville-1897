@@ -8,7 +8,7 @@
 import sys,os,json,math,subprocess as sp,shutil,datetime,re
 from concurrent.futures import ThreadPoolExecutor
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..'))
-HERE='tools/verify';SDL='/opt/homebrew/opt/sdl3';R='../Research'
+HERE='tools/verify';SDL='/opt/homebrew/opt/sdl3';R=next((p+'Research' for p in ('../','../../../') if os.path.isdir(p+'Research')),'../Research')
 def git(*a):return sp.run(['git',*a],capture_output=True,text=True).stdout.strip()
 def opt(k,d):return sys.argv[sys.argv.index(k)+1] if k in sys.argv else d
 def latest():
