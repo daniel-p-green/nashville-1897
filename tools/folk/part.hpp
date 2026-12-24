@@ -1,7 +1,7 @@
 // A finished piece of a figure, a small ray caster for shade, and a quick preview so that a face can be judged in seconds.
 #pragma once
 #include "human.hpp"
-struct Pt{V3 p,n;V3 c;float ao=1,u=0,v=0;u8 limb=0,kind=0,mat=SKIN;}; // colour 0..1, as painted (not linear). u 0..8, v 0..16
+struct Pt{V3 p{},n{},c{};float ao=1,u=0,v=0;u8 limb=0,kind=0,mat=SKIN;}; // colour 0..1, as painted (not linear). u 0..8, v 0..16
 struct Part{string name;vector<Pt> v;vector<u32> i;float far=.2f;
   void normals(bool keepSeams=true){for(auto&q:v)q.n={0,0,0};for(size_t k=0;k+2<i.size();k+=3){V3 a=v[i[k]].p,b=v[i[k+1]].p,c=v[i[k+2]].p,n=cross(b-a,c-a);auto ang=[](V3 x,V3 y){float d=dot(norm(x),norm(y));return acosf(d<-1?-1:d>1?1:d);};n=norm(n);v[i[k]].n=v[i[k]].n+n*ang(b-a,c-a);v[i[k+1]].n=v[i[k+1]].n+n*ang(c-b,a-b);v[i[k+2]].n=v[i[k+2]].n+n*ang(a-c,b-c);}for(auto&q:v)q.n=norm(q.n);}
   void quad(u32 a,u32 b,u32 c,u32 d){i.insert(i.end(),{a,b,c,a,c,d});}};
