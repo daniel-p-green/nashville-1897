@@ -1,0 +1,119 @@
+{
+ "_build": "70e9d970b41c3acf",
+ "s36": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "No visible change since the lake work. Still close. The bank at the front is brighter and thinner than the photograph's dark planting."
+ },
+ "s39": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "More people on the walks; the photograph shows almost none. Ours is cleaner, and the Parthenon's red and blue frieze is louder than a grey print can confirm."
+ },
+ "s29": {
+  "silhouette": true,
+  "placement": false,
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "Seen from the west bank since 23 December 2026. Water, reflection, castle hill, awning, reeds and bush fall where the photograph has them, and people now line the far walk. Still wrong: the rides and arch behind the lake are missing, the pavilion's dome stands in front of the pyramid (known conflict), the three great leaves sink into the dark reeds, and the far bushes are one solid clump."
+ },
+ "athena": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Several parties now walk in the middle distance and one large woman stands near the statue's foot. Face, hands and folds of the statue are still soft, and our stop is further back than the photograph."
+ },
+ "bandstand": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "A woman's hat and shoulders now show at the bottom edge, cut off by the frame. The photograph has a full audience and a band; ours has neither. The dome shows hard facets."
+ },
+ "crowd-gate": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "The largest gain. People press in at both booths under black parasols, a couple stands apart on the left, others pass between the piers, as in plate 46. The gate is in shade at our hour and sunlit in the photograph. Nearly everyone is seen from behind, as they were in 1897."
+ },
+ "crowd-general": {
+  "silhouette": false,
+  "placement": false,
+  "proportion": false,
+  "material": true,
+  "light": true,
+  "note": "Still a failure. The new crowd by the lake was fitted to a different stop, so from this spot it is mostly out of sight: a few people on the bridge and far walks, where the photograph has a hundred. Our spot is not the photographer's and a lamp post stands in the middle."
+ },
+ "parthenon": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Parties now stroll and talk along the front walk, close in feel to the three in the photograph. The front is in shade at our hour and sunlit there. Fountain jets are solid white lines."
+ },
+ "womans": {
+  "silhouette": false,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": false,
+  "note": "More people, but the same faults: from our stop the roof pavilion that makes it recognisable is out of sight, and the front is flat grey shade."
+ },
+ "negro-building": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "No visible change. Good match in towers, arches, roof frame and reflection. One large tree still covers the right wing, where the photograph shows open bank."
+ },
+ "illinois": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "The dome has its ribs, dark panels, openings and crown. People on the path now hide part of the lawn lettering, which the photograph shows clear. The stage below the dome is a plain octagon; the photograph shows a square with curved corners."
+ },
+ "vanity-fair": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Now a street with people in it: a knot at the show front, couples in the middle of the lane. No photograph shows this lane from here, so where they stand is a guess. The bank by the Cyclorama is too low."
+ },
+ "close-people": {
+  "silhouette": false,
+  "placement": "n/a",
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "Different people from before, because the crowd is new. Better: hats, collars, a sewn sleeve, a face each. Still weak: skin is smooth as a doll's, arms hang stiffly away from the body, cloth has little weave, and the child looks like a porcelain doll."
+ },
+ "close-porch": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "No visible change. The lion has a mane, muzzle, eyes and toes; its face is still simple."
+ },
+ "_summary": {
+  "issue": "People up close. They hold up from about 6 m and in a crowd, but at conversation distance skin, hands and stance still look modelled. Next to that: you can walk straight through anyone (the filmed walk brushes two people at the gate, at 29 and 33 cm).",
+  "decision": "The detailed visitors make the compressed download 18.9 MB against a goal of 16. They were kept, as asked. The goal can move to 20 MB, or the miss can stand as a known failure; nothing is waiting on it."
+ }
+}

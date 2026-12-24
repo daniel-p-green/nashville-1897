@@ -54,13 +54,15 @@ Memory is the page's own count of what it asked for, because browsers do not rep
 
 `./out/shoreline profile 2880 1800 72.6 25.6 0.35` prints the milliseconds spent in each drawing pass from a map position and heading.
 
-After any change to the shapes, run `./out/shoreline bake web/ao.bin` (about 40 seconds). It works out, for each corner of every building, how much sky it sees and how much light the sunlit gravel, grass and walls around it throw back, with their colour, over two bounces. The sun does not move, so none of this costs time while walking. Trees and visitors are not part of the bake. The baked light carries the world's fingerprint and is ignored if it no longer matches.
+After any change to the shapes, run `./out/shoreline bake web/ao.z` (about 40 seconds). It works out, for each corner of every building, how much sky it sees and how much light the sunlit gravel, grass and walls around it throw back, with their colour, over two bounces. The sun does not move, so none of this costs time while walking. Trees and visitors are not part of the bake. The baked light carries the world's fingerprint and is ignored if it no longer matches.
 
 ## Surfaces
 
 Every surface is first painted by the engine at start-up (`src/paint.hpp`). Eight are then replaced by, or mixed with, photographed ones from `web/scans`: plaster, gravel, lawn, bark, wool, linen, beaded boards and deck planks. If a file is missing, the painted surface stays.
 
 The photographs come from [Poly Haven](https://polyhaven.com) under CC0 1.0: `white_stucco`, `gravel_floor_02`, `leafy_grass`, `bark_brown_02`, `caban`, `rough_linen`, `white_planks_clean` and `weathered_planks`. They are modern materials used for texture. They are not evidence of what the 1897 surfaces looked like; the colours are still the ones in the ledger.
+
+The visitors' bodies start from the base mesh and shape files of [MakeHuman](https://github.com/makehumancommunity/makehuman), CC0 1.0, at commit `a8bc2d5`. `tools/folk` shapes 23 invented people from it, cuts their 1897 clothes, hair and hats in code, and packs them into `web/folk.z`, which the page fetches once the world is under way. To make them again: `make folk MH=path/to/makehuman/data`. The original files are not kept here.
 
 `./out/shoreline pack ORIGINALS web/scans` makes the packed files (needs `ffmpeg`). It evens out blotches so tiling does not show and keeps the average colour of the painted surface. `PAINTED=1 ./out/shoreline shot ...` takes a still without them.
 
@@ -69,14 +71,14 @@ The photographs come from [Poly Haven](https://polyhaven.com) under CC0 1.0: `wh
 - `src/` the world and renderer. `plan.hpp` is the traced plan, `fair.hpp` and `quarter.hpp` the buildings, `plants.hpp` the planting, `shaders.hpp` the materials and light.
 - `web/` the page. `places.js` holds the stops and their text. `local-reference/` holds photograph copies and is for this computer only.
 - `evidence/ledger.md` what is documented and what is guessed.
-- `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` the first full fairground; `09-photographed-surfaces` the version every check is compared with; `10-close-up` this version, with sculpture, sound, grown trees, bounced light and the opening from 2026.
+- `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` the first full fairground; `10-close-up` sculpture, sound, grown trees, bounced light and the opening from 2026, and the version checks compare with; `11-people-and-streets` visitors shaped from real body forms, Vanity Fair rebuilt from the guides and newspapers, and the western buildings; `12-crowds-and-lake` this version, and the one later checks compare with, with fuller crowds placed from plates 42 and 46, Lily Lake seen from the west bank, the Illinois dome, and the fixes from the independent audit corrected from S39 and S29.
 - `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/PERFORMANCE.md` what good looks like and the speed goals.
-- `tools/verify/` the one way to check a version: `verify.sh pictures`, `page`, `speed`, `film`, `report`. Results are in `evidence/verify/`.
+- `tools/verify/` the one way to check a version: `verify.sh pictures`, `page`, `speed`, `film`, `report`, `selftest`. Results are in `evidence/verify/`.
 - `logs/timeline.txt` setup and working times.
 
 ## Picking it up again
 
-Read the ledger, then `make test`. The next jobs, in order: people from real body shapes; the 40 plan-only buildings, starting with Vanity Fair, where M01 also shows a long narrow strip with crossings that nobody has explained; the Knights of Pythias conflict in S29; interiors.
+Read the ledger, then `make test`. The next jobs, in order: fuller crowds and more varied faces; the remaining plan-only buildings; the Knights of Pythias conflict in S29; interiors.
 
 ## How changes land
 

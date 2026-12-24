@@ -1,6 +1,7 @@
 // Parts shared by the fair's buildings: orders, entablatures, pediments, domes, roofs, awnings, sculpture, small furniture.
 #pragma once
 #include "world.hpp"
+#include "letters.hpp"
 constexpr Col CREAM=hex(0xE6DEC9),IVORY=hex(0xEAE5D8),WARM=hex(0xDDD0B4),GLASSD=hex(0x3f403c),DOORD=hex(0x3a2b20),YDOME=hex(0xC09A48),SHINGLE=hex(0x6a6058),REDW=hex(0x7d3b2c),TIMB=hex(0x7a6a55),LOGC=hex(0x6d5a44),CANV=hex(0xE4DDC8);
 constexpr Col FL_R=hex(0x9C3F2F),FL_B=hex(0x35527E),FL_W=hex(0xD9D2C0),FL_G=hex(0xB98D43);
 inline Col vary2(float k){auto v=(u8)clamp(205*k,0,255);return{v,v,v};}
@@ -61,9 +62,6 @@ inline void door(float cx,float w,float y0,float y1,float z,Col c=DOORD){float h
   {Paint t(STONE,PLASTER);box(a-fw*.4f,b+fw*.4f,y0-.05f,y0+.05f,z-.05f,z+.27f);}}
 inline void panel(float x0,float x1,float y0,float y1,float z,float t=.12f,float d=.07f){box(x0,x1,y0,y0+t,z,z+d);box(x0,x1,y1-t,y1,z,z+d);box(x0,x0+t,y0,y1,z,z+d);box(x1-t,x1,y0,y1,z,z+d);}
 inline void cartouche(float x,float y,float z,float s){blob({x,y,z},{.42f*s,.6f*s,.10f},10,7);for(int i=0;i<8;i++){float a=2*PI*i/8;blob({x+.52f*s*pfCos(a),y+.74f*s*pfSin(a),z},{.2f*s,.2f*s,.09f},6,4);}}
-// raised lettering, one box per stroke cell of a 5x7 face
-struct GL{char c;u8 r[7];}; inline const GL FONT[]={{'A',{14,17,17,31,17,17,17}},{'B',{30,17,17,30,17,17,30}},{'C',{14,17,16,16,16,17,14}},{'D',{30,17,17,17,17,17,30}},{'E',{31,16,16,30,16,16,31}},{'F',{31,16,16,30,16,16,16}},{'G',{14,17,16,23,17,17,14}},{'H',{17,17,17,31,17,17,17}},{'I',{14,4,4,4,4,4,14}},{'K',{17,18,20,24,20,18,17}},{'L',{16,16,16,16,16,16,31}},{'M',{17,27,21,21,17,17,17}},{'N',{17,25,21,19,17,17,17}},{'O',{14,17,17,17,17,17,14}},{'P',{30,17,17,30,16,16,16}},{'R',{30,17,17,30,20,18,17}},{'S',{15,16,16,14,1,1,30}},{'T',{31,4,4,4,4,4,4}},{'U',{17,17,17,17,17,17,14}},{'V',{17,17,17,17,17,10,4}},{'W',{17,17,17,21,21,27,17}},{'X',{17,17,10,4,10,17,17}},{'Y',{17,17,10,4,4,4,4}},{'Z',{31,1,2,4,8,16,31}}};
-inline void letters(const char*t,float cx,float y,float z,float h,Col c,float d=.06f){Paint p(c,PAINTWOOD);int n=slen(t);float u=h/7,w=u*6,x=cx-w*n*.5f;for(int k=0;k<n;k++,x+=w)for(auto&g:FONT)if(g.c==t[k])for(int r=0;r<7;r++)for(int b=0;b<5;){if(!(g.r[r]>>(4-b)&1)){b++;continue;}int e=b;while(e<5&&(g.r[r]>>(4-e)&1))e++;box(x+b*u,x+e*u,y+(6-r)*u,y+(7-r)*u,z,z+d);b=e;}}
 // a plain gabled or hipped house used for context buildings: always marked INFER in the ledger
 inline void lampAt(int k,float x,float z){want(k,x,ground(x,z),z,x,1);}
 inline void logWalls(float hx,float hz,float h){Paint p(LOGC,BARK);int n=(int)(h/.3f);for(int i=0;i<n;i++){float y=.15f+i*.3f;for(int s=-1;s<=1;s+=2){rod({-hx-.25f,y,s*hz},{hx+.25f,y,s*hz},.155f,.15f,7);rod({s*hx,y+.15f,-hz-.25f},{s*hx,y+.15f,hz+.25f},.155f,.15f,7);}}}

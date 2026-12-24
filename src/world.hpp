@@ -238,15 +238,7 @@ inline void commerce(){float g=3.4f;Place f(at(-208,g,0));Paint p(STAFF,PLASTER)
   RY l[]={{3.5f,37.8f},{3.5f,38.5f},{2.9f,38.6f}};lathe(l,18,dx,dz);for(int i=0;i<8;i++){float a=2*PI*(i+.5f)/8;RY c[]={{.24f,38.5f},{.2f,42.2f}};lathe(c,7,dx+2.7f*pfCos(a),dz+2.7f*pfSin(a));}RY m[]={{2.2f,42.2f},{3.3f,42.2f},{3.3f,42.7f},{2.6f,42.9f}};lathe(m,18,dx,dz);domeOn(dx,dz,42.8f,2.7f,1.8f,hex(0x8d8578),TILE,18);
   {Paint w(BOARDW,PAINTWOOD);rod({dx,44.4f,dz},{dx,50.f,dz},.1f,.05f,6);}flag(dx,49.8f,dz,3.1f,1.9f,hex(0x9C3F2F),WIND);
 }
-inline void education(){Place f(at(-54.1f,2.9f,-98.3f,-.245f));Paint p(STAFF,PLASTER);
-  for(int k=0;k<4;k++){Place q(sub(fr,0,0,0,k*PI/2));Place w(sub(fr,0,0,21.95f));arcadeWall(-21.95f,21.95f,0,11.4f,9,2.5f,1.3f,6.6f,true,.6f,hex(0x474640));for(int i=0;i<=9;i++){float x=-21.95f+i*43.9f/9;box(x-.42f,x+.42f,0,11.f,0,.38f);box(x-.55f,x+.55f,10.2f,11.f,0,.5f);}
-    box(-22.5f,22.5f,11.f,12.1f,-.3f,1.f);box(-22.2f,22.2f,12.1f,13.0f,-.2f,.2f);
-    box(-6.8f,6.8f,0,12.6f,.2f,2.6f,4);{Place v(sub(fr,0,0,2.65f));arcadeWall(-6.8f,6.8f,0,12.6f,3,2.7f,.2f,7.2f,true,1.2f,hex(0x2b2926));for(int i=0;i<=3;i++){float x=-6.8f+i*4.53f;RY c[]={{.6f,0},{.5f,.4f},{.42f,10.f},{.66f,10.8f}};lathe(c,10,x,.6f);}box(-7.5f,7.5f,11.f,12.6f,-.4f,1.5f);box(-7,7,12.6f,14.6f,-2.f,.6f,4);}
-    box(-22.6f,-17.6f,0,13.9f,-4.6f,.5f,4);box(-22.9f,-17.3f,13.9f,14.6f,-4.9f,.8f);{Paint w(BOARDW,PAINTWOOD);rod({-20,14.6f,-2},{-20,19.5f,-2},.06f,.03f,5);}flag(-20,19.4f,-2,1.7f,1.f,hex(0x35527E),WIND);}
-  {Paint t(SLATE,ROOF);hip(-21,21,-21,21,11.6f,4.2f,18);}
-  block(-24,24,-24,24);}
-inline void kofp(){Place f(at(6.9f,2.4f,-126.1f,.3f));Paint p(STAFF,PLASTER);box(-5.5f,5.5f,0,6.f,-5.5f,5.5f,3);for(int k=0;k<4;k++){Place q(sub(fr,0,0,0,k*PI/2));Place w(sub(fr,0,0,5.55f));arcadeWall(-5.5f,5.5f,0,6.f,3,2.f,.6f,3.6f,true,.5f,hex(0x3a3a36));box(-6,6,5.6f,6.3f,-.3f,.6f);box(-2.4f,2.4f,0,5.4f,0,2.f);box(-2.8f,2.8f,5.4f,6.f,0,2.4f);}
-  RY b[]={{4.6f,6.2f},{4.6f,7.8f},{4.9f,7.9f},{4.9f,8.2f}};lathe(b,24,0,0);domeOn(0,0,8.2f,4.7f,3.9f,hex(0x8a5a42),TILE,24);RY l[]={{.8f,12.f},{.7f,13.2f},{1.f,13.3f},{.1f,14.3f}};lathe(l,10,0,0);block(-6,6,-6,6);}
+// education() and kofp() are in west.hpp
 inline void flagstaff(){Place f(at(-63.4f,3.6f,72.6f,.3f));Paint p(hex(0x6d6760),IRON);float H=45;constexpr int N=16;auto w=[&](int i){return mix(2.1f,.82f,(float)i/N);};
   for(int i=0;i<N;i++){float y0=H*i/N,y1=H*(i+1)/N,a=w(i),b=w(i+1);for(int k=0;k<4;k++){Place q(sub(fr,0,0,0,k*PI/2));rod({a,y0,a},{b,y1,b},.13f,.13f,4);rod({-a,y0,a},{b,y1,b},.055f,.055f,4);rod({a,y0,a},{-b,y1,b},.055f,.055f,4);rod({-b,y1,b},{b,y1,b},.07f,.07f,4);}}
   box(-1.3f,1.3f,H,H+.2f,-1.3f,1.3f);for(int k=0;k<4;k++){Place q(sub(fr,0,0,0,k*PI/2));rod({-1.25f,H+1.1f,1.25f},{1.25f,H+1.1f,1.25f},.05f,.05f,4);rod({1.25f,H,1.25f},{1.25f,H+1.1f,1.25f},.06f,.06f,4);}

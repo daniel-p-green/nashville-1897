@@ -1,0 +1,30 @@
+{
+ "walk": [
+  "waiting for another browser check to finish",
+  "pass  opens  [3395 ms to a drawn scene]",
+  "pass  drawing surface is at least 1920 x 1080  [2880 x 1800]",
+  "pass  all eight photographed surfaces and the baked light are in use",
+  "pass  silent, with nothing made, before a real click",
+  "pass  a real click starts the sound  [level 0.0255]",
+  "pass  W walks forward  [4.02 m in 2.5 s]",
+  "pass  forward is the way you face",
+  "pass  S, A and D walk  [1.9, 1.9, 1.9 m]",
+  "pass  Shift hurries  [6.3 m in 1.5 s]",
+  "pass  your own steps are heard as you walk  [peak 0.089, 72 single sounds, 2 not ready, 43 gaps, -0.1 s ahead]",
+  "pass    it never clips",
+  "pass    it costs under 0.5 ms a frame  [0.32 ms average, 0.60 worst of 942]",
+  "pass  V silences it",
+  "pass  dragging looks around  [-0.19 rad]",
+  "pass  R returns to the stop",
+  "pass  M opens the map with 20 stops",
+  "pass  choosing a stop goes there and closes the map",
+  "pass  E opens the place card with its photograph",
+  "pass  the mute is remembered after a reload",
+  "pass  V brings it back",
+  "pass  what you hear changes with the place  [loudness by the fountain 0.0230, on the Rialto 0.0294, at the Parthenon 0.0082]",
+  "pass  the button silences it",
+  "pass  no errors in the console",
+  "23 passed, 0 failed"
+ ],
+ "_load": 8.2
+}

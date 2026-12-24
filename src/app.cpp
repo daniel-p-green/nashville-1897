@@ -66,9 +66,11 @@ static View makeView(const Pose&p,bool mirror){float cy=pfCos(p.yaw),sy=pfSin(p.
   M4 pr{};pr.m[0]=1/tanX;pr.m[5]=1/tanY;pr.m[9]=-shiftY/tanY;pr.m[10]=-(fa+n)/(fa-n);pr.m[11]=-1;pr.m[14]=-2*fa*n/(fa-n);
   if(mirror){M4 m{{1,0,0,0,0,-1,0,0,0,0,1,0,0,0,0,1}};v=mul(v,m);}return{mul(pr,v),r,u,f,e};}
 #include "opening.hpp"
-static void folkDraw(int prog,bool near){if(opOn)opSet(prog);for(int i=0;i<nBatch;i++){const Batch&b=gBatch[i];const Range&r=gBody[b.look][near?b.lod:1];gpuDraw(mWorld,r.first,r.count,iFolk,b.first,b.n);drawn++;tris+=r.count/3*b.n;}}
 static M4 ortho(V3 c,float half,float depth,int px){V3 f=gSun*-1,r=norm(cross(f,{0,1,0})),u=cross(r,f);float t=2*half/px;float a=dot(r,c),b=dot(u,c);a=floor_(a/t)*t;b=floor_(b/t)*t;float d=dot(f,c);return{{r.x/half,u.x/half,f.x/depth,0,r.y/half,u.y/half,f.y/depth,0,r.z/half,u.z/half,f.z/depth,0,-a/half,-b/half,-d/depth,1}};}
 static void U4(int p,const char*n,float a,float b,float c,float d){float v[]={a,b,c,d};gpuVec(p,n,slen(n),v,1);} static void UM(int p,const char*n,const M4&m){gpuMat(p,n,slen(n),m.m,1);}
+// Visitors arrive after the grounds do. Nobody is drawn until all are here; then they fade in together, so no one pops up beside you.
+static float folkT=-1; static bool folkHere=false;
+static void folkDraw(int prog,bool near){if(!folkHere)return;float hide=1-(gT-folkT)/1.5f;if(hide>0)U4(prog,"uNew",min_(hide,1.f),0,0,0);if(opOn)opSet(prog);for(int i=0;i<nBatch;i++){const Batch&b=gBatch[i];int l=near?b.lod:1;Body r=gBody[b.look][l];if(!r.count)r=gBody[b.look][1-l];if(!r.count)continue;gpuDraw(r.mesh,0,r.count,iFolk,b.first,b.n);drawn++;tris+=r.count/3*b.n;}if(hide>0)U4(prog,"uNew",0,0,0,0);}
 static void draw(const Range&r,int first=0,int n=1){if(!r.count||!n)return;gpuDraw(mWorld,r.first,r.count,first<0?iGrass:iAll,first<0?-1-first:first,n);drawn++;tris+=r.count/3*n;}
 static void scene(int prog,const Pose&p,int pass){ // pass 0 main, 1 reflection, 2 near shadow, 3 far shadow, 4 middle shadow
   if(opOn)opSet(prog);U4(prog,"uObj",0,0,0,0);float cy=pfCos(p.yaw),sy=pfSin(p.yaw),cp=pfCos(p.pitch),sp=pfSin(p.pitch);V3 F{-cy*cp,sp,sy*cp};float th=sqrt_(tanX*tanX+(tanY+abs_(shiftY))*(tanY+abs_(shiftY)));float cosk=1/sqrt_(1+th*th),sink=sqrt_(1-cosk*cosk);
@@ -131,9 +133,13 @@ static u8 scanBuf[TEXN*TEXN*12]; EXPORT(scanPtr) u8* scanPtr(){return scanBuf;}
 EXPORT(scanLayer) void scanLayer(int l){if(l<0||l>=NSURF)return;static u8 t[TEXN*TEXN*4];constexpr int N=TEXN*TEXN;const u8*a=scanBuf,*b=a+N*4,*c=b+N*4;
   for(int i=0;i<N;i++){t[i*4]=a[i*4];t[i*4+1]=a[i*4+1];t[i*4+2]=a[i*4+2];t[i*4+3]=c[i*4];}gpuLayerWrite(tAlb,l,TEXN,t);for(int i=0;i<N;i++){t[i*4]=b[i*4];t[i*4+1]=b[i*4+1];t[i*4+2]=b[i*4+2];t[i*4+3]=c[i*4+1];}gpuLayerWrite(tNrm,l,TEXN,t);}
 EXPORT(scanDone) void scanDone(){gpuMips(tAlb);gpuMips(tNrm);}
+static u8 aoBuf[MAXV];
 EXPORT(worldMesh) int worldMesh(){return mWorld;}
+// the visitors arrive in their own file, one figure at a time, any time after the world is up: put the bytes at aoPtr, then call this. Returns its corners, or -1
+EXPORT(folkShow) void folkShow(int fade){folkHere=true;folkT=fade?gT:gT-9;}
+EXPORT(folkAdd) int folkAdd(int bytes){int k=bytes>0&&bytes<=(int)sizeof aoBuf?folkUnpack(aoBuf,bytes):-1;if(k<0)return -1;gBody[k/2][k&1]={gpuMesh(fV,fNV*(int)sizeof(Vtx),fI,fNI),fNI};return fNV;}
 EXPORT(aoCount) int aoCount(){return nBaked;}
-static u8 aoBuf[MAXV]; EXPORT(aoPtr) u8* aoPtr(){return aoBuf;}
+EXPORT(aoPtr) u8* aoPtr(){return aoBuf;}
 EXPORT(aoApply) int aoApply(int n,u32 h){if(n!=nBaked||h!=meshHash())return 0;for(int i=0;i<n;i++)gV[i].c[3]=aoBuf[i];return 1;}
 EXPORT(worldHash) u32 worldHash(){return meshHash();}
 EXPORT(resize) void resize(int w,int h){W_=max_(w,1);H_=max_(h,1);}
@@ -161,9 +167,12 @@ EXPORT(tick) void tick(float dt){dt=clamp(dt,0,.1f);gT+=dt;if(mode==0)step(dt);
   if(mode==1){float y0=boatPose().yaw;boatT+=dt/24.f;if(boatT>=1){V2 p=boatDir>0?V2{EASTLAND.x+1.3f,EASTLAND.z}:V2{ISLELAND.x-.6f,ISLELAND.z+.5f};reach[1]=boatDir>0;mode=0;cam.x=p.x;cam.z=p.z;cam.y=floorAt(p.x,p.z)+eyeH;}else{Pose b=boatPose();cam.x=b.x-.4f*pfCos(b.yaw);cam.z=b.z-.4f*pfSin(b.yaw);cam.y=1.22f+.02f*pfSin(gT*1.3f);(void)y0;}}
   if(mode==3){filmT+=dt;cam=film(min_(filmT,20.f));}if(mode==5)opTick(dt);}
 EXPORT(frame) void frame(){if(!opOn){render(cam);return;}opTX=tanX;opTY=tanY;opLens(opT);render(cam);tanX=opTX;tanY=opTY;}
-EXPORT(setPose) void setPose(float x,float y,float z,float yaw,float pitch){farJump=true;cam={x,y<-50?floorAt(x,z)+eyeH:y,z,yaw,pitch};}
+// arriving somewhere else: whoever was hurrying a moment ago stands still here
+EXPORT(setPose) void setPose(float x,float y,float z,float yaw,float pitch){farJump=true;velX=velZ=0;cam={x,y<-50?floorAt(x,z)+eyeH:y,z,yaw,pitch};}
+// after the page has had to build the world again: `over` is where the gondola was last left; t from 0 to 1 puts you back aboard, that far across
+EXPORT(resumeBoat) void resumeBoat(int over,int dir,float t){reach[1]=over!=0;if(t>=0&&t<1){mode=1;boatDir=dir<0?-1:1;boatT=t;velX=velZ=0;}}
 EXPORT(setMode) void setMode(int m){opStop();mode=m;}
 EXPORT(setLens) void setLens(float tx,float ty,float sy,float roll){freeLens=tx>0;if(freeLens){tanX=tx;tanY=ty;shiftY=sy;}rollC=roll;}
 EXPORT(setTime) void setTime(float t){gT=t;} EXPORT(filmPose) void filmPose(float t){mode=3;filmT=t;cam=film(t);}
-EXPORT(get) float get(int k){switch(k){case 0:return cam.x;case 1:return cam.y;case 2:return cam.z;case 3:return cam.yaw;case 4:return cam.pitch;case 5:return(float)mode;case 6:return tanX;case 7:return tanY;case 8:return shiftY;case 9:return(float)drawn;case 10:return(float)tris;case 11:return walked;case 12:return(float)nV;case 13:return(float)(nI/3);case 14:return(float)nInst;case 15:return filmT;case 16:return floorAt(cam.x,cam.z);case 17:return boatT;}return 0;}
+EXPORT(get) float get(int k){switch(k){case 0:return cam.x;case 1:return cam.y;case 2:return cam.z;case 3:return cam.yaw;case 4:return cam.pitch;case 5:return(float)mode;case 6:return tanX;case 7:return tanY;case 8:return shiftY;case 9:return(float)drawn;case 10:return(float)tris;case 11:return walked;case 12:return(float)nV;case 13:return(float)(nI/3);case 14:return(float)nInst;case 15:return filmT;case 16:return floorAt(cam.x,cam.z);case 17:return boatT;case 18:return(float)boatDir;case 19:return reach[1]?1.f:0.f;}return 0;}
 #include "sound.hpp"
