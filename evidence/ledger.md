@@ -47,7 +47,7 @@ S39 was very probably taken from the Giant See-saw: the solved camera is 50 m up
 
 ## Invented or assumed
 
-Tree, bench, lamp and flower-bed positions; young evergreens beyond the few seen by the Parthenon; ticket stands, banners, barrels and pennants along Vanity Fair; paint colours except where a text names one; time of day outside S36; all interiors (doors are closed, except the Parthenon’s east doors, which open on a bare hall). These are marked `INFER` in the source where they are placed.
+Tree, bench, lamp and flower-bed positions; young evergreens beyond the few seen by the Parthenon; ticket stands, banners, barrels and pennants along Vanity Fair (see its own table); paint colours except where a text names one; time of day outside S36; all interiors (doors are closed, except the Parthenon’s east doors, which open on a bare hall). These are marked `INFER` in the source where they are placed.
 
 ## Parthenon sculpture, doors and benches
 
@@ -85,7 +85,38 @@ T is the museum tour in Books, PDF page 14. E and W are the period notices liste
 | Open lawn between Athena and the temple | T, first and fourth pictures | Which small evergreens stand there |
 | Bandstand: white, eight-sided, dome with an onion cupola, pointed arches in fretwork, spindle rail | T, fourth picture | The ceiling, the floor and the side away from the camera |
 
-Open question: M01 draws a long narrow strip along Broadway in Vanity Fair, crossed by solid black blocks that look like bridges. It may have been a channel or a ditch. The world shows only a strip of grass there.
+### Vanity Fair
+
+E is the illustrated booklet; its page 40 carries three photographs of the street that earlier work had missed. G is the Official Guide: page 86 is a named plan, pages 87 to 95 describe the shows and list prices. W is the Wayne handbook. Modelled in `src/vanity.hpp`.
+
+| Building | Documented | Inferred |
+|---|---|---|
+| Cyclorama | E p.40, right: pale drum, deep eaves, very large dark capitals round it below the eaves, a castle-like gate with round towers, crenellated heads over a dark line, a pointed doorway, a flag. G p.86 and M01: place. G p.95: 50 cents | Colours; the exact order and size of the gate's parts; the smaller "Battle of Gettysburg" lettering; the roof and lantern |
+| Giant See-saw | S38 and G p.90: four latticed legs, engine house at the head, long truss at about 45 degrees, dark roofed cars, wide two-tier roof on white posts, rail fence | Height of the tower, bracing pattern, wheel, sign wording on the board |
+| Chutes | E p.40, centre, and G p.93: two wide lanes, dark side boards, boats, trestle, roofed platform with flags, strings of flags, roofed stands by a kerbed basin | Slope, sizes, number of posts, the ticket house and its sign |
+| Spain's Palace, or Mirror Maze | S38 shows one round tower painted in blocks with a crenellated head. M01 and G p.86 draw four | The walls between the towers, the arches, both signs |
+| Streets of Cairo | E p.40, left, is very probably this street: fronts of uneven height, stepped skyline, dark lattice bays with toothed trim, small pointed windows, a round medallion, striped awning, pennants across the street. G p.90: gateway with music on top, bazaars, a slender mosque with a small porch | That the photograph shows this street; the order, width and colour of each house; the gateway's shape |
+| Animal Show | Name and place, M01 and G p.86; "Animal Arena", 25 cents, G p.95. E p.40, right, shows a white building with long dark canopies and a corner belvedere under a dark dome on this side of the street | That the building in the photograph is this one. Sign wording |
+| Gorman & Boone, or Ostrich Farm | Name on M01; Ostrich Farm on G p.86; 15 cents. E p.40, right, shows steep dark pyramid roofs on this side | That those roofs belong here; the gate, the canvas, the painted boards |
+| Night and Morning | G p.91: like an old Moslem tomb, white with black trimming, its name over the door | Proportions, dome, windows. Which way it faced: the door is put on the open side |
+| Moorish Palace | G p.92: large, with domes and minarets; Eden Musee and Chamber of Horrors inside. M01: corner towers | Arcades, windows, colours |
+| Gold Mine | G pp.89-90: mountain front, grotto entrance, bucket tramway, the snowy Mountain of the Holy Cross, "Everybody takes it in" | The shape of the mountain, the timbering, the sign |
+| Chinese Village | G p.86: buildings round a court. G p.94 and W: theatre, tea house, temple, bazaar | All roofs, railings, colours and the gate |
+| Edison's Mirage | G p.86: long hall with an eight-sided end. G p.87: pretty white building, fountain in the court. Earlier work had called this plot a nursery | All detail; the fountain stands in front |
+| Alhambra | Name on M01; a cafe with a free stage in G | Everything seen |
+| Wildcat distillery | G p.94: rough logs and old-fashioned boards; S38 has log buildings with shingle roofs near it | Layout, still, sign |
+| Phantom Swing, Ocean Wave, Gladish Wheel, Shooting Gallery, Big Tree, Cuban Village, Lion Roof Garden, beer garden | Name and place, M01 or G p.86; some prices, G p.95 | Everything seen |
+| Old Plantation, Lincoln and Davis cabins | Name and place, M01 and G p.86 | The log cabins, fence and plain name board |
+
+Pay stands, talkers' platforms, painted cloths, folding boards, crates, ladders and pennant poles are period-typical and `INFER` in every place and colour. Their wording uses names, prices and phrases from G and M01, sometimes shortened or joined. "Beer garden" is this project's own older name for its plot, found in neither, so that sign is `INFER`. All letterforms are drawn in code in three 1890s manners; only the black capitals on the Cyclorama follow a photograph.
+
+**Left out on purpose.** The Guide describes the Old Plantation, the Chinese Village and the Cairo street in racist terms, and advertises a "beauty show" and a men-only show. None of that wording or imagery is used. No building sign found in the sources is itself offensive.
+
+**The strip along Broadway.** M01 draws a long narrow strip crossed by solid black blocks. G p.86 hatches the same crossings like stairs and lines them up with entrances, and E p.40, right, shows a turf bank with white-railed steps. The likeliest reading is a grass bank between Broadway and an upper walk, crossed by short flights of steps, not a channel. The world now has five low railed flights there. The bank itself is lower than in the photograph, because the ground there has not been reshaped.
+
+**Not built:** Old Vienna, the Schlitz pavilion and the sod house, all named on G p.86 or M01, have no plot in the world yet.
+
+The photographs in E would support raising the Cyclorama from "plan only" and the Chutes from "descriptions" to "photographs". G would support raising Edison's Mirage and the Streets of Cairo from "plan only" to "descriptions". The counts at the top and the grades on the page have not been changed.
 
 ## Photographed surfaces
 
