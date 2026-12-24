@@ -153,7 +153,7 @@ Gravel, lawn, bark, cloth, plaster and board textures are modern CC0 photographs
 
 ## The visitors
 
-About 1,600 modelled figures stroll, talk, queue and sit. What the photographs support: women in white or light shirtwaists with full sleeves, long skirts, trimmed straw hats and black parasols; men in dark suits with boaters, soft hats and canes; a boy in a dark suit and cap; a queue at the gabled ticket booths (plates R42 and R46).
+About 2,000 modelled figures (1,996 at checkpoint 12, 1,641 at checkpoint 11) stroll, talk, queue and sit. What the photographs support: women in white or light shirtwaists with full sleeves, long skirts, trimmed straw hats and black parasols; men in dark suits with boaters, soft hats and canes; a boy in a dark suit and cap; a queue at the gabled ticket booths (plates R42 and R46).
 
 Their bodies and faces are shaped from MakeHuman, a modern CC0 model of a human figure. Every face, age, build and expression is `INFER`; none is a likeness of a named person.
 
@@ -172,6 +172,15 @@ What each part of a figure rests on:
 | Hair styles, moustaches, beards | General knowledge of the 1890s; not legible in the plates | All of it |
 | Hands, gloves and how things are held | Canes and parasols are in the plates | Hand poses, gloves and who wears them |
 | Black and white visitors together, in the same range of dress | A modelling choice, as the ledger already says | It is not evidence that the grounds were integrated |
+
+Where the crowds of checkpoint 12 stand:
+
+| Place | Rests on | Inferred |
+| --- | --- | --- |
+| Main entrance: pressing in at both booths and facing in, a couple apart on the left, people behind the booths and between the piers | Plate R46, laid out by eye | Which figure stands where; the exact number |
+| Lakeside walk: women alone and with a boy near by, men in pairs, a knot at the bridge and another along the water | Plate R42, by eye. The kinds of party and where they gather; our ground differs, so each spot is fitted to it | Exact spots and numbers |
+| Vanity Fair: gathered at the show fronts | Nothing shows this lane from here | All of it, from what the shows were for |
+| Every other stop | Nothing | All of it |
 
 Everything else about them is `INFER`: how many there are, where they walk, the colours of cloth, and who stands with whom. They are not a count of who came. Black and white visitors are shown among each other throughout; that is a modelling choice and not evidence that the grounds were integrated. No figure is a portrait of a real person. Side-by-side comparisons with photographs leave the figures out, because none of them stands where a real visitor stood.
 
