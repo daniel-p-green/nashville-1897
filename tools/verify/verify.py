@@ -91,7 +91,7 @@ def pictures():
     turn();ST=stamp(f'{HERE}/still.cpp',f'{HERE}/views.json');was=read('pictures') or {};done=was.get('views',[]) if was.get('build')==ST else [];save('pictures',{'build':ST,'views':done})
     V=json.load(open(f'{HERE}/views.json'))['views'];only=opt('--only',None)
     if only:V=[v for v in V if v['id'] in only.split(',')]
-    fit=json.load(open('evidence/fit_other.json'));fit['S29']=[-44.6,8.9,-246.4,math.radians(134.3),-0.16579,2989.8,0.01774,849.0];fit['S36']=[147.653,2.982,-163.18,.73133,0,3661,0,1220]
+    fit=json.load(open('evidence/fit_other.json'));sys.path.insert(0,'tools');from s29cam import s29;fit['S29']=s29();fit['S36']=[147.653,2.982,-163.18,.73133,0,3661,0,1220]
     H=1296;log=[];crop={};wide={'after':[],'before':[]};shaped=[]
     for v in V:
         for w in ('after','before'):
