@@ -8,7 +8,7 @@ It is held to the standard of [bikenyc.netlify.app](https://bikenyc.netlify.app/
 
 1. **You forget the controls.** Someone who has never played a game can enter, walk to the Parthenon and find their way back without help.
 2. **It looks filmed, not played.** A still taken anywhere on the walks, at standing height, passes as a frame from a film. Nothing in it says "video game".
-3. **People look alive.** Natural proportions, varied faces and ages, clothes that hang, a reason to be where they are. A visitor you walk up to is pleasant to stand beside.
+3. **People look alive.** Natural proportions, varied faces and ages, clothes that hang, a reason to be where they are. A visitor you walk up to is pleasant to stand beside. Until that is true they are off when the page opens (Daniel, 23 December 2026) and the visitor can switch them on.
 4. **It is true, and says how true.** Every building stands where the 1897 plan puts it. Anything guessed is marked as a guess wherever a visitor can read about it.
 5. **There is a story if you want one, and freedom if you don't.** A guided walk carries you through the fair in a sensible order. The map and free walking are always one key away.
 6. **You can hear it.** Gravel, water, a crowd, a distant band. Sound is off until you ask for it by clicking, and easy to silence.

@@ -54,19 +54,16 @@ async function start(){if(loading)return;loading=true;running=false;const cut=op
   const sx=attempt++?'':suffix;const SCANS={plaster:0,gravel:1,lawn:2,bark:3,wool:8,linen:12,beadboard:13,deck:14},cancel=new AbortController(),began=performance.now(),pics=Object.entries(SCANS).map(([n,l])=>fetch('scans/'+n+'.jpg',{signal:cancel.signal}).then(r=>r.ok?r.blob():null).then(b=>b&&createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(b=>b&&[l,b]).catch(()=>null));
   const light=fetchAll('ao.z',0,.3,cancel.signal).then(openLight).catch(()=>null);let w;try{w=await fetchAll('shoreline.wasm'+sx,0,.3,null,QUIET);}catch(e){cancel.abort();throw e;}
   const late=new Promise(r=>setTimeout(r,Math.max(EXTRA,performance.now()-began))).then(()=>cancel.abort()),ao=await orLate(light,late);missing=[];
-  Object.assign(T,{progs:[],meshes:[0],insts:[0],texs:[0],tgts:[0],arr:new Set(),sc:null,lf:null});T.locs.clear();held.clear();const m=await WebAssembly.instantiate(w,{env});X=m.instance.exports;mem=X.memory;X.setLevel(level,gl.getParameter(gl.MAX_TEXTURE_SIZE));
+  Object.assign(T,{progs:[],meshes:[0],insts:[0],texs:[0],tgts:[0],arr:new Set(),sc:null,lf:null});T.locs.clear();held.clear();const m=await WebAssembly.instantiate(w,{env});X=m.instance.exports;mem=X.memory;X.setCrowd(0);X.setLevel(level,gl.getParameter(gl.MAX_TEXTURE_SIZE));
   const parts=X.appParts();for(let i=0;i<parts;i++){if(i===6&&ao&&ao.length>8){const h=new DataView(ao.buffer);const n=h.getUint32(0,true);if(n===X.aoCount()&&(ao.length===n+8||ao.length===n*4+8)){new Uint8Array(mem.buffer,X.aoPtr(),n).set(ao.subarray(8,8+n));window.__ao=X.aoApply(n,h.getUint32(4,true));}}if(X.appInit(i)<0)throw Error('build step '+i);if(i===parts-1)bounce(ao);say('Building the fairground…',.3+.7*(i+1)/parts);await new Promise(r=>setTimeout(r));}
   // photographed surfaces go over the painted ones; any that fail to arrive leave the painted one in place
   {const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true});let n=0;for(const p of pics){const r=await orLate(p,late);if(!r)continue;const[l,b]=r;c.width=b.width;c.height=b.height;g.drawImage(b,0,0);const d=g.getImageData(0,0,b.width,b.height).data;b.close();if(d.length!==1024*1024*12)continue;new Uint8Array(mem.buffer,X.scanPtr(),d.length).set(d);X.scanLayer(l);n++;}if(n)X.scanDone();window.__scans=n;if(n<pics.length)missing.push(n?pics.length-n+' of '+pics.length+' photographed surfaces':'photographed surfaces');}if(!window.__ao)missing.push('baked light');if(missing.length)console.warn('opened without '+missing.join(' and '));
-  // the visitors come last, once the grounds are drawn, so nobody waits at the gate for them; a page without them still works
-  const W=X,folk=fetch('folk.z').then(r=>{if(!r.ok)throw Error('folk.z '+r.status);return new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();}).catch(e=>{console.warn('the visitors did not arrive:',e.message);return null;});
-  const people=async b=>{if(!b)return;const d=new DataView(b);let n=0;for(let o=0;o+4<=b.byteLength;n++){const k=d.getUint32(o,true);o+=4;if(k>3e6||o+k>b.byteLength)break;await new Promise(requestAnimationFrame);if(X!==W)return;new Uint8Array(W.memory.buffer,W.aoPtr(),k).set(new Uint8Array(b,o,k));if(W.folkAdd(k)<0)break;o+=k;}if(n)W.folkShow(1);window.__folk=n;};
   window.__shore=X;layoutSites();const want=P.find(p=>p.id===q.get('stop'));size();
   // draw a few unlike views behind the loading bar: drivers compile on first use, and that must not land on the visitor's first steps
   say('Opening the gates…',1);await new Promise(r=>setTimeout(r));paintSheet();const px=new Uint8Array(4);for(const id of ['negro-building','vanity-fair','blue-grotto','gate']){pose(P.find(p=>p.id===id));for(let i=0;i<2;i++){X.tick(1/60);X.frame();}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);await new Promise(r=>setTimeout(r));}
   pose(want||P[0]);if(place)putBack();X.tick(1/60);if(!arrived&&!want&&!cut){X.resize(640,400);op.prepare(()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px));size();}X.frame();gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
 
-  window.__ready=performance.now()-t0;running=true;place=null;loading=false;last=0;requestAnimationFrame(loop);document.body.classList.remove('loading');window.__folk=0;folk.then(people);$('msg').hidden=$('prog').hidden=true;
+  window.__ready=performance.now()-t0;running=true;place=null;loading=false;last=0;requestAnimationFrame(loop);document.body.classList.remove('loading');window.__folk=0;people();$('msg').hidden=$('prog').hidden=true;
   if(arrived||want||cut)enter();else{$('enter').hidden=false;$('go').focus({preventScroll:true});}
  }catch(e){console.warn(e);loading=false;say('The fairground didn’t finish loading. Check that the local server is still running, then try again.');$('retry').hidden=false;$('retry').focus();}}
 $('retry').onclick=start;
@@ -159,6 +156,18 @@ function endCompare(){cmp=null;$('photo').hidden=$('cmp').hidden=true;$('tools')
 $('cmpx').onclick=()=>fade(()=>{endCompare();cv.focus({preventScroll:true});});
 const edge=e=>{split=Math.max(0,Math.min(1,e.clientX/innerWidth));line();};$('photo').addEventListener('pointerdown',e=>{$('photo').setPointerCapture(e.pointerId);edge(e);});$('photo').addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')edge(e);});
 $('edge').addEventListener('keydown',e=>{const d={ArrowLeft:-.04,ArrowRight:.04}[e.key];if(d){split=Math.max(0,Math.min(1,split+d));line();e.preventDefault();e.stopPropagation();}});
+
+// ---- the people ----
+// Off unless this browser was told otherwise; ?people=on or off settles it for one visit and is not remembered. Their file is fetched the first time they are wanted,
+// after the grounds are drawn, so nobody waits at the gate for them; a page without them still works.
+let folkOn=(()=>{const a=q.get('people');if(a==='on'||a==='off')return a==='on';try{return localStorage.getItem('people')==='on';}catch{return false;}})(),folkIn=null;
+function markPeople(t=''){$('folk').checked=folkOn;$('folkmsg').textContent=t;}
+async function people(){const W=X;if(!W)return;markPeople();if(!folkOn){W.setCrowd(0);return;}if(folkIn===W){if(window.__folk){W.setCrowd(1);W.folkShow(1);}else markPeople('On their way…');return;}
+ folkIn=W;let n=0;markPeople('On their way…');try{const r=await fetch('folk.z');if(!r.ok)throw Error('folk.z '+r.status);const b=await new Response(r.body.pipeThrough(new DecompressionStream('deflate'))).arrayBuffer(),d=new DataView(b);
+  for(let o=0;o+4<=b.byteLength;n++){const k=d.getUint32(o,true);o+=4;if(k>3e6||o+k>b.byteLength)break;await new Promise(requestAnimationFrame);if(X!==W)return;new Uint8Array(W.memory.buffer,W.aoPtr(),k).set(new Uint8Array(b,o,k));if(W.folkAdd(k)<0)break;o+=k;}if(!n)throw Error('nobody in folk.z');
+ }catch(e){console.warn('the visitors did not arrive:',e.message);if(X===W){folkIn=null;folkOn=false;markPeople('They did not arrive. Tick the box to try again.');}return;}
+ if(X!==W)return;window.__folk=n;markPeople();if(folkOn){W.setCrowd(1);W.folkShow(1);}}
+$('folk').onchange=()=>{folkOn=$('folk').checked;try{localStorage.setItem('people',folkOn?'on':'off');}catch{}people();};markPeople();
 
 // ---- picture quality ----
 const LEVELS=[['Low','For older laptops and phones. Softer picture, thinner grass.'],['Standard','A balance for most computers.'],['High','Full sharpness on a high-density screen, long clear shadows.'],['Film','Drawn larger than the screen and scaled down, with denser grass and the finest shadows.','Needs a strong graphics card. It can run slowly, heat a laptop or make the page restart.']];

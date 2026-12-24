@@ -36,7 +36,7 @@
 <button id="boat" hidden></button>
 <nav id="tools" hidden>
   <button id="mini" title="Map (M)" aria-label="Open the map"><canvas width="336" height="336"></canvas></button>
-  <button id="pic" title="Picture quality (P)" aria-haspopup="dialog" aria-expanded="false">Picture: <b></b></button>
+  <button id="pic" title="Picture quality and people (P)" aria-haspopup="dialog" aria-expanded="false">Picture: <b></b></button>
   <button id="sound" title="Sound on or off (V)">Sound: <b>on</b></button>
   <button id="reset" title="Back to the last stop (R)">Back to last stop</button>
 </nav>
@@ -45,6 +45,7 @@
   <button class="x" aria-label="Close picture settings">Close</button>
   <h2 id="ptitle">Picture</h2>
   <div id="levels" role="radiogroup" aria-labelledby="ptitle"></div>
+  <label id="who"><input type="checkbox" id="folk"><b>Show people</b><span>About 2,000 modelled visitors in 1897 dress, with their voices and footsteps. Up close they still look stiff. Adds 6 MB to the download.</span><em id="folkmsg" role="status"></em></label>
   <p id="running"></p>
 </section>
 
