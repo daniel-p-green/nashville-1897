@@ -19,6 +19,8 @@ Three grades are used in the page, on the map and in the code:
 
 M02 centres were read by eye, to about 3 m. Heights of ground away from the lake are inferred; neither plan gives levels.
 
+**The drawn map** (`web/drawing.webp`) is a new illustration of this reconstruction, made from checkpoint 12. It is not evidence and nothing is measured from it. Walks and building places follow the plan above. Heights are exaggerated; roofs, trees, people, colours and hills are the artist's (`INFER`), and shorelines are approximate. The page says it is not a period map or a survey, and keeps the plan one press away.
+
 ## The three matched photographs
 
 | View | Camera | Fit | Confidence |

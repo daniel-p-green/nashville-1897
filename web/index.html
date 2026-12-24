@@ -61,7 +61,10 @@
 <section id="map" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
   <div id="sheet">
     <header><h2 id="mtitle">The grounds in 1897</h2><button class="x" aria-label="Close the map">Close</button></header>
-    <div id="plan"><div id="paper"><canvas></canvas><div id="pins"></div><div id="you" aria-hidden="true"><svg viewBox="-20 -20 40 40"><path d="M0 0 L-9 -18 A20 20 0 0 1 9 -18 Z"/><circle r="5"/></svg></div></div></div>
+    <div id="plan"><div id="paper"><canvas></canvas><img alt="Bird’s-eye drawing of the grounds" draggable="false" hidden><div id="pins"></div><div id="you" aria-hidden="true"><svg viewBox="-20 -20 40 40"><path d="M0 0 L-9 -18 A20 20 0 0 1 9 -18 Z"/><circle r="5"/></svg></div></div></div>
+    <div id="foot"><p id="about" role="status"></p>
+      <div class="row"><div id="which" role="group" aria-label="Which map"><button id="todrawing">Drawing</button><button id="toplan">Plan</button></div>
+      <div id="zoom" role="group" aria-label="Map size"><button id="less" aria-label="Zoom out">−</button><button id="more" aria-label="Zoom in">+</button><button id="fit">Fit</button></div></div></div>
     <div id="side"><ol id="stops"></ol>
       <ul id="key"><li class="k-photo">Built from photographs</li><li class="k-words">Built from descriptions</li><li class="k-plan">Position known, look guessed</li></ul>
       <button id="again">Play the opening again</button></div>
