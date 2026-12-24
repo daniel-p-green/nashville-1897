@@ -1,0 +1,17 @@
+{"_about":"The fixed views. camera 'solved' = worked out from the photograph itself; 'plan' = our own stop, chosen to face what the photograph shows; 'by eye' = placed by hand, so judge character and proportion, never alignment. local = the picture may not leave this computer (museum guide).",
+"views":[
+ {"id":"s36","name":"Memphis and the Parthenon from the garden island","camera":"solved","ref":"eye:s36","solved":"S36"},
+ {"id":"s39","name":"Bird's-eye from the west","camera":"solved","ref":"eye:s39","solved":"S39"},
+ {"id":"s29","name":"Memphis across Lily Lake","camera":"solved, on the west bank of the lake","ref":"eye:s29","solved":"S29","conflict":"Known conflict, chosen by Daniel on 23 December 2026: the camera was moved down to the west bank of Lily Lake, where the pyramid (3.0 px rms) and the far waterline (within 3.3 m) fit. In exchange the Knights of Pythias dome lands 168 px too far left (124 px before) and the top of the castle tower 59 px too high. Not a new fault; do not move or resize anything to hide it."},
+ {"id":"athena","name":"Pallas Athena and the Parthenon's east front","camera":"by eye","ref":"museum:14:322,110,291,202","local":true,"still":[112,-99,14,-0.30,0.11,0.56,0.39,0,0]},
+ {"id":"bandstand","name":"Bandstand, flagstaff and the Parthenon","camera":"by eye","ref":"museum:14:326,835,284,187","local":true,"still":[141,4.9,20,0.12,0.06,0.50,0.35,0,0]},
+ {"id":"crowd-gate","name":"The crowd at the main entrance (plate 46)","camera":"plan","ref":"local:R46","stop":[902,966.4,892,951,0,0.119,0.62],"judge":"people"},
+ {"id":"crowd-general","name":"Visitors on the walks (plate 42)","camera":"by eye","ref":"plate:R42:.60,.70,.185,.20","stop":[615,392,692,400,0,0.05,0.62],"judge":"people"},
+ {"id":"parthenon","name":"The Parthenon","camera":"plan","ref":"local:S17","stop":[722.2,599.1,676,571,0,0.145,0.68],"levels":true},
+ {"id":"womans","name":"Woman's Building","camera":"plan","ref":"local:R56","stop":[594,810.1,562,832,0,0.115,0.68]},
+ {"id":"negro-building","name":"Negro Building","camera":"plan","ref":"local:S37","stop":[765,500,848,441,0,0.05,0.68],"levels":true},
+ {"id":"illinois","name":"Illinois Building","camera":"plan","ref":"local:S15","stop":[1068.6,564,1105,558,0,0.106,0.68]},
+ {"id":"vanity-fair","name":"Vanity Fair","camera":"no photograph","stop":[387.5,367.7,352,318,0,0.066,0.68],"levels":true},
+ {"id":"close-people","name":"Visitors at conversation distance","camera":"no photograph","people":[588.4,813.9,2.6,0.42],"judge":"people","levels":true},
+ {"id":"close-porch","name":"Parthenon columns and pediment, close","camera":"no photograph","still":[52,-99,9,0.25,0.30,0.45,0.253,0,0]}
+]}

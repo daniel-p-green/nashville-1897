@@ -1,0 +1,200 @@
+{
+ "entry": {
+  "direct_cold": {
+   "ready_s": 4.99,
+   "interactive_s": 6.49,
+   "level": "2"
+  },
+  "front_cold": {
+   "front_page_ready_s": 6.44,
+   "front_page_smooth_s": 6.45,
+   "opening_played": true,
+   "opening_longest_frame_ms": 17.7,
+   "skip_to_smooth_s": 0.13,
+   "walks": true,
+   "interactive_s": 6.58,
+   "level": "2"
+  },
+  "direct_warm": {
+   "ready_s": 2.94,
+   "interactive_s": 2.95,
+   "level": "2"
+  },
+  "front_warm": {
+   "front_page_ready_s": 2.99,
+   "front_page_smooth_s": 3,
+   "opening_played": true,
+   "opening_longest_frame_ms": 18,
+   "skip_to_smooth_s": 0.01,
+   "walks": true,
+   "interactive_s": 3,
+   "level": "2"
+  }
+ },
+ "places": [
+  {
+   "place": "gate",
+   "walked_m": 6.2,
+   "fps": 60,
+   "median_ms": 16.7,
+   "p95_ms": 17,
+   "worst_ms": 17.8,
+   "slow_pct": 0,
+   "drawn_pct": 100,
+   "level": "2"
+  },
+  {
+   "place": "parthenon",
+   "walked_m": 6.2,
+   "fps": 60,
+   "median_ms": 16.7,
+   "p95_ms": 17.5,
+   "worst_ms": 17.9,
+   "slow_pct": 0,
+   "drawn_pct": 100,
+   "level": "2"
+  },
+  {
+   "place": "negro-building",
+   "walked_m": 5.1,
+   "fps": 60,
+   "median_ms": 16.7,
+   "p95_ms": 17.3,
+   "worst_ms": 17.9,
+   "slow_pct": 0,
+   "drawn_pct": 100,
+   "level": "2"
+  },
+  {
+   "place": "vanity-fair",
+   "walked_m": 6.2,
+   "fps": 60,
+   "median_ms": 16.7,
+   "p95_ms": 17.6,
+   "worst_ms": 17.8,
+   "slow_pct": 0,
+   "drawn_pct": 100,
+   "level": "2"
+  }
+ ],
+ "browser_memory_mb": 3856,
+ "wasm_memory_mb": 208,
+ "level": "High",
+ "surface": "2880 x 1800",
+ "bundle_raw_mb": 19.5,
+ "bundle_brotli_mb": 18.4,
+ "machine": {
+  "cpu": "Apple M5 Max",
+  "cores": 18,
+  "load_before": 11.5,
+  "load_after": 10.2,
+  "swap": "total = 16384.00M  used = 14765.62M  free = 1618.38M  (encrypted)"
+ },
+ "busy": true,
+ "results": [
+  {
+   "name": "Front page and opening, first visit: waiting until walking is smooth",
+   "value": 6.58,
+   "goal": 8,
+   "unit": "s",
+   "pass": true
+  },
+  {
+   "name": "Front page and opening, later visit",
+   "value": 3,
+   "goal": 6,
+   "unit": "s",
+   "pass": true
+  },
+  {
+   "name": "Link to a stop, first visit: until walking is smooth",
+   "value": 6.49,
+   "goal": 8,
+   "unit": "s",
+   "pass": true
+  },
+  {
+   "name": "Link to a stop, later visit",
+   "value": 2.95,
+   "goal": 6,
+   "unit": "s",
+   "pass": true
+  },
+  {
+   "name": "Median frame, worst place",
+   "value": 16.7,
+   "goal": 17,
+   "unit": "ms",
+   "pass": true
+  },
+  {
+   "name": "95th frame in 100, worst place",
+   "value": 17.6,
+   "goal": 18.5,
+   "unit": "ms",
+   "pass": true
+  },
+  {
+   "name": "Longest frame",
+   "value": 17.9,
+   "goal": 50,
+   "unit": "ms",
+   "pass": true
+  },
+  {
+   "name": "Frames slower than 25 ms",
+   "value": 0,
+   "goal": 1,
+   "unit": "%",
+   "pass": true
+  },
+  {
+   "name": "Browser memory at peak",
+   "value": 3856,
+   "goal": 3500,
+   "unit": "MB",
+   "pass": false
+  },
+  {
+   "name": "World memory",
+   "value": 208,
+   "goal": 256,
+   "unit": "MB",
+   "pass": true
+  },
+  {
+   "name": "Download, as stored",
+   "value": 19.5,
+   "goal": 24,
+   "unit": "MB",
+   "pass": true
+  },
+  {
+   "name": "Download, compressed",
+   "value": 18.4,
+   "goal": 16,
+   "unit": "MB",
+   "pass": false
+  },
+  {
+   "name": "Everything measured at High",
+   "value": 0,
+   "goal": 0,
+   "unit": "not at High",
+   "pass": true
+  },
+  {
+   "name": "Screen refreshes with a new picture, worst place",
+   "value": 100,
+   "goal": 95,
+   "unit": "%",
+   "atLeast": true,
+   "pass": true
+  }
+ ],
+ "complete": true,
+ "build": "a31dfe5d8a0cfff6",
+ "exit": 0,
+ "stderr": "",
+ "timed_out": false
+}

@@ -18,16 +18,22 @@ constexpr float SE=.6109f; // 35 degrees up, almost due west: read from the lit 
 static const V3 SUN=norm({-.777f*.8192f,.5736f,-.629f*.8192f});
 static const float ISTATE=0;
 // ---------------- walking ----------------
-static bool deckAt(float x,float z,float&h){float u=x-RX,v=z-RZ;if(abs_(u)<17.6f&&abs_(v)<RHW-.3f){h=rialtoTop(u);return true;}
+static bool deckAt(float x,float z,float&h){if(stepAt(x,z,h))return true;float u=x-RX,v=z-RZ;if(abs_(u)<17.6f&&abs_(v)<RHW-.3f){h=rialtoTop(u);return true;}
   auto pier=[&](V2 c,float yaw,float y){float cs=pfCos(yaw),sn=pfSin(yaw),a=(x-c.x)*cs+(z-c.z)*sn,b=-(x-c.x)*sn+(z-c.z)*cs;return a>-1.6f&&a<1.75f&&abs_(b)<.85f;};
   if(pier(ISLELAND,-.62f,.89f)){h=max_(.89f,ground(x,z));return true;}if(pier(EASTLAND,PI,.99f)){h=max_(.99f,ground(x,z));return true;}
   for(int i=0;i<nDeck;i++){if(deckH(gDeck[i],x,z,h)){float g=ground(x,z);h=max_(h,g);return true;}}return false;}
 static float floorAt(float x,float z){float h;if(deckAt(x,z,h))return h;return ground(x,z);}
+// things to walk round, sorted into 8 m squares so that a step looks only at its own square
+constexpr int OG=170; static int obAt[OG*OG+1],obN=-1; static unsigned short obList[60000];
+static int obSq(float v){return (int)clamp((v+680)/8,0,OG-1);}
+static void obSort(){obN=nObs;for(int&v:obAt)v=0;auto each=[&](auto f){for(int i=0;i<nObs;i++){const Obs&o=gObs[i];float e=o.hx+o.hz+.5f;int a=obSq(o.x-e),b=obSq(o.x+e),c=obSq(o.z-e),d=obSq(o.z+e);for(int j=c;j<=d;j++)for(int k=a;k<=b;k++)f(j*OG+k,i);}};
+  int n=0;each([&](int,int){n++;});if(n>60000){obN=-2;return;}each([&](int q,int){obAt[q+1]++;});for(int q=0;q<OG*OG;q++)obAt[q+1]+=obAt[q];static int to[OG*OG];for(int q=0;q<OG*OG;q++)to[q]=obAt[q];each([&](int q,int i){obList[to[q]++]=(unsigned short)i;});}
 EXPORT(walkable) int walkable(float x,float z){float h;bool dk=deckAt(x,z,h);
   if(!dk){h=ground(x,z);if(h<.42f&&!(h>YLOW+.35f&&lowSd(x,z)<12&&waterSd(x,z)>1.f))return 0;
     if(sdGarden(x,z)<3){if(bedSd(x,z)<-.35f)return 0;V2 c=local(x,z);if(len(V2{c.x-4.5f,c.z+1.45f})<.75f)return 0;}
     else{if(sdPoly(BOUND,x,z)>-.6f&&len(V2{x,z}-M(906,968))>30)return 0;if(mainBed(x,z)<-.25f)return 0;}}
-  for(int i=0;i<nObs;i++){const Obs&o=gObs[i];float a=x-o.x,b=z-o.z,e=o.hx+o.hz+.4f;if(abs_(a)>e||abs_(b)>e)continue;float u=a*o.c+b*o.s,v=-a*o.s+b*o.c;if(abs_(u)<o.hx+.28f&&abs_(v)<o.hz+.28f)return 0;}return 1;}
+  if(obN!=nObs&&obN!=-2)obSort();int sq=obSq(z)*OG+obSq(x),from=obN==-2?0:obAt[sq],upto=obN==-2?nObs:obAt[sq+1];
+  for(int k=from;k<upto;k++){const Obs&o=gObs[obN==-2?k:obList[k]];float a=x-o.x,b=z-o.z,e=o.hx+o.hz+.4f;if(abs_(a)>e||abs_(b)>e)continue;float u=a*o.c+b*o.s,v=-a*o.s+b*o.c;if(abs_(u)<o.hx+.28f&&abs_(v)<o.hz+.28f)return 0;}return 1;}
 #include "crowd.hpp"
 static int iFolk,sh3; static M4 SM3; static bool folkOn=true; static int nFolk=0;
 static bool onIsland(){return sdGarden(cam.x,cam.z)<3;}
@@ -59,27 +65,30 @@ static View makeView(const Pose&p,bool mirror){float cy=pfCos(p.yaw),sy=pfSin(p.
   V3 e{p.x,p.y,p.z};float n=.08f,fa=4200;M4 v{{r.x,u.x,-f.x,0,r.y,u.y,-f.y,0,r.z,u.z,-f.z,0,-dot(r,e),-dot(u,e),dot(f,e),1}};
   M4 pr{};pr.m[0]=1/tanX;pr.m[5]=1/tanY;pr.m[9]=-shiftY/tanY;pr.m[10]=-(fa+n)/(fa-n);pr.m[11]=-1;pr.m[14]=-2*fa*n/(fa-n);
   if(mirror){M4 m{{1,0,0,0,0,-1,0,0,0,0,1,0,0,0,0,1}};v=mul(v,m);}return{mul(pr,v),r,u,f,e};}
-static void folkDraw(int prog,bool near){(void)prog;for(int i=0;i<nBatch;i++){const Batch&b=gBatch[i];const Range&r=gBody[b.look][near?b.lod:1];gpuDraw(mWorld,r.first,r.count,iFolk,b.first,b.n);drawn++;tris+=r.count/3*b.n;}}
-static M4 ortho(V3 c,float half,float depth,int px){V3 f=SUN*-1,r=norm(cross(f,{0,1,0})),u=cross(r,f);float t=2*half/px;float a=dot(r,c),b=dot(u,c);a=floor_(a/t)*t;b=floor_(b/t)*t;float d=dot(f,c);return{{r.x/half,u.x/half,f.x/depth,0,r.y/half,u.y/half,f.y/depth,0,r.z/half,u.z/half,f.z/depth,0,-a/half,-b/half,-d/depth,1}};}
+#include "opening.hpp"
+static M4 ortho(V3 c,float half,float depth,int px){V3 f=gSun*-1,r=norm(cross(f,{0,1,0})),u=cross(r,f);float t=2*half/px;float a=dot(r,c),b=dot(u,c);a=floor_(a/t)*t;b=floor_(b/t)*t;float d=dot(f,c);return{{r.x/half,u.x/half,f.x/depth,0,r.y/half,u.y/half,f.y/depth,0,r.z/half,u.z/half,f.z/depth,0,-a/half,-b/half,-d/depth,1}};}
 static void U4(int p,const char*n,float a,float b,float c,float d){float v[]={a,b,c,d};gpuVec(p,n,slen(n),v,1);} static void UM(int p,const char*n,const M4&m){gpuMat(p,n,slen(n),m.m,1);}
+// Visitors arrive after the grounds do. Nobody is drawn until all are here; then they fade in together, so no one pops up beside you.
+static float folkT=-1; static bool folkHere=false;
+static void folkDraw(int prog,bool near){if(!folkHere)return;float hide=1-(gT-folkT)/1.5f;if(hide>0)U4(prog,"uNew",min_(hide,1.f),0,0,0);if(opOn)opSet(prog);for(int i=0;i<nBatch;i++){const Batch&b=gBatch[i];int l=near?b.lod:1;Body r=gBody[b.look][l];if(!r.count)r=gBody[b.look][1-l];if(!r.count)continue;gpuDraw(r.mesh,0,r.count,iFolk,b.first,b.n);drawn++;tris+=r.count/3*b.n;}if(hide>0)U4(prog,"uNew",0,0,0,0);}
 static void draw(const Range&r,int first=0,int n=1){if(!r.count||!n)return;gpuDraw(mWorld,r.first,r.count,first<0?iGrass:iAll,first<0?-1-first:first,n);drawn++;tris+=r.count/3*n;}
 static void scene(int prog,const Pose&p,int pass){ // pass 0 main, 1 reflection, 2 near shadow, 3 far shadow, 4 middle shadow
-  U4(prog,"uObj",0,0,0,0);float cy=pfCos(p.yaw),sy=pfSin(p.yaw),cp=pfCos(p.pitch),sp=pfSin(p.pitch);V3 F{-cy*cp,sp,sy*cp};float th=sqrt_(tanX*tanX+(tanY+abs_(shiftY))*(tanY+abs_(shiftY)));float cosk=1/sqrt_(1+th*th),sink=sqrt_(1-cosk*cosk);
+  if(opOn)opSet(prog);U4(prog,"uObj",0,0,0,0);float cy=pfCos(p.yaw),sy=pfSin(p.yaw),cp=pfCos(p.pitch),sp=pfSin(p.pitch);V3 F{-cy*cp,sp,sy*cp};float th=sqrt_(tanX*tanX+(tanY+abs_(shiftY))*(tanY+abs_(shiftY)));float cosk=1/sqrt_(1+th*th),sink=sqrt_(1-cosk*cosk);
   auto seen=[&](float x,float y,float z,float r){V3 d{x-p.x,y-p.y,z-p.z};float l2=dot(d,d);if(l2<r*r)return true;float fd=dot(d,F),lat=sqrt_(max_(0.f,l2-fd*fd));return lat*cosk-fd*sink<r;};
   // neighbouring chunks are drawn as one range where they touch
   int a0=-1,a1=0;auto flush=[&]{if(a0>=0)draw({a0,a1-a0});a0=-1;};for(int i=0;i<nChunk;i++){const Chunk&c=gChunk[i];float dx=c.x-p.x,dz=c.z-p.z,d=sqrt_(dx*dx+dz*dz);bool on=pass==3?true:pass==2?d<66+c.r:pass==4?d<230+c.r:seen(c.x,c.y,c.z,c.r)&&!(pass==1&&d>c.r+(lv.treeNear<.5f?380.f:c.ground?500.f:1e9f));if(!on){flush();continue;}if(a0>=0&&a1==c.first)a1=c.first+c.count;else{flush();a0=c.first;a1=c.first+c.count;}}flush();
   if(pass<3&&len(V2{p.x-CAMX,p.z-CAMZ})<120)draw(rPlants);if(pass!=3)draw(rFlags);int fl=pass>1?1:0;
-  for(int i=0;i<nCell;i++){const Cell&c=gCell[i];const Proto&q=gProto[c.kind];float dx=c.x-p.x,dz=c.z-p.z,d=sqrt_(dx*dx+dz*dz);bool tree=c.kind>=TREE0&&c.kind<=TREE2,card=tree||c.kind==SHRUB||c.kind==CONIFER;
+  for(int i=0;i<nCell;i++){const Cell&c=gCell[i];const Proto&q=gProto[c.kind];float dx=c.x-p.x,dz=c.z-p.z,d=sqrt_(dx*dx+dz*dz);bool tree=c.kind>=TREE0&&c.kind<=TREE3,card=tree||c.kind==SHRUB||c.kind==TUFT||c.kind>=CONIFER;
     if(pass==3){if(!tree&&c.kind!=SHRUB&&c.kind!=PALM)continue;}
-    else if(pass==4){if(c.kind==TUFT||c.kind==FOLIAGE||c.kind==BLOOM||c.kind==LILYPAD||d>190+c.r)continue;}
+    else if(pass==4){if(c.kind==TUFT||c.kind==FOLIAGE||(c.kind>=BLOOM&&c.kind<=EDGING)||c.kind==LILYPAD||d>190+c.r)continue;}
     else if(pass==2){if((c.kind==TUFT&&d>9)||d>62+c.r)continue;}
     else{float rg=q.range*(c.kind==TUFT?quality:1);if(lv.treeNear<.5f&&(c.kind==SHRUB||pass==1))rg=min_(rg,pass==1?(c.kind==SHRUB||c.kind==CONIFER?40.f:200.f):220.f);if(d-c.r>rg)continue;if(pass==1&&(c.kind==TUFT||c.kind==BALUSTER))continue;if(pass==1&&c.kind==FOLIAGE&&d>40)continue;
       if(!seen(c.x,p.y,c.z,c.r+(tree?8.f:2.f)))continue;}
     int cnt=c.count;if(c.kind==TUFT||c.kind==FOLIAGE){float nearD=max_(0.f,d-c.r);float k=c.kind==TUFT?clamp(1.25f-nearD/16,.16f,1.f):clamp(1.5f-nearD/60,.45f,1.f);cnt=min_(c.count,max_(1,(int)(cnt*k*(pass==0?quality:quality*.6f))));}Range mr=q.mesh;if(tree){if(pass==3||(pass==4&&d-c.r>40)||d-c.r>(pass==1?60.f:120.f)*lv.treeNear)mr=gProto[c.kind-TREE0+TREEF0].mesh;else if(d-c.r>45*lv.treeNear||pass==1)mr.count=(int)(mr.count*.62f)/3*3;}if(card&&pass<2)gpuState(1,2);draw(mr,c.first,cnt);if(card&&pass<2)gpuState(1,0);}
   (void)fl;
-  if(pass==0){for(int k=0;k<GN*GN;k++){const GCell&g=gGrass[k];if(!g.n)continue;float x=(g.ix+.5f)*GCS,z=(g.iz+.5f)*GCS,d=len(V2{x-p.x,z-p.z});if(!seen(x,p.y-1.5f,z,GCS*.75f)||p.y-ground(p.x,p.z)>12)continue;float q=clamp(1.3f-max_(0.f,d-5)/17,.10f,1.f)*quality;q=min_(q,1.f);draw(gProto[TUFT].mesh,-1-k*GCAP,(int)(g.n*q));}}
+  if(pass==0){gpuState(1,2);if(opOn)U4(prog,"uObj",0,-.5f*smooth(5,11,p.y-ground(p.x,p.z)),0,0);for(int k=0;k<GN*GN;k++){const GCell&g=gGrass[k];if(!g.n)continue;float x=(g.ix+.5f)*GCS,z=(g.iz+.5f)*GCS,d=len(V2{x-p.x,z-p.z});if(!seen(x,p.y-1.5f,z,GCS*.75f)||p.y-ground(p.x,p.z)>12)continue;float q=clamp(1.3f-max_(0.f,d-5)/17,.10f,1.f)*quality;q=min_(q,1.f);draw(gProto[TUFT].mesh,-1-k*GCAP,(int)(g.n*q));}gpuState(1,0);}
   if(pass<3){Pose b=mode==1?boatPose():Pose{ISLELAND.x+1.9f,0,ISLELAND.z-1.6f,-1.15f,0};if(mode!=1&&(reach[1]&&!onIsland()))b={EASTLAND.x-2.9f,0,EASTLAND.z-1.0f,PI*.5f,0};U4(prog,"uObj",b.x,.02f+.018f*pfSin(gT*1.3f),b.z,b.yaw);draw(rBoat);U4(prog,"uObj",0,0,0,0);}}
-static void common(int p,const View&v,bool mirror){U4(p,"uCam",v.eye.x,mirror?-v.eye.y:v.eye.y,v.eye.z,mirror?1.f:0.f);U4(p,"uSun",SUN.x,SUN.y,SUN.z,1.f);U4(p,"uTime",gT,1.05f/lv.nearMap,1.3f/shFar,reflOn?1.f:0.f);UM(p,"uSM0",SM0);UM(p,"uSM1",SM1);UM(p,"uSM2",SM2);UM(p,"uSM3",SM3);gpuBind(10,sh3);gpuBind(14,tSkyMap);gpuBind(15,sh2);}
+static void common(int p,const View&v,bool mirror){U4(p,"uCam",v.eye.x,mirror?-v.eye.y:v.eye.y,v.eye.z,mirror?1.f:0.f);U4(p,"uSun",gSun.x,gSun.y,gSun.z,1.f);if(opOn)opSet(p);U4(p,"uTime",gT,1.05f/lv.nearMap,1.3f/shFar,reflOn?1.f:0.f);UM(p,"uSM0",SM0);UM(p,"uSM1",SM1);UM(p,"uSM2",SM2);UM(p,"uSM3",SM3);gpuBind(10,sh3);gpuBind(14,tSkyMap);gpuBind(15,sh2);}
 static void colour(const Pose&p,int target,int w,int h,bool refl){View v=makeView(p,refl);gpuPass(target,w,h,.7f,.75f,.8f);
   gpuUse(pSky);{V3 e=v.eye;(void)e;common(pSky,v,refl);U4(pSky,"uR",v.r.x,refl?v.r.y:v.r.y,v.r.z,tanX);U4(pSky,"uU",v.u.x,v.u.y,v.u.z,tanY);U4(pSky,"uF",v.f.x,v.f.y,v.f.z,-shiftY);if(refl){ // mirrored view: same rays with y flipped in the shader
      }gpuState(0,0);gpuBind(0,sh0);gpuBind(1,sh1);gpuDraw(mSky,0,6,iAll,0,1);}
@@ -119,8 +128,18 @@ EXPORT(appInit) int appInit(int part){if(part<6){buildPart(part);return gOverflo
   tAlb=gpuArray(TEXN,NSURF);tNrm=gpuArray(TEXN,NSURF);gpuUse(pPaint);gpuState(0,0);for(int l=0;l<NSURF;l++){gpuLayer(tAlb,l,TEXN);gpuUse(pPaint);U4(pPaint,"uP",(float)l,(float)TEXN,0,0);gpuDraw(mSky,0,6,iAll,0,1);}gpuMips(tAlb);
   for(int l=0;l<NSURF;l++){gpuLayer(tNrm,l,TEXN);gpuBind(7,tAlb);U4(pPaint,"uP",(float)l,(float)TEXN,1,0);gpuDraw(mSky,0,6,iAll,0,1);}gpuMips(tNrm);
   tSkyMap=gpuTarget(SKYW,1024,2);gpuPass(tSkyMap,SKYW,1024,0,0,0);gpuUse(pSkyGen);U4(pSkyGen,"uSun",SUN.x,SUN.y,SUN.z,1);gpuState(0,0);gpuDraw(mSky,0,6,iAll,0,1);gpuMips(tSkyMap);return 1;}
+// photographed surfaces: one picture each, three squares high (colour; slope x, slope y, roughness; height, crevice), made by `shoreline pack`
+static u8 scanBuf[TEXN*TEXN*12]; EXPORT(scanPtr) u8* scanPtr(){return scanBuf;}
+EXPORT(scanLayer) void scanLayer(int l){if(l<0||l>=NSURF)return;static u8 t[TEXN*TEXN*4];constexpr int N=TEXN*TEXN;const u8*a=scanBuf,*b=a+N*4,*c=b+N*4;
+  for(int i=0;i<N;i++){t[i*4]=a[i*4];t[i*4+1]=a[i*4+1];t[i*4+2]=a[i*4+2];t[i*4+3]=c[i*4];}gpuLayerWrite(tAlb,l,TEXN,t);for(int i=0;i<N;i++){t[i*4]=b[i*4];t[i*4+1]=b[i*4+1];t[i*4+2]=b[i*4+2];t[i*4+3]=c[i*4+1];}gpuLayerWrite(tNrm,l,TEXN,t);}
+EXPORT(scanDone) void scanDone(){gpuMips(tAlb);gpuMips(tNrm);}
+static u8 aoBuf[MAXV];
+EXPORT(worldMesh) int worldMesh(){return mWorld;}
+// the visitors arrive in their own file, one figure at a time, any time after the world is up: put the bytes at aoPtr, then call this. Returns its corners, or -1
+EXPORT(folkShow) void folkShow(int fade){folkHere=true;folkT=fade?gT:gT-9;}
+EXPORT(folkAdd) int folkAdd(int bytes){int k=bytes>0&&bytes<=(int)sizeof aoBuf?folkUnpack(aoBuf,bytes):-1;if(k<0)return -1;gBody[k/2][k&1]={gpuMesh(fV,fNV*(int)sizeof(Vtx),fI,fNI),fNI};return fNV;}
 EXPORT(aoCount) int aoCount(){return nBaked;}
-static u8 aoBuf[MAXV]; EXPORT(aoPtr) u8* aoPtr(){return aoBuf;}
+EXPORT(aoPtr) u8* aoPtr(){return aoBuf;}
 EXPORT(aoApply) int aoApply(int n,u32 h){if(n!=nBaked||h!=meshHash())return 0;for(int i=0;i<n;i++)gV[i].c[3]=aoBuf[i];return 1;}
 EXPORT(worldHash) u32 worldHash(){return meshHash();}
 EXPORT(resize) void resize(int w,int h){W_=max_(w,1);H_=max_(h,1);}
@@ -131,12 +150,12 @@ EXPORT(setCrowd) void setCrowd(int n){folkOn=n!=0;} EXPORT(crowdCount) int crowd
 EXPORT(planAt) float planAt(float x,float z){return planSd(x,z);} EXPORT(groundAt) float groundAt(float x,float z){return floorAt(x,z);}
 // the paper map is drawn from the same plan the ground is built from: r walks, g water, b height, a inside the fence
 constexpr int MPW=1260,MPH=945;static u8 mapBuf[MPW*MPH*4];
-EXPORT(mapPixels) u8* mapPixels(){for(int j=0;j<MPH;j++)for(int i=0;i<MPW;i++){float x=-580+i+.5f,z=-490+j+.5f;u8*o=mapBuf+(j*MPW+i)*4;auto sd=[](float d){return(u8)clamp(128-d*32,0,255);};o[0]=sd(pathSd(x,z));o[1]=sd(max_(min_(waterSd(x,z),lowSd(x,z)),-min_(sdGarden(x,z),sdGrotto(x,z))));o[2]=(u8)clamp(ground(x,z)*9+40,0,255);o[3]=sd(sdPoly(BOUND,x,z));}return mapBuf;}
+EXPORT(mapPixels) u8* mapPixels(){for(int j=0;j<MPH;j++)for(int i=0;i<MPW;i++){float x=-580+i+.5f,z=-490+j+.5f;u8*o=mapBuf+(j*MPW+i)*4;bool wet=(x>-110&&x<230&&z>-320&&z<150)||(z>290&&x>60&&x<240);/* as in the ground mask */ auto sd=[](float d){return(u8)clamp(128-d*32,0,255);};o[0]=sd(pathSd(x,z));o[1]=sd(max_(min_(wet?waterSd(x,z):16.f,lowSd(x,z)),-min_(sdGarden(x,z),sdGrotto(x,z))));o[2]=0;o[3]=sd(sdPoly(BOUND,x,z));}return mapBuf;}
 EXPORT(siteCount) int siteCount(){return NSITE;}
 EXPORT(siteGet) float siteGet(int i,int k){const Site&s=SITE[i];const Frame&f=gSite[i];switch(k){case 0:return f.x;case 1:return f.y;case 2:return f.z;case 3:return pfAtan2(f.s,f.c);case 4:return s.hx;case 5:return s.hz;}return 0;}
 EXPORT(key) void key(int k,int d){if(k>=0&&k<8)keys[k]=d;}
 EXPORT(stick) void stick(float x,float y){stickX=x;stickY=y;}
-EXPORT(look) void look(float dx,float dy){if(mode==2||mode==3)return;cam.yaw+=dx;cam.pitch=clamp(cam.pitch+dy,-1.25f,1.1f);if(cam.yaw>PI)cam.yaw-=2*PI;if(cam.yaw<-PI)cam.yaw+=2*PI;}
+EXPORT(look) void look(float dx,float dy){if(mode==2||mode==3||mode==5)return;cam.yaw+=dx;cam.pitch=clamp(cam.pitch+dy,-1.25f,1.1f);if(cam.yaw>PI)cam.yaw-=2*PI;if(cam.yaw<-PI)cam.yaw+=2*PI;}
 EXPORT(action) int action(int a){ // 0 return to S36, 1 begin compare, 2 end compare, 3 board/skip boat, 4 film, 5 stop film
   if(a==0){cam=S36;velX=velZ=0;mode=0;freeLens=false;rollC=0;reach[1]=false;return 1;}
   if(a==1&&mode!=2){saved=cam;boatDir=mode==1?boatDir:boatDir;saved=mode==1?S36:cam;cam=S36;velX=velZ=0;mode=2;return 1;}
@@ -146,10 +165,14 @@ EXPORT(action) int action(int a){ // 0 return to S36, 1 begin compare, 2 end com
 EXPORT(nearBoat) int nearBoat(){if(mode==1)return 3;if(mode!=0)return 0;if(len(V2{cam.x-ISLELAND.x,cam.z-ISLELAND.z})<3.2f)return 1;if(len(V2{cam.x-EASTLAND.x,cam.z-EASTLAND.z})<3.6f)return 2;return 0;}
 EXPORT(tick) void tick(float dt){dt=clamp(dt,0,.1f);gT+=dt;if(mode==0)step(dt);
   if(mode==1){float y0=boatPose().yaw;boatT+=dt/24.f;if(boatT>=1){V2 p=boatDir>0?V2{EASTLAND.x+1.3f,EASTLAND.z}:V2{ISLELAND.x-.6f,ISLELAND.z+.5f};reach[1]=boatDir>0;mode=0;cam.x=p.x;cam.z=p.z;cam.y=floorAt(p.x,p.z)+eyeH;}else{Pose b=boatPose();cam.x=b.x-.4f*pfCos(b.yaw);cam.z=b.z-.4f*pfSin(b.yaw);cam.y=1.22f+.02f*pfSin(gT*1.3f);(void)y0;}}
-  if(mode==3){filmT+=dt;cam=film(min_(filmT,20.f));}}
-EXPORT(frame) void frame(){render(cam);}
-EXPORT(setPose) void setPose(float x,float y,float z,float yaw,float pitch){farJump=true;cam={x,y<-50?floorAt(x,z)+eyeH:y,z,yaw,pitch};}
-EXPORT(setMode) void setMode(int m){mode=m;}
+  if(mode==3){filmT+=dt;cam=film(min_(filmT,20.f));}if(mode==5)opTick(dt);}
+EXPORT(frame) void frame(){if(!opOn){render(cam);return;}opTX=tanX;opTY=tanY;opLens(opT);render(cam);tanX=opTX;tanY=opTY;}
+// arriving somewhere else: whoever was hurrying a moment ago stands still here
+EXPORT(setPose) void setPose(float x,float y,float z,float yaw,float pitch){farJump=true;velX=velZ=0;cam={x,y<-50?floorAt(x,z)+eyeH:y,z,yaw,pitch};}
+// after the page has had to build the world again: `over` is where the gondola was last left; t from 0 to 1 puts you back aboard, that far across
+EXPORT(resumeBoat) void resumeBoat(int over,int dir,float t){reach[1]=over!=0;if(t>=0&&t<1){mode=1;boatDir=dir<0?-1:1;boatT=t;velX=velZ=0;}}
+EXPORT(setMode) void setMode(int m){opStop();mode=m;}
 EXPORT(setLens) void setLens(float tx,float ty,float sy,float roll){freeLens=tx>0;if(freeLens){tanX=tx;tanY=ty;shiftY=sy;}rollC=roll;}
 EXPORT(setTime) void setTime(float t){gT=t;} EXPORT(filmPose) void filmPose(float t){mode=3;filmT=t;cam=film(t);}
-EXPORT(get) float get(int k){switch(k){case 0:return cam.x;case 1:return cam.y;case 2:return cam.z;case 3:return cam.yaw;case 4:return cam.pitch;case 5:return(float)mode;case 6:return tanX;case 7:return tanY;case 8:return shiftY;case 9:return(float)drawn;case 10:return(float)tris;case 11:return walked;case 12:return(float)nV;case 13:return(float)(nI/3);case 14:return(float)nInst;case 15:return filmT;case 16:return floorAt(cam.x,cam.z);case 17:return boatT;}return 0;}
+EXPORT(get) float get(int k){switch(k){case 0:return cam.x;case 1:return cam.y;case 2:return cam.z;case 3:return cam.yaw;case 4:return cam.pitch;case 5:return(float)mode;case 6:return tanX;case 7:return tanY;case 8:return shiftY;case 9:return(float)drawn;case 10:return(float)tris;case 11:return walked;case 12:return(float)nV;case 13:return(float)(nI/3);case 14:return(float)nInst;case 15:return filmT;case 16:return floorAt(cam.x,cam.z);case 17:return boatT;case 18:return(float)boatDir;case 19:return reach[1]?1.f:0.f;}return 0;}
+#include "sound.hpp"

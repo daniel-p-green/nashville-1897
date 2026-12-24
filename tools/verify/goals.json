@@ -1,0 +1,3 @@
+{"_about":"Goals for this Mac at the High picture level, 1440 x 900 window at 2x. See docs/PERFORMANCE.md",
+ "cold_interactive_s":8.0,"warm_interactive_s":6.0,"frame_median_ms":17.0,"frame_p95_ms":18.5,"frame_worst_ms":50,"slow_frames_pct":1.0,
+ "browser_memory_mb":3500,"wasm_memory_mb":256,"bundle_raw_mb":24,"bundle_brotli_mb":16,"busy_load_per_core":0.6}
