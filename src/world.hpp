@@ -11,7 +11,7 @@ struct Inst{float x,y,z,yaw,sx,sy,sz;u8 c[4];}; static_assert(sizeof(Inst)==32);
 constexpr int MAXINST=260000; inline Inst gInst[MAXINST]; inline int nInst=0;
 inline void inst(float x,float y,float z,float yaw,float sx,float sy,float sz,Col c={255,255,255},u8 ao=255){if(nInst<MAXINST)gInst[nInst++]={x,y,z,yaw,sx,sy,sz,{c.r,c.g,c.b,ao}};else gOverflow=true;}
 // props that repeat are drawn from one prototype each
-struct Proto{Range mesh;int inst0,count;float radius,range;}; enum{BALUSTER,LAMP,LAMPTALL,TREE0,TREE1,TREE2,SHRUB,FOLIAGE,TUFT,REED,CANNA,PALM,TREEF0,TREEF1,TREEF2,AGAVE,BLOOM,CROP,LILYPAD,CONIFER,NPROTO}; inline Proto gProto[NPROTO];
+struct Proto{Range mesh;int inst0,count;float radius,range;}; enum{BALUSTER,LAMP,LAMPTALL,TREE0,TREE1,TREE2,TREE3,SHRUB,FOLIAGE,TUFT,REED,CANNA,PALM,TREEF0,TREEF1,TREEF2,TREEF3,AGAVE,CROP,LILYPAD,CONIFER,BLOOM,ROSE,DAISY,SPIRE,EDGING,VINE,WOOD,HOUSE,NPROTO}; inline Proto gProto[NPROTO];
 struct Want{int kind;Inst i;}; inline Want gWant[MAXINST]; inline int nWant=0;
 inline void want(int k,float x,float y,float z,float yaw,float s,Col c={255,255,255},float sy=-1,u8 ao=255){if(nWant<MAXINST)gWant[nWant++]={k,{x,y,z,yaw,s,sy<0?s:sy,s,{c.r,c.g,c.b,ao}}};else gOverflow=true;}
 inline void wantL(int k,float x,float y,float z,float s=1,Col c={255,255,255}){V3 p=W({x,y,z});want(k,p.x,p.y,p.z,pfAtan2(fr.s,fr.c),s,c);}
