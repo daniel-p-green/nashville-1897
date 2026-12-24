@@ -14,7 +14,7 @@ Then go to http://127.0.0.1:8197/. If the port is busy it is probably already ru
 |---|---|
 | W A S D or arrows, Shift | walk, hurry |
 | Drag | look around |
-| M | map; choose any of 20 stops |
+| M | map; choose any of 20 stops. Drag to move it, wheel, pinch or + and - to zoom, 0 to fit; Drawing or Plan |
 | P | picture quality: Low, Standard, High or Film, with what it is running on |
 | E | read about the nearest place |
 | V | sound on or off; it starts with your first click, and the browser remembers the choice |
@@ -31,7 +31,7 @@ Needs Homebrew `llvm`, `lld` and `sdl3`, and Node. The build downloads nothing.
 |---|---|
 | `make` | builds the native program, the baked light (about 40 s) and the browser module |
 | `make test` | movement and whole-site tests |
-| `node tests/browser.mjs CHROMIUM OUTDIR walk` | the real page in a Chromium you already have; also `compare`, `shapes`, `picture`, `speed`. Set `PORT` to test another copy's server |
+| `node tests/browser.mjs CHROMIUM OUTDIR walk` | the real page in a Chromium you already have; also `compare`, `map`, `shapes`, `picture`, `speed`. Set `PORT` to test another copy's server |
 | `node tools/soundcheck.mjs`; `node tools/soundwalk.mjs CHROMIUM [OUTDIR]` or `... CHROMIUM --route route.csv OUT.wav` | writes each sound, a 38 s walk, or the sound of a recorded walk as WAV files, with their levels |
 | `node tools/mapcheck.mjs` | site plan against the second map and printed dimensions |
 | `tools/pairs.sh OUTDIR` | the three photographs beside the same views |
@@ -84,4 +84,4 @@ Read the ledger, then `make test`. The next jobs, in order: fuller crowds and mo
 
 Work happens on a branch and reaches `main` through a pull request. Before opening one, run `make test`, and the browser checks if the page or the drawing changed. A pull request says what changed, what was checked, what is documented and what is guessed, and shows a still when the picture changed.
 
-The repository holds code, notes, rendered stills and the packed CC0 surfaces. Research scans and 1897 photographs stay on the computer that has them; with the `Research` folder beside this one, `tools/refs.sh` makes the copies the page uses. Without them everything runs except the photographs and comparisons.
+The repository holds code, notes, rendered stills, the drawn map (`web/drawing.webp`, 1.19 MB, made for this project and fetched only when the map is opened) and the packed CC0 surfaces. Research scans and 1897 photographs stay on the computer that has them; with the `Research` folder beside this one, `tools/refs.sh` makes the copies the page uses. Without them everything runs except the photographs and comparisons.
