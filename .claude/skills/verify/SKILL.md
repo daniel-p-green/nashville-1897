@@ -15,6 +15,7 @@ tools/verify/verify.sh page       # real browser: W A S D, map, stops, compariso
 tools/verify/verify.sh speed      # opening, frame times, memory, download, against tools/verify/goals.json
 tools/verify/verify.sh film       # 30 seconds at 1920 x 1080 on one recorded walk, before and after
 tools/verify/verify.sh report     # writes evidence/verify/RUN/report.md
+tools/verify/verify.sh selftest   # after changing anything in tools/verify: proves the report cannot pass on crashed, missing or stale checks
 ```
 
 "Before" is the newest checkpoint; choose another with `--before checkpoints/NAME`. For a small change use `pictures --only s36,parthenon`.
@@ -26,6 +27,8 @@ tools/verify/verify.sh report     # writes evidence/verify/RUN/report.md
 3. Run `page`, then `speed`. Run them one at a time. If the computer is busy the speed report says "provisional": repeat it when it is quiet, and never quote it as a pass or a fail.
 4. At a milestone, run `film`, and watch it.
 5. Write `_summary` into `judgement.json` with `issue` (the biggest thing still wrong) and `decision` (what Daniel must choose, or "None"). Run `report`.
+
+A check counts only if it ran to its end on the build that is here now. After any change to `src/`, `web/` or the checking scripts, run the checks again: the report will say NOT FINISHED until you do. That is the report working, not a fault in it.
 
 ## Rules for judging
 
@@ -40,7 +43,7 @@ tools/verify/verify.sh report     # writes evidence/verify/RUN/report.md
 
 ## Manners
 
-One browser and one bake at a time; the scripts queue. Every script closes its own browser, and `speed` stops itself after 110 seconds or at 12 GB. If you write a new one, do the same.
+One browser and one bake at a time; the scripts queue. Every script closes its own browser, and `speed` stops itself after 170 seconds or at 12 GB. If you write a new one, do the same.
 
 ## A native picture does not prove the page opens
 

@@ -73,7 +73,7 @@ The visitors' bodies start from the base mesh and shape files of [MakeHuman](htt
 - `evidence/ledger.md` what is documented and what is guessed.
 - `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` the first full fairground; `10-close-up` sculpture, sound, grown trees, bounced light and the opening from 2026, and the version checks compare with; `11-people-and-streets` this version, with visitors shaped from real body forms, Vanity Fair rebuilt from the guides and newspapers, and the western buildings corrected from S39 and S29.
 - `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/PERFORMANCE.md` what good looks like and the speed goals.
-- `tools/verify/` the one way to check a version: `verify.sh pictures`, `page`, `speed`, `film`, `report`. Results are in `evidence/verify/`.
+- `tools/verify/` the one way to check a version: `verify.sh pictures`, `page`, `speed`, `film`, `report`, `selftest`. Results are in `evidence/verify/`.
 - `logs/timeline.txt` setup and working times.
 
 ## Picking it up again
