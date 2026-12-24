@@ -52,7 +52,7 @@ inline float groundRaw(float x,float z){
   float pt=sdBox(x,z,43,23.5f); h=mix(h,2.6f,smooth(34,14,pt)*smooth(3,14,l)); h=mix(h,5.25f,smooth(6.5f,.3f,pt));
   h+=1.4f*smooth(-20,-120,x)*smooth(0,20,l);
   // the lawn climbs from the foot of the temple stair toward the lake walk, so Pallas Athena stands near the level of the terrace (T p.14, solved camera: 4.6 m under her base, about 3.7 m at the benches by the stair; how far it runs north and south is INFER)
-  h+=2.85f*smooth(45,79,x)*smooth(50,20,abs_(z-4))*smooth(2,27,l);
+  if(x<158)h+=2.85f*smooth(45,79,x)*smooth(50,20,abs_(z-4))*smooth(2,27,l);
   // a level pad under the pyramid
   float c=pfCos(MTH),s=pfSin(MTH),a=(x-MX)*c+(z-MZ)*s,b=-(x-MX)*s+(z-MZ)*c; h=mix(h,EG,smooth(9,3,sdBox(a,b,21,21))*smooth(2,7,l));
   // east side rises gently toward the avenue and the Negro Building

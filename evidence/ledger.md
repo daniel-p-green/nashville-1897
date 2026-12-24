@@ -108,7 +108,7 @@ T is the museum tour in Books, PDF page 14. E and W are the period notices liste
 |---|---|---|
 | Athena: raised right arm, left forearm held out, helmet pushed back, mantle rolled across the waist, plain square pedestal with dentils and spreading foot. The type is the Pallas of Velletri | T, first and fourth pictures | The back, the face, what the left hand held, every single fold |
 | Athena's height, 40 to 41 feet with the pedestal, and that Enid Yandell made it | E, W. Another notice gives the figure alone as 25 feet. Measured through the solved camera of T's first picture (`athena-camera.md`) she is 7.16 m, or 23.5 feet, on about 5 m of pedestal, and that is what is built | How the total divides |
-| The lawn under her stands about 2.85 m above the walk in front | The same camera: with the ground lower she sinks out of the photograph | How far the rise runs north and south |
+| The lawn under her stands about 2.85 m above the walk in front | The same camera: with the ground lower she sinks out of the photograph. T's fourth picture agrees: worked back from the sizes of the temple, the statue and the bandstand, it was taken some 9.7 m up at the lake's edge near the Rialto, and puts the lawn at the statue and at the bandstand near 4.5 m | How far the rise runs north and south, and the slope down to the lake |
 | Athena faces east | E: toward the State House | The exact angle |
 | Helmeted figure with a raised arm over the main entrance | R46 | That it was the same model |
 | East stair: two flights, a landing, side blocks with a lion each, a third lion on a block in the lower flight, a pier at the north | T, first picture | The pier at the south, the lions' faces and legs, and all sizes, read against the columns |

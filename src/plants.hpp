@@ -217,7 +217,9 @@ inline float sightSd(float x,float z){float d=1e9f;for(auto&s:SIGHT){V2 a=M(s[0]
 // S29 looks from the lake to the pyramid over open water and low bushes: no tall tree stands in the nearer 150 m of that view
 inline bool s29Open(float x,float z){V2 q=to29(x,z);return q.x>-4&&q.x<150&&abs_(q.z)<q.x*.43f+5;}
 // T p.14 looks from (110,13) at the temple's east front and Pallas Athena, and shows neither a lamp nor a tree on the lawn between
-inline bool athenaView(float x,float z){float t=(110-x)/74;return x>56&&x<112&&abs_(z-mix(12.8f,0,t))<18*t+2.5f;}
+// and its fourth picture, taken from about (147,-6), looks up the open walk between the bandstand and the statue
+inline bool bandView(float x,float z){float u=147-x,v=z+6;return u>4&&u<78&&v>.02f*u&&v<.64f*u;}
+inline bool athenaView(float x,float z){if(bandView(x,z))return true;float t=(110-x)/74;return x>56&&x<112&&abs_(z-mix(12.8f,0,t))<18*t+2.5f;}
 // S39 looks down on the lawn between Education and Commerce: a few trees, mostly at the edges, some saplings and one round bed. Nothing random grows there
 constexpr V2 LAWN39[]={M(425,411),M(556,412),M(566,446),M(553,484),M(560,548),M(524,560),M(503,560),M(503,486),M(425,482)};
 inline bool lawn39(float x,float z){return x<-70&&x>-203&&z<-8&&z>-150&&sdPoly(LAWN39,x,z)<0;}
@@ -233,7 +235,7 @@ inline void furnish(){Rng r{4711};static Spot lamps[900],trees[2200],seats[400];
   // trees along the avenues and scattered through the lawns (S37, S39, R45 show both; exact spots INFER)
   for(int i=0;i<90000&&nt<1500;i++){float x=r.r(bx0,bx1),z=r.r(bz0,bz1);float p=planSd(x,z);if(p<2.0f||lawn39(x,z)||open42(x,z)||sightSd(x,z)<2.f)continue;bool row=p<4.6f;float dens=vnoise(x*.013f+3,z*.013f+8);if(!row&&dens<.44f)continue;if(!clear(trees,nt,x,z,row?9.f:8.f)||!inBounds(x,z,3)||builtSd(x,z)<4.8f||waterSd(x,z)<4||lowSd(x,z)<4||s36Cone(x,z)||mainBed(x,z)<2.2f||!clear(lamps,nl,x,z,2.6f))continue;
     if(sdBox(x-430,z+240,150,65)<0||len(V2{(x-287.6f)/62,(z-146.5f)/40})<1||sdBox(x+20,z-0,95,75)<0)continue; // drill field, athletic oval, the Parthenon's open lawns
-    trees[nt++]={x,z};float s=r.r(.62f,1.22f);int kd=species(x,z,r.f());float ya=r.r(0,6.28f),tk=r.r(.80f,1.f);if(x>70&&x<112&&z>-42&&z<44)continue;if(s29Open(x,z))want(SHRUB,x,ground(x,z)-.1f,z,ya,s*2.f,leafTint(x,z,tk));else want(TREE0+kd,x,ground(x,z)-.1f,z,ya,s,leafTint(x,z,tk));if(nObs<4400)gObs[nObs++]={x,z,1,0,.24f,.24f};}
+    trees[nt++]={x,z};float s=r.r(.62f,1.22f);int kd=species(x,z,r.f());float ya=r.r(0,6.28f),tk=r.r(.80f,1.f);if((x>70&&x<112&&z>-42&&z<44)||bandView(x,z))continue;if(s29Open(x,z))want(SHRUB,x,ground(x,z)-.1f,z,ya,s*2.f,leafTint(x,z,tk));else want(TREE0+kd,x,ground(x,z)-.1f,z,ya,s,leafTint(x,z,tk));if(nObs<4400)gObs[nObs++]={x,z,1,0,.24f,.24f};}
   for(int i=0;i<520;i++){float a=2*PI*i/520,R=r.r(1.03f,1.5f);float x=50+650*R*pfCos(a),z=-40+470*R*pfSin(a);if(inBounds(x,z,-8))continue;want(TREE0+species(x,z,hash2(i,3)),x,ground(clamp(x,-580,690),clamp(z,-490,455))-.2f,z,r.r(0,6),r.r(.9f,1.7f),leafTint(x,z,r.r(.76f,.98f)));}
   for(auto&t:T39){float g=ground(t.x,t.z);u32 k=(u32)(&t-T39);int kd=species(t.x,t.z,hash2(k,5));float s=t.w/(2*KIND[kd].hw);want(TREE0+kd,t.x,g-.1f,t.z,k*1.7f,s,leafTint(t.x,t.z,.92f),t.h/KIND[kd].H);trees[nt++]={t.x,t.z};if(nObs<4400)gObs[nObs++]={t.x,t.z,1,0,.24f,.24f};}
   for(V2 c:{V2{-91.1f,-92.8f},V2{-96.5f,-125.1f}}){want(LAMPTALL,c.x,ground(c.x,c.z),c.z,0,1);lamps[nl++]={c.x,c.z};if(nObs<4400)gObs[nObs++]={c.x,c.z,1,0,.12f,.12f};}

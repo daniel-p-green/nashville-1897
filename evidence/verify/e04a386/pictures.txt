@@ -1,0 +1,12 @@
+before: checkpoints/12-crowds-and-lake
+[after] world 054259c0  vertices 2766232  level 2  baked light yes
+still captures/verify/e04a386/athena.after.png  ground 4.79  walkable 1
+still captures/verify/e04a386/hall.after.png  ground 6.89  walkable 1
+still captures/verify/e04a386/bandstand.after.png  ground 1.46  walkable 1
+still captures/verify/e04a386/close-porch.after.png  ground 2.90  walkable 1
+
+[before] world e2593a90  vertices 2460071  level 2  baked light yes
+still captures/verify/e04a386/athena.before.png  ground 1.94  walkable 1
+still captures/verify/e04a386/hall.before.png  ground 5.24  walkable 0
+still captures/verify/e04a386/bandstand.before.png  ground 1.35  walkable 1
+still captures/verify/e04a386/close-porch.before.png  ground 2.58  walkable 1

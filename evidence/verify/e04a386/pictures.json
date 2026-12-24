@@ -1,0 +1,9 @@
+{
+ "build": "a01525f3527f3dfb",
+ "views": [
+  "athena",
+  "bandstand",
+  "close-porch",
+  "hall"
+ ]
+}
