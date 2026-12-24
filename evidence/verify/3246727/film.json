@@ -1,0 +1,38 @@
+{
+ "walk-before": {
+  "file": "captures/verify/3246727/walk-before.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "seconds": 30.0,
+  "sound": false,
+  "mb": 151.0,
+  "upscaled": false,
+  "level": "High",
+  "pass": true
+ },
+ "walk-after": {
+  "file": "captures/verify/3246727/walk-after.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "seconds": 30.0,
+  "sound": false,
+  "mb": 150.9,
+  "upscaled": false,
+  "level": "High",
+  "pass": true
+ },
+ "walk-side-by-side": {
+  "file": "captures/verify/3246727/walk-side-by-side.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": "30/1",
+  "seconds": 30.0,
+  "sound": true,
+  "mb": 113.8,
+  "upscaled": false,
+  "level": "High",
+  "pass": true
+ }
+}

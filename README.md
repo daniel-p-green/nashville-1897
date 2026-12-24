@@ -54,7 +54,7 @@ Memory is the page's own count of what it asked for, because browsers do not rep
 
 `./out/shoreline profile 2880 1800 72.6 25.6 0.35` prints the milliseconds spent in each drawing pass from a map position and heading.
 
-After any change to the shapes, run `./out/shoreline bake web/ao.bin` (about 40 seconds). It works out, for each corner of every building, how much sky it sees and how much light the sunlit gravel, grass and walls around it throw back, with their colour, over two bounces. The sun does not move, so none of this costs time while walking. Trees and visitors are not part of the bake. The baked light carries the world's fingerprint and is ignored if it no longer matches.
+After any change to the shapes, run `./out/shoreline bake web/ao.z` (about 40 seconds). It works out, for each corner of every building, how much sky it sees and how much light the sunlit gravel, grass and walls around it throw back, with their colour, over two bounces. The sun does not move, so none of this costs time while walking. Trees and visitors are not part of the bake. The baked light carries the world's fingerprint and is ignored if it no longer matches.
 
 ## Surfaces
 
@@ -71,14 +71,14 @@ The visitors' bodies start from the base mesh and shape files of [MakeHuman](htt
 - `src/` the world and renderer. `plan.hpp` is the traced plan, `fair.hpp` and `quarter.hpp` the buildings, `plants.hpp` the planting, `shaders.hpp` the materials and light.
 - `web/` the page. `places.js` holds the stops and their text. `local-reference/` holds photograph copies and is for this computer only.
 - `evidence/ledger.md` what is documented and what is guessed.
-- `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` the first full fairground; `09-photographed-surfaces` the version every check is compared with; `10-close-up` this version, with sculpture, sound, grown trees, bounced light and the opening from 2026.
+- `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` the first full fairground; `10-close-up` sculpture, sound, grown trees, bounced light and the opening from 2026, and the version checks compare with; `11-people-and-streets` this version, with visitors shaped from real body forms, Vanity Fair rebuilt from the guides and newspapers, and the western buildings corrected from S39 and S29.
 - `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/PERFORMANCE.md` what good looks like and the speed goals.
 - `tools/verify/` the one way to check a version: `verify.sh pictures`, `page`, `speed`, `film`, `report`. Results are in `evidence/verify/`.
 - `logs/timeline.txt` setup and working times.
 
 ## Picking it up again
 
-Read the ledger, then `make test`. The next jobs, in order: people from real body shapes; the 40 plan-only buildings, starting with Vanity Fair, where M01 also shows a long narrow strip with crossings that nobody has explained; the Knights of Pythias conflict in S29; interiors.
+Read the ledger, then `make test`. The next jobs, in order: fuller crowds and more varied faces; the remaining plan-only buildings; the Knights of Pythias conflict in S29; interiors.
 
 ## How changes land
 

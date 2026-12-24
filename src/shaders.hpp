@@ -177,14 +177,15 @@ void main(){
 )" OPEN_GONE OPEN_TODAY R"(
  float px=max(length(dX),length(dY));
  // round shapes: patterns are laid from a direction held in 15 degree steps, or a normal that turns with every pixel would spin them into rings
- vec3 Gs=G; { vec3 fw=fwidth(G); if(fw.x+fw.y+fw.z>4e-6){ float st=.2617994,az=floor(atan(G.z,G.x)/st+.5)*st,el=floor(asin(clamp(G.y,-1.,1.))/st+.5)*st; Gs=vec3(cos(el)*cos(az),sin(el),cos(el)*sin(az)); } }
+ vec3 Gs=G; bool rnd_=false; { vec3 fw=fwidth(G); if(fw.x+fw.y+fw.z>4e-6){ rnd_=true; float st=.2617994,az=floor(atan(G.z,G.x)/st+.5)*st,el=floor(asin(clamp(G.y,-1.,1.))/st+.5)*st; Gs=vec3(cos(el)*cos(az),sin(el),cos(el)*sin(az)); } }
  vec3 Tw=abs(Gs.y)>.985?vec3(1,0,0):normalize(vec3(-Gs.z,0.,Gs.x)); vec3 Bw=cross(Gs,Tw); if(Bw.y<0.)Bw=-Bw; vec2 fl=vec2(dot(vW,Tw),dot(vW,Bw));
- vec2 wall=abs(G.x)>abs(G.z)?vec2(vW.z,vW.y):vec2(vW.x,vW.y); if(abs(G.y)>.8)wall=vW.xz;
+ vec2 wall=abs(G.x)>abs(G.z)?vec2(vW.z,vW.y):vec2(vW.x,vW.y); if(abs(G.y)>.8&&!(rnd_&&(vM==0||vM==12)))wall=vW.xz;
  if(vM==0||vM==12){ // cast staff
    float band=vM==12?mix(.62,1.18,smoothstep(-.3,.4,sin(atan(vN.z,vN.x)*8.))):1.; triS(0.,vW,.42,.55); vec3 t1=tC; float r1=tN.z,c1=tN.w; float m=fbm(wall*.42+3.),m2=fbm(wall*vec2(2.3,.36)+9.); c*=t1*band*.70; cav=c1; rough=r1;
    c*=mix(.80,1.10,m)*mix(.90,1.05,m2); c=mix(c,c*vec3(.90,.82,.68),smoothstep(.50,.86,m2)*.34);
-   if(abs(G.y)<.6){ float run=vn(vec2(wall.x*3.1,wall.y*.22+3.))*.6+vn(vec2(wall.x*11.,wall.y*.40))*.4; c*=1.-vec3(.12,.145,.18)*smoothstep(.52,.86,run)*(1.-.5*smoothstep(.02,.2,px)); }
-   else if(G.y>.6)c*=mix(vec3(.62,.60,.54),vec3(.94),smoothstep(.25,.7,m)); 
+   // sides carry rain streaks and tops carry dirt; the two blend, or sculpture is cut into hard patches where it turns
+   float sd=1.-smoothstep(.52,.80,abs(G.y)),tp=smoothstep(.52,.88,G.y); if(sd>0.){ float run=vn(vec2(wall.x*3.1,wall.y*.22+3.))*.6+vn(vec2(wall.x*11.,wall.y*.40))*.4; c*=1.-vec3(.12,.145,.18)*smoothstep(.52,.86,run)*(1.-.5*smoothstep(.02,.2,px))*sd; }
+   if(tp>0.){ float mt=m; if(rnd_)mt=fbm(vW.xz*.42+3.); c*=mix(vec3(1.),mix(vec3(.62,.60,.54),vec3(.94),smoothstep(.25,.7,mt)),tp); }
    c*=mix(vec3(.84,.80,.73),vec3(1.),smoothstep(.10,.60,ao)); }
  else if(vM==1||vM==15){ float H=vM==1?.293:.135; float b=vW.y/H,bi=floor(b),bf=fract(b); float along=fl.x; float seg=floor(along/4.3+h21(vec2(bi,3.))*7.); float t=h21(vec2(bi,seg)); vec2 q=vec2(along+t*13.,vW.y+t*7.); flatS(4.,q,.62,Tw,vec3(0,1,0),.35); float k=smoothstep(H*.5,H*.06,px); c*=tC*.92*mix(1.,mix(.80,1.10,t),.35+.65*k); cav=tN.w; rough=tN.z; 
    float lap=vM==15?smoothstep(.0,.16,bf):smoothstep(.0,.07,bf)*smoothstep(1.,.965,bf); c*=mix(.93,mix(.34,1.,lap),k); hgt=(vM==15?bf*.014:lap*.010)*k; float jt=smoothstep(.006,.0,abs(fract(along/4.3+h21(vec2(bi,3.))*7.)-.5)-.494); c*=1.-.45*jt*k; 

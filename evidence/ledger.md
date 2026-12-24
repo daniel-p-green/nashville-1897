@@ -4,9 +4,9 @@ What each part of the fairground rests on, and how sure it is. Files named here 
 
 Three grades are used in the page, on the map and in the code:
 
-- **Photographs (16 buildings):** massing and main features follow at least one 1897 photograph; position follows the engineer's plan. Sides no photograph shows are guessed to match.
-- **Descriptions (11):** the plan gives the position, 1897 text gives the character, and the look is ours.
-- **Plan only (40):** the footprint and name are real. The building on it is a plausible stand-in.
+- **Photographs (18 buildings):** massing and main features follow at least one 1897 photograph; position follows the engineer's plan. Sides no photograph shows are guessed to match.
+- **Descriptions (13):** the plan gives the position, 1897 text gives the character, and the look is ours.
+- **Plan only (36):** the footprint and name are real. The building on it is a plausible stand-in.
 
 ## Position and scale
 
@@ -25,15 +25,38 @@ M02 centres were read by eye, to about 3 m. Heights of ground away from the lake
 |---|---|---|---|
 | S36, Memphis and the Parthenon from the garden island | solved | 4.1 px rms on a 2440 x 2590 px frame | High. The Commerce dome and flagstaff were left out of the fit and landed within 0.16 and 0.09 degrees |
 | S39, bird's-eye | solved from the Parthenon alone | 3.6 px rms | High. The pyramid, 280 m away, lands 1.4 to 3.5 m off |
-| S29, Lily Lake | held to the bank shown on M01 | 6.2 px rms on the pyramid | **Conflict.** The best free fit stands somewhere M01 does not allow. Held to the bank, the Knights of Pythias dome is 124 px out. Either that pavilion moved or M01 draws it wrongly. The reeds and planting are not matched |
+| S29, Lily Lake | held to the bank shown on M01 | 6.2 px rms on the pyramid | **Conflict.** The best free fit stands somewhere M01 does not allow. Held to the bank, the Knights of Pythias dome is 124 px out. S39 now confirms M01's place for that pavilion (see below), so the fault lies in this camera, not in the pavilion |
 
 S39 was very probably taken from the Giant See-saw: the solved camera is 50 m up and 31 m from the see-saw's place on the plan. That is our inference; no caption says so.
 
 ## What photographs changed
 
-- **Commerce, north end.** S39 shows an open porch where a fourth tower had been assumed. Measured through the solved camera, its front falls at z -81.4 m; M01 alone had put it at -82. Tower height, pale dome and column spacing come from the same photograph. The wording on its pediment cannot be read and is left blank. The two southern towers repeat the measured one.
+- **Commerce, north end.** S39 shows an open porch where a fourth tower had been assumed. Measured through the solved camera, its front falls at z -81.4 m; M01 alone had put it at -82. Tower height, pale dome and column spacing come from the same photograph. The wording on its pediment cannot be read and is left blank. The two southern towers repeat the measured one (`INFER`).
+- **Whose tower is at the right of S39.** Commerce's north-east tower, not the Auditorium's. Its three upright edges stand at bearings 27.43, 29.35 and 32.88 degrees; read as a square block set parallel to the plan, both visible sides give the same width, 0.084 of its distance. With its east face on the Commerce wall that M01 prints, the side is 8.49 m and the north face falls at z -78.5 m, against -79.3 on M01. The Auditorium bears about 44 degrees, outside the frame, whose right edge is at about 37. S16 shows the same tower on Commerce.
 - **Main entrance.** Two rows of seven square piers, from R46. The admission booths are inferred.
 - **Illinois.** The turf bank with its name in white letters is from S15.
+
+## The west side: Education, Commerce's tower, Knights of Pythias and the grotto rock
+
+Code: `src/west.hpp`; roads in `src/site.hpp`; planting in `src/plants.hpp`.
+
+| Feature | Documented | `INFER` |
+|---|---|---|
+| Education: paired arched windows, five-bay columned entrance, cornice, parapet with raised blocks, figures at two corners, long low lantern storey | S39, west and south sides | The north and east sides, which repeat the others; column order in detail; doors; what the figures are |
+| Education: size | M01's block, 157 ft a side. S39 agrees at the printed centre. The booklet's 144 ft (E, written before it was built) would need the building 15 m further west | Ground 1.5 m higher there, to fit S39 |
+| Commerce tower: one large arch a face, paired pilasters, four pediments, low pale dome | S39, S16 | The infill of the arches, pale in S39, is built as pale boards. The dome's ribs and peeling paint are not modelled |
+| Commerce, north-west corner | S39 shows no tower. W128's plan prints a corner room there | Built without a tower |
+| Knights of Pythias: columned and pedimented porch, wing with tall windows, star on the wall, pale ribbed dome with a lantern | S29; S39, distant | East and south sides, all sizes, colour of the dome |
+| Grotto rock: tall two-stage round tower with battlements and flag, awning-roofed deck, pavilion, rustic arch | S29, plate 42 (R42), R45 | Heights: rock 9 m, tower top 18.5 m, flag 25 m, each give or take 2 m because the three pictures differ (S29 about 20 m to the top, R42 17 to 21, R45 14 to 20). Rocks, planting, the grotto mouth. S29's arch reads "Blue Grotto"; ours is blank |
+| Roads and round bed west of Education | S39, traced through its camera. The photograph and M01 differ by up to 9 m here; the photograph is followed | Everything outside the frame; the flowers |
+| Trees on that lawn: fifteen, by place and height; two poles; a small hip-roofed shelter | S39 | Kinds of tree |
+| Restaurant moved about 6 m north, and the Gas exhibit about 4 m | S39 shows open road and lawn where they stood; M01's blocks agree with the new places | |
+| Reeds, three great leaves and bushes at the foot of S29 | S29 | Species, exact places, and everything behind the camera |
+
+### Open questions for the owner
+
+- **S29's camera.** S39's bearing to the Knights of Pythias dome passes within 0.02 m of M01's place for it, so the pavilion stays where the plan has it and is still about 124 px out in S29. A camera fitted to the pyramid and the castle together stands near M01 (636.6, 371), 11.5 m up, and puts the dome within 3 px without having been told of it. It would need a lens of about 41% of the focal length of the other two cameras, and would leave the great leaves in the foreground some 9 m up in the air. Neither camera is satisfactory, and nothing has been moved to suit either.
+- **Plate 42.** The building behind at the left is Machinery Hall (two square towers and a pedimented porch, as in S23), not Agriculture; the one at the right, with two domed towers, is the Negro Building. With the castle on its plan rock they line up from about M01 (567, 413), looking over the south end of Lily Lake, to within 36 px. The largest misfit is Machinery Hall's towers: ours stand 31 m apart, the plate suggests 22 to 24 m.
 
 ## From words, not pictures
 
@@ -47,7 +70,7 @@ S39 was very probably taken from the Giant See-saw: the solved camera is 50 m up
 
 ## Invented or assumed
 
-Tree, bench, lamp and flower-bed positions; young evergreens beyond the few seen by the Parthenon; ticket stands, banners, barrels and pennants along Vanity Fair; paint colours except where a text names one; time of day outside S36; all interiors (doors are closed, except the Parthenon’s east doors, which open on a bare hall). These are marked `INFER` in the source where they are placed.
+Tree, bench, lamp and flower-bed positions; young evergreens beyond the few seen by the Parthenon; ticket stands, banners, barrels and pennants along Vanity Fair (see its own table); paint colours except where a text names one; time of day outside S36; all interiors (doors are closed, except the Parthenon’s east doors, which open on a bare hall). These are marked `INFER` in the source where they are placed.
 
 ## Parthenon sculpture, doors and benches
 
@@ -85,7 +108,38 @@ T is the museum tour in Books, PDF page 14. E and W are the period notices liste
 | Open lawn between Athena and the temple | T, first and fourth pictures | Which small evergreens stand there |
 | Bandstand: white, eight-sided, dome with an onion cupola, pointed arches in fretwork, spindle rail | T, fourth picture | The ceiling, the floor and the side away from the camera |
 
-Open question: M01 draws a long narrow strip along Broadway in Vanity Fair, crossed by solid black blocks that look like bridges. It may have been a channel or a ditch. The world shows only a strip of grass there.
+### Vanity Fair
+
+E is the illustrated booklet; its page 40 carries three photographs of the street that earlier work had missed. G is the Official Guide: page 86 is a named plan, pages 87 to 95 describe the shows and list prices. W is the Wayne handbook. Modelled in `src/vanity.hpp`.
+
+| Building | Documented | Inferred |
+|---|---|---|
+| Cyclorama | E p.40, right: pale drum, deep eaves, very large dark capitals round it below the eaves, a castle-like gate with round towers, crenellated heads over a dark line, a pointed doorway, a flag. G p.86 and M01: place. G p.95: 50 cents | Colours; the exact order and size of the gate's parts; the smaller "Battle of Gettysburg" lettering; the roof and lantern |
+| Giant See-saw | S38 and G p.90: four latticed legs, engine house at the head, long truss at about 45 degrees, dark roofed cars, wide two-tier roof on white posts, rail fence | Height of the tower, bracing pattern, wheel, sign wording on the board |
+| Chutes | E p.40, centre, and G p.93: two wide lanes, dark side boards, boats, trestle, roofed platform with flags, strings of flags, roofed stands by a kerbed basin | Slope, sizes, number of posts, the ticket house and its sign |
+| Spain's Palace, or Mirror Maze | S38 shows one round tower painted in blocks with a crenellated head. M01 and G p.86 draw four | The walls between the towers, the arches, both signs |
+| Streets of Cairo | E p.40, left, is very probably this street: fronts of uneven height, stepped skyline, dark lattice bays with toothed trim, small pointed windows, a round medallion, striped awning, pennants across the street. G p.90: gateway with music on top, bazaars, a slender mosque with a small porch | That the photograph shows this street; the order, width and colour of each house; the gateway's shape |
+| Animal Show | Name and place, M01 and G p.86; "Animal Arena", 25 cents, G p.95. E p.40, right, shows a white building with long dark canopies and a corner belvedere under a dark dome on this side of the street | That the building in the photograph is this one. Sign wording |
+| Gorman & Boone, or Ostrich Farm | Name on M01; Ostrich Farm on G p.86; 15 cents. E p.40, right, shows steep dark pyramid roofs on this side | That those roofs belong here; the gate, the canvas, the painted boards |
+| Night and Morning | G p.91: like an old Moslem tomb, white with black trimming, its name over the door | Proportions, dome, windows. Which way it faced: the door is put on the open side |
+| Moorish Palace | G p.92: large, with domes and minarets; Eden Musee and Chamber of Horrors inside. M01: corner towers | Arcades, windows, colours |
+| Gold Mine | G pp.89-90: mountain front, grotto entrance, bucket tramway, the snowy Mountain of the Holy Cross, "Everybody takes it in" | The shape of the mountain, the timbering, the sign |
+| Chinese Village | G p.86: buildings round a court. G p.94 and W: theatre, tea house, temple, bazaar | All roofs, railings, colours and the gate |
+| Edison's Mirage | G p.86: long hall with an eight-sided end. G p.87: pretty white building, fountain in the court. Earlier work had called this plot a nursery | All detail; the fountain stands in front |
+| Alhambra | Name on M01; a cafe with a free stage in G | Everything seen |
+| Wildcat distillery | G p.94: rough logs and old-fashioned boards; S38 has log buildings with shingle roofs near it | Layout, still, sign |
+| Phantom Swing, Ocean Wave, Gladish Wheel, Shooting Gallery, Big Tree, Cuban Village, Lion Roof Garden, beer garden | Name and place, M01 or G p.86; some prices, G p.95 | Everything seen |
+| Old Plantation, Lincoln and Davis cabins | Name and place, M01 and G p.86 | The log cabins, fence and plain name board |
+
+Pay stands, talkers' platforms, painted cloths, folding boards, crates, ladders and pennant poles are period-typical and `INFER` in every place and colour. Their wording uses names, prices and phrases from G and M01, sometimes shortened or joined. "Beer garden" is this project's own older name for its plot, found in neither, so that sign is `INFER`. All letterforms are drawn in code in three 1890s manners; only the black capitals on the Cyclorama follow a photograph.
+
+**Left out on purpose.** The Guide describes the Old Plantation, the Chinese Village and the Cairo street in racist terms, and advertises a "beauty show" and a men-only show. None of that wording or imagery is used. No building sign found in the sources is itself offensive.
+
+**The strip along Broadway.** M01 draws a long narrow strip crossed by solid black blocks. G p.86 hatches the same crossings like stairs and lines them up with entrances, and E p.40, right, shows a turf bank with white-railed steps. The likeliest reading is a grass bank between Broadway and an upper walk, crossed by short flights of steps, not a channel. The world now has five low railed flights there. The bank itself is lower than in the photograph, because the ground there has not been reshaped.
+
+**Not built:** Old Vienna, the Schlitz pavilion and the sod house, all named on G p.86 or M01, have no plot in the world yet.
+
+On 23 December 2026 the Cyclorama and the Chutes were raised to "photographs" on the strength of E p.40, and Edison's Mirage and two Streets of Cairo plots to "descriptions" from G. The counts at the top and the grades on the page include this.
 
 ## Photographed surfaces
 
@@ -133,3 +187,7 @@ Everything heard is made by the program (`src/sound.hpp`, `src/march.hpp`). Ther
 ## Handling the history
 
 The Negro Building keeps its official name, with a note that the exposition placed Black exhibitors apart a year after *Plessy v. Ferguson*, and names what they showed. The 1897 guide describes the Old Plantation and the Chinese Village in racist terms; that language is not repeated and the attractions are not played for charm. S16, S36, S29 and the other photographs are Library of Congress items; M03 is an 1896 proposal, not a record of what was built, and was not used for positions.
+
+### The Shepherd Boy and Mermaid
+
+S30 shows one white group at the edge of Lily Lake: a boy leaning over a rock towards a mermaid in the water, below a bank with reeds, a lamp and a building with arched windows in pairs. The world has a crude single figure on rocks as a stand-in; its position is `INFER`. A second stand-in, which stood in the foreground of S29, was removed on 23 December 2026 because neither photograph supports it.
