@@ -41,3 +41,7 @@ tools/verify/verify.sh report     # writes evidence/verify/RUN/report.md
 ## Manners
 
 One browser and one bake at a time; the scripts queue. Every script closes its own browser, and `speed` stops itself after 110 seconds or at 12 GB. If you write a new one, do the same.
+
+## A native picture does not prove the page opens
+
+The browser refuses some shader code that desktop graphics accept (for example `?:` between structures). On 23 December 2026 the grown trees looked right in every native picture while the page could not open at all. After any change to a shader, run `verify.sh page --parts walk` before calling it done or handing it over.
