@@ -13,14 +13,15 @@ inline void pallas(V3 o,float H,float fine){auto T=[&](V3 a,V3 b,float r0,float 
   T({0,.76f,.004f},{0,.612f,.006f},.090f,.116f,.012f,.016f,15,.84f,{0,0,1},true);                   // the overfold from the shoulders to the waist
   for(int s=-1;s<=1;s+=2){T({s*.105f,.795f,-.012f},{s*.140f,.615f,-.008f},.040f,.060f,.016f,.014f,8,.8f,{0,0,1},true);T({s*.045f,.045f,.115f},{s*.055f,.016f,.165f},.024f,.018f,.012f);}
   {V3 a{-.112f,.582f,.03f},b{-.045f,.565f,.106f},c{.05f,.578f,.108f},d{.120f,.612f,.035f};for(int i=0;i<3;i++){V3 u{0,.024f*(i-1),-.005f*abs_(i-1.f)};T(a+u,b+u,.018f,.021f,.008f,.003f,5);T(b+u,c+u,.021f,.021f,.008f,.003f,5);T(c+u,d+u,.021f,.017f,.008f,.003f,5);}} // rolled at the waist
-  for(int i=0;i<6;i++){float t=i/5.f,y=.545f-.058f*i,q=.110f+.018f*t;T({.112f+.012f*t,y+.01f,.045f},{.02f,y-.055f-.02f*t,q+.010f},.013f,.016f,.013f);T({.02f,y-.055f-.02f*t,q+.010f},{-.100f-.016f*t,y-.135f-.03f*t,.055f},.016f,.011f,.013f);} // folds sweep down to her right
+  for(int i=0;i<9;i++){float t=i/8.f,y=.556f-.040f*i,q=.101f+.020f*t;V3 l{.108f+.014f*t,y+.022f,.040f},m{.030f,y-.030f-.03f*t,q},n{-.055f,y-.085f-.04f*t,q-.012f},r{-.110f-.014f*t,y-.115f-.045f*t,.035f};T(l,m,.007f,.0105f,.016f);T(m,n,.0105f,.0095f,.016f);T(n,r,.0095f,.006f,.016f);} // folds sweep down to her right
   T({.125f,.60f,.045f},{.142f,.27f,.055f},.020f,.034f,.014f,.010f,6,1,{0,0,1},true);                 // the end of it hangs from her left hip
   for(int r=0;r<2;r++)for(int i=0;i<9;i++){float a=(i-4)*.30f;T({(.088f-.012f*r)*pfSin(a),.772f-.022f*r-.020f*pfCos(a),.070f+.022f*pfCos(a)},{(.090f-.012f*r)*pfSin(a),.764f-.022f*r-.020f*pfCos(a),.074f+.022f*pfCos(a)},.0105f,.008f,.004f);} // the scaled collar
   T({0,.735f,.105f},{0,.735f,.112f},.017f,.013f,.004f);
   cast(H*fine,-2.f,-1e9f,o.y,.30f,.72f);
-  headClay(p,o,H,D|HELM);{V3 f=norm(p.look),r=norm(cross(V3{0,1,0},f)),u=cross(f,r),c=p.head;T(c+f*.034f+u*.044f-r*.030f,c+f*.034f+u*.044f+r*.030f,.018f,.018f,.012f);T(c+f*.052f+u*.040f,c+f*.066f+u*.030f,.020f,.010f,.012f,0,0,.6f,u);T(c+f*.040f+u*.090f,c-f*.030f+u*.106f,.010f,.013f,.010f);T(c-f*.030f+u*.106f,c-f*.086f+u*.040f,.013f,.011f,.010f);T(c-f*.086f+u*.040f,c-f*.088f-u*.040f,.011f,.006f,.010f);
+  headClay(p,o,H,D);{V3 f=norm(p.look),r=norm(cross(V3{0,1,0},f)),u=cross(f,r),c=p.head; // the helmet is pushed back off the face, its brow and nose-guard standing clear above the hair
+    T(c-f*.030f+u*.040f,c-f*.006f+u*.054f,.055f,.047f,.004f);T(c+f*.030f+u*.064f-r*.022f,c+f*.030f+u*.064f+r*.022f,.0165f,.0165f,.010f);T(c+f*.036f+u*.066f,c+f*.066f+u*.052f,.013f,.007f,.008f,0,0,.6f,u);T(c+f*.020f+u*.104f,c-f*.030f+u*.112f,.007f,.010f,.006f);T(c-f*.030f+u*.112f,c-f*.090f+u*.062f,.010f,.009f,.006f);T(c-f*.090f+u*.062f,c-f*.096f-u*.020f,.009f,.005f,.006f);
     for(int s=-1;s<=1;s+=2)T(c-f*.030f-u*.005f+r*(s*.040f),c-f*.040f-u*.070f+r*(s*.052f),.020f,.012f,.008f,.004f,6);} // hair to the shoulders
-  cast(H*fine*.55f,-2.f,-1e9f,-1e9f,.30f,.72f);}
+  cast(H*fine*.42f,-2.f,-1e9f,-1e9f,.30f,.80f);}
 // a square block with its corners cut off, from half width w0 at y0 to w1 at y1
 inline void cutBlock(float w0,float w1,float k,float y0,float y1,bool lid=true){V3 a[8],b[8];for(int i=0;i<8;i++){float q=PI/2*(i/2),c=pfCos(q),s=pfSin(q),e=i%2?1.f:-1.f;auto at_=[&](float w,float y){float x=w,z=e*(w-k);return V3{x*c-z*s,y,x*s+z*c};};a[i]=at_(w0,y0);b[i]=at_(w1,y1);}
   for(int i=0;i<8;i++){int j=(i+1)%8;V3 m=(a[i]+a[j])*.5f;V3 n=norm(V3{m.x,0,m.z});quad(a[j],a[i],b[i],b[j],n,2);if(lid){V3 c{0,y1,0};tri(vert(b[i],{0,1,0},b[i].x,b[i].z),vert(c,{0,1,0},0,0),vert(b[j],{0,1,0},b[j].x,b[j].z));}}}
