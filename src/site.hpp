@@ -96,6 +96,8 @@ constexpr V2 EYE42=M(605,413),AIM42=M(701.7f,387.7f);
 constexpr V2 BED42[]={M(606.5f,418),M(608.3f,412.6f),M(611.6f,411),M(615,411.1f),M(618.4f,411.9f),M(619.8f,413.6f),M(619.4f,418),M(613,420)};
 inline float bed42(float x,float z){V2 c=EYE42;if(x<c.x-4||x>c.x+20||z<c.z-8||z>c.z+13)return 6;return sdPoly(BED42,x,z);}
 inline float planSd(float x,float z){float p=planBase(x,z),b=bed42(x,z);return b<4?max_(p,-b):p;}
+// the edge of the flat top of the grotto mound in direction a, or that many metres inside it
+inline V2 crestEdge(float a,float inside){V2 c{45.f,-165.5f},d{pfCos(a),pfSin(a)};float r=2;while(r<16&&ground(c.x+d.x*r,c.z+d.z*r)>8.5f)r+=.25f;return c+d*(r-inside);}
 inline V2 at42(float ahead,float right){V2 d=AIM42-EYE42;d=d*(1/len(d));return{EYE42.x+d.x*ahead-d.z*right,EYE42.z+d.z*ahead+d.x*right};}
 constexpr V2 SEAT42=M(621.6f,413.2f);constexpr float SEATYAW42=-.35f; // the settee just past its tip
 // ---- paths (polyline, half width) ----
