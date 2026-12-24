@@ -180,7 +180,9 @@ void main(){
  vec3 Gs=G; bool rnd_=false; { vec3 fw=fwidth(G); if(fw.x+fw.y+fw.z>4e-6){ rnd_=true; float st=.2617994,az=floor(atan(G.z,G.x)/st+.5)*st,el=floor(asin(clamp(G.y,-1.,1.))/st+.5)*st; Gs=vec3(cos(el)*cos(az),sin(el),cos(el)*sin(az)); } }
  vec3 Tw=abs(Gs.y)>.985?vec3(1,0,0):normalize(vec3(-Gs.z,0.,Gs.x)); vec3 Bw=cross(Gs,Tw); if(Bw.y<0.)Bw=-Bw; vec2 fl=vec2(dot(vW,Tw),dot(vW,Bw));
  vec2 wall=abs(G.x)>abs(G.z)?vec2(vW.z,vW.y):vec2(vW.x,vW.y); if(abs(G.y)>.8&&!(rnd_&&(vM==0||vM==12)))wall=vW.xz;
- if(vM==0||vM==12){ // cast staff
+ if(vM==23){ // staff or gypsum, newly cast and smooth: matt, off-white, a little grey where water has sat and dust in the hollows
+   triS(0.,vW,1.3,.13); float m=fbm(wall*.8+3.),m2=fbm(wall*vec2(2.6,.5)+9.); c*=mix(vec3(.93),tC*.98,.22)*mix(.94,1.03,m); cav=mix(1.,tN.w,.35); rough=.86; c=mix(c,c*vec3(.93,.88,.79),smoothstep(.55,.9,m2)*.22); c*=mix(vec3(.80,.76,.69),vec3(1.),smoothstep(.12,.70,ao)); }
+ else if(vM==0||vM==12){ // cast staff
    float band=vM==12?mix(.62,1.18,smoothstep(-.3,.4,sin(atan(vN.z,vN.x)*8.))):1.; triS(0.,vW,.42,.55); vec3 t1=tC; float r1=tN.z,c1=tN.w; float m=fbm(wall*.42+3.),m2=fbm(wall*vec2(2.3,.36)+9.); c*=t1*band*.70; cav=c1; rough=r1;
    c*=mix(.80,1.10,m)*mix(.90,1.05,m2); c=mix(c,c*vec3(.90,.82,.68),smoothstep(.50,.86,m2)*.34);
    // sides carry rain streaks and tops carry dirt; the two blend, or sculpture is cut into hard patches where it turns
