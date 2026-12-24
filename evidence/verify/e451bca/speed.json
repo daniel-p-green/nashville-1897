@@ -1,33 +1,33 @@
 {
  "entry": {
   "direct_cold": {
-   "ready_s": 5.58,
-   "interactive_s": 6.3,
+   "ready_s": 5.71,
+   "interactive_s": 6.51,
    "level": "2"
   },
   "front_cold": {
-   "front_page_ready_s": 7.18,
-   "front_page_smooth_s": 7.19,
+   "front_page_ready_s": 7.29,
+   "front_page_smooth_s": 7.31,
    "opening_played": true,
-   "opening_longest_frame_ms": 18.8,
-   "skip_to_smooth_s": 0.13,
+   "opening_longest_frame_ms": 18.7,
+   "skip_to_smooth_s": 0.12,
    "walks": true,
-   "interactive_s": 7.32,
+   "interactive_s": 7.43,
    "level": "2"
   },
   "direct_warm": {
-   "ready_s": 3.28,
-   "interactive_s": 3.29,
+   "ready_s": 3.32,
+   "interactive_s": 3.33,
    "level": "2"
   },
   "front_warm": {
-   "front_page_ready_s": 3.7,
-   "front_page_smooth_s": 3.72,
+   "front_page_ready_s": 3.32,
+   "front_page_smooth_s": 3.33,
    "opening_played": true,
-   "opening_longest_frame_ms": 18.8,
+   "opening_longest_frame_ms": 18.2,
    "skip_to_smooth_s": 0,
    "walks": true,
-   "interactive_s": 3.72,
+   "interactive_s": 3.34,
    "level": "2"
   }
  },
@@ -36,9 +36,9 @@
    "place": "gate",
    "walked_m": 6.2,
    "fps": 60,
-   "median_ms": 16.6,
-   "p95_ms": 17.7,
-   "worst_ms": 18.6,
+   "median_ms": 16.7,
+   "p95_ms": 18.1,
+   "worst_ms": 18.9,
    "slow_pct": 0,
    "drawn_pct": 100,
    "level": "2"
@@ -48,8 +48,8 @@
    "walked_m": 6.2,
    "fps": 60,
    "median_ms": 16.7,
-   "p95_ms": 17.9,
-   "worst_ms": 18.8,
+   "p95_ms": 17,
+   "worst_ms": 18.6,
    "slow_pct": 0,
    "drawn_pct": 100,
    "level": "2"
@@ -59,8 +59,8 @@
    "walked_m": 5.1,
    "fps": 60,
    "median_ms": 16.7,
-   "p95_ms": 17.9,
-   "worst_ms": 18.6,
+   "p95_ms": 16.9,
+   "worst_ms": 18,
    "slow_pct": 0,
    "drawn_pct": 100,
    "level": "2"
@@ -70,52 +70,52 @@
    "walked_m": 6.2,
    "fps": 60,
    "median_ms": 16.7,
-   "p95_ms": 17,
-   "worst_ms": 18,
+   "p95_ms": 16.9,
+   "worst_ms": 17.8,
    "slow_pct": 0,
    "drawn_pct": 100,
    "level": "2"
   }
  ],
- "browser_memory_mb": 4106,
+ "browser_memory_mb": 4171,
  "wasm_memory_mb": 213,
  "level": "High",
  "surface": "2880 x 1800",
  "bundle_raw_mb": 21,
- "bundle_brotli_mb": 19.6,
+ "bundle_brotli_mb": 19.7,
  "machine": {
   "cpu": "Apple M5 Max",
   "cores": 18,
-  "load_before": 5.1,
-  "load_after": 6.6,
-  "swap": "total = 13312.00M  used = 12007.19M  free = 1304.81M  (encrypted)"
+  "load_before": 6.5,
+  "load_after": 7.9,
+  "swap": "total = 13312.00M  used = 11703.69M  free = 1608.31M  (encrypted)"
  },
  "busy": false,
  "results": [
   {
    "name": "Front page and opening, first visit: waiting until walking is smooth",
-   "value": 7.32,
+   "value": 7.43,
    "goal": 8,
    "unit": "s",
    "pass": true
   },
   {
    "name": "Front page and opening, later visit",
-   "value": 3.72,
+   "value": 3.34,
    "goal": 6,
    "unit": "s",
    "pass": true
   },
   {
    "name": "Link to a stop, first visit: until walking is smooth",
-   "value": 6.3,
+   "value": 6.51,
    "goal": 8,
    "unit": "s",
    "pass": true
   },
   {
    "name": "Link to a stop, later visit",
-   "value": 3.29,
+   "value": 3.33,
    "goal": 6,
    "unit": "s",
    "pass": true
@@ -129,14 +129,14 @@
   },
   {
    "name": "95th frame in 100, worst place",
-   "value": 17.9,
+   "value": 18.1,
    "goal": 18.5,
    "unit": "ms",
    "pass": true
   },
   {
    "name": "Longest frame",
-   "value": 18.8,
+   "value": 18.9,
    "goal": 50,
    "unit": "ms",
    "pass": true
@@ -150,7 +150,7 @@
   },
   {
    "name": "Browser memory at peak",
-   "value": 4106,
+   "value": 4171,
    "goal": 3500,
    "unit": "MB",
    "pass": false
@@ -171,7 +171,7 @@
   },
   {
    "name": "Download, compressed",
-   "value": 19.6,
+   "value": 19.7,
    "goal": 16,
    "unit": "MB",
    "pass": false
@@ -193,7 +193,7 @@
   }
  ],
  "complete": true,
- "build": "f762fb9ac943fbcd",
+ "build": "87551270dbe70dba",
  "exit": 0,
  "stderr": "",
  "timed_out": false
