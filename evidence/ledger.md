@@ -108,7 +108,7 @@ E is the illustrated booklet; its page 40 carries three photographs of the stree
 | Phantom Swing, Ocean Wave, Gladish Wheel, Shooting Gallery, Big Tree, Cuban Village, Lion Roof Garden, beer garden | Name and place, M01 or G p.86; some prices, G p.95 | Everything seen |
 | Old Plantation, Lincoln and Davis cabins | Name and place, M01 and G p.86 | The log cabins, fence and plain name board |
 
-Pay stands, talkers' platforms, painted cloths, folding boards, crates, ladders and pennant poles are period-typical and `INFER` in every place and colour. Their wording uses only names, prices and phrases from G. All letterforms are drawn in code in three 1890s manners; only the black capitals on the Cyclorama follow a photograph.
+Pay stands, talkers' platforms, painted cloths, folding boards, crates, ladders and pennant poles are period-typical and `INFER` in every place and colour. Their wording uses names, prices and phrases from G and M01, sometimes shortened or joined. "Beer garden" is this project's own older name for its plot, found in neither, so that sign is `INFER`. All letterforms are drawn in code in three 1890s manners; only the black capitals on the Cyclorama follow a photograph.
 
 **Left out on purpose.** The Guide describes the Old Plantation, the Chinese Village and the Cairo street in racist terms, and advertises a "beauty show" and a men-only show. None of that wording or imagery is used. No building sign found in the sources is itself offensive.
 
