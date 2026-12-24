@@ -1,0 +1,45 @@
+On the code before the fixes (checkpoint-11, 3246727 world), tests/browser.mjs parts travel and recover
+
+FAIL  run, open the map, choose a place: you stand still at all 20  [most 46.1 cm, at gate]
+FAIL    and after R too  [5.7 cm]
+FAIL  dragging the line at memphis draws nothing extra  [192 pictures drawn in 101 screen refreshes]
+pass    no grass is laid again  [0 KB sent]
+pass    the line moved, the photograph and camera did not  [81%]
+pass    a new window size lines them up again
+pass    and back again exactly
+pass    closing it returns your own view
+pass  dragging the line at blue-grotto draws nothing extra  [90 pictures drawn in 90 screen refreshes]
+pass    no grass is laid again  [0 KB sent]
+pass    the line moved, the photograph and camera did not  [81%]
+pass    a new window size lines them up again
+pass    and back again exactly
+pass    closing it returns your own view
+pass  dragging the line at see-saw draws nothing extra  [90 pictures drawn in 90 screen refreshes]
+pass    no grass is laid again  [0 KB sent]
+pass    the line moved, the photograph and camera did not  [81%]
+pass    a new window size lines them up again
+pass    and back again exactly
+pass    closing it returns your own view
+pass  no errors in the console
+
+18 passed, 3 failed
+exit 1
+
+FAIL  graphics lost halfway going out: the crossing goes on  [mode 0, 33% then 0% across, 0.0 m apart]
+FAIL    it lands on the far bank  [9 m from where you boarded]
+FAIL    and you can walk  [0.00 m]
+FAIL  graphics lost halfway coming back: the crossing goes on  [mode 0, 0% then 0% across, 0.0 m apart]
+FAIL    it lands on the far bank  [0 m from where you boarded]
+FAIL    and you can walk  [0.00 m]
+FAIL  after a loss, R still returns to the stop you chose  [429.7 m away]
+FAIL  a comparison is still lined up after a loss  [-44.60 3.01 -246.40 2.34 -0.17 0.00 0.69 0.43]
+pass    and closes to where you stood
+FAIL  the baked light never arrives: you can still walk  [still waiting after 30.2 s]
+FAIL    and the picture panel says so
+FAIL  one photographed surface never arrives: you can still walk  [still waiting after 30.1 s]
+FAIL    and the picture panel says so
+FAIL  the world itself never arrives: you are offered another try  [after 40.2 s]
+pass  no errors in the console
+
+2 passed, 13 failed
+exit 1

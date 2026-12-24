@@ -1,0 +1,8 @@
+killing test browser 23283: /Users/danielgreen/Library/Caches/ms-playwright/chromium-124
+==
+shapes
+waiting for another browser check to finish
+pass  fits phone
+FAIL  the browser went away before the check finished
+NOT FINISHED  exit 3  
+exit 1

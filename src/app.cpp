@@ -167,9 +167,12 @@ EXPORT(tick) void tick(float dt){dt=clamp(dt,0,.1f);gT+=dt;if(mode==0)step(dt);
   if(mode==1){float y0=boatPose().yaw;boatT+=dt/24.f;if(boatT>=1){V2 p=boatDir>0?V2{EASTLAND.x+1.3f,EASTLAND.z}:V2{ISLELAND.x-.6f,ISLELAND.z+.5f};reach[1]=boatDir>0;mode=0;cam.x=p.x;cam.z=p.z;cam.y=floorAt(p.x,p.z)+eyeH;}else{Pose b=boatPose();cam.x=b.x-.4f*pfCos(b.yaw);cam.z=b.z-.4f*pfSin(b.yaw);cam.y=1.22f+.02f*pfSin(gT*1.3f);(void)y0;}}
   if(mode==3){filmT+=dt;cam=film(min_(filmT,20.f));}if(mode==5)opTick(dt);}
 EXPORT(frame) void frame(){if(!opOn){render(cam);return;}opTX=tanX;opTY=tanY;opLens(opT);render(cam);tanX=opTX;tanY=opTY;}
-EXPORT(setPose) void setPose(float x,float y,float z,float yaw,float pitch){farJump=true;cam={x,y<-50?floorAt(x,z)+eyeH:y,z,yaw,pitch};}
+// arriving somewhere else: whoever was hurrying a moment ago stands still here
+EXPORT(setPose) void setPose(float x,float y,float z,float yaw,float pitch){farJump=true;velX=velZ=0;cam={x,y<-50?floorAt(x,z)+eyeH:y,z,yaw,pitch};}
+// after the page has had to build the world again: `over` is where the gondola was last left; t from 0 to 1 puts you back aboard, that far across
+EXPORT(resumeBoat) void resumeBoat(int over,int dir,float t){reach[1]=over!=0;if(t>=0&&t<1){mode=1;boatDir=dir<0?-1:1;boatT=t;velX=velZ=0;}}
 EXPORT(setMode) void setMode(int m){opStop();mode=m;}
 EXPORT(setLens) void setLens(float tx,float ty,float sy,float roll){freeLens=tx>0;if(freeLens){tanX=tx;tanY=ty;shiftY=sy;}rollC=roll;}
 EXPORT(setTime) void setTime(float t){gT=t;} EXPORT(filmPose) void filmPose(float t){mode=3;filmT=t;cam=film(t);}
-EXPORT(get) float get(int k){switch(k){case 0:return cam.x;case 1:return cam.y;case 2:return cam.z;case 3:return cam.yaw;case 4:return cam.pitch;case 5:return(float)mode;case 6:return tanX;case 7:return tanY;case 8:return shiftY;case 9:return(float)drawn;case 10:return(float)tris;case 11:return walked;case 12:return(float)nV;case 13:return(float)(nI/3);case 14:return(float)nInst;case 15:return filmT;case 16:return floorAt(cam.x,cam.z);case 17:return boatT;}return 0;}
+EXPORT(get) float get(int k){switch(k){case 0:return cam.x;case 1:return cam.y;case 2:return cam.z;case 3:return cam.yaw;case 4:return cam.pitch;case 5:return(float)mode;case 6:return tanX;case 7:return tanY;case 8:return shiftY;case 9:return(float)drawn;case 10:return(float)tris;case 11:return walked;case 12:return(float)nV;case 13:return(float)(nI/3);case 14:return(float)nInst;case 15:return filmT;case 16:return floorAt(cam.x,cam.z);case 17:return boatT;case 18:return(float)boatDir;case 19:return reach[1]?1.f:0.f;}return 0;}
 #include "sound.hpp"

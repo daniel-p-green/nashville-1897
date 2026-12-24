@@ -1,0 +1,16 @@
+before: /Users/danielgreen/Downloads/Nashville 1897/Opus 5.6 - Shoreline/threads/people/../../checkpoints/11-people-and-streets
+[after] world d5466f7b  vertices 2433425  level 2  baked light yes
+stop captures/verify/1ab856e/crowd-gate.after.png
+stop captures/verify/1ab856e/crowd-general.after.png
+people captures/verify/1ab856e/close-people.after.png  9 m from the place asked for
+
+[before] world d5466f7b  vertices 2433425  level 2  baked light yes
+stop captures/verify/1ab856e/crowd-gate.before.png
+stop captures/verify/1ab856e/crowd-general.before.png
+people captures/verify/1ab856e/close-people.before.png  9 m from the place asked for
+
+[standard] world d5466f7b  vertices 2433425  level 1  baked light yes
+people captures/verify/1ab856e/close-people.standard.png  9 m from the place asked for
+
+[film] world d5466f7b  vertices 2433425  level 3  baked light yes
+people captures/verify/1ab856e/close-people.film.png  9 m from the place asked for

@@ -25,7 +25,7 @@ M02 centres were read by eye, to about 3 m. Heights of ground away from the lake
 |---|---|---|---|
 | S36, Memphis and the Parthenon from the garden island | solved | 4.1 px rms on a 2440 x 2590 px frame | High. The Commerce dome and flagstaff were left out of the fit and landed within 0.16 and 0.09 degrees |
 | S39, bird's-eye | solved from the Parthenon alone | 3.6 px rms | High. The pyramid, 280 m away, lands 1.4 to 3.5 m off |
-| S29, Lily Lake | held to the bank shown on M01 | 6.2 px rms on the pyramid | **Conflict.** The best free fit stands somewhere M01 does not allow. Held to the bank, the Knights of Pythias dome is 124 px out. S39 now confirms M01's place for that pavilion (see below), so the fault lies in this camera, not in the pavilion |
+| S29, Lily Lake | solved on the west bank of the lake as M01 draws it, 1.7 m above the ground; held to x -44.6 | 3.0 px rms on the pyramid; far waterline within 3.3 m | **Conflict, accepted.** The Knights of Pythias dome lands 168 px too far left (124 px with the camera used before) and the castle tower's top 59 px too high. Daniel chose this camera on 23 December 2026. S39 confirms M01's place for the pavilion (see below), so nothing has been moved |
 
 S39 was very probably taken from the Giant See-saw: the solved camera is 50 m up and 31 m from the see-saw's place on the plan. That is our inference; no caption says so.
 
@@ -34,7 +34,7 @@ S39 was very probably taken from the Giant See-saw: the solved camera is 50 m up
 - **Commerce, north end.** S39 shows an open porch where a fourth tower had been assumed. Measured through the solved camera, its front falls at z -81.4 m; M01 alone had put it at -82. Tower height, pale dome and column spacing come from the same photograph. The wording on its pediment cannot be read and is left blank. The two southern towers repeat the measured one (`INFER`).
 - **Whose tower is at the right of S39.** Commerce's north-east tower, not the Auditorium's. Its three upright edges stand at bearings 27.43, 29.35 and 32.88 degrees; read as a square block set parallel to the plan, both visible sides give the same width, 0.084 of its distance. With its east face on the Commerce wall that M01 prints, the side is 8.49 m and the north face falls at z -78.5 m, against -79.3 on M01. The Auditorium bears about 44 degrees, outside the frame, whose right edge is at about 37. S16 shows the same tower on Commerce.
 - **Main entrance.** Two rows of seven square piers, from R46. The admission booths are inferred.
-- **Illinois.** The turf bank with its name in white letters is from S15.
+- **Illinois.** The turf bank with its name in white letters is from S15. The dome is eight-sided in S15: three dark sunk panels to a side, each with a pale hanging ornament, between pale raised ribs; beaded ribs on the corners; a band of dark openings below; a slotted collar and a ring of small figures above; a panelled drum. Proportions are read off S15 by eye. Colours, the pattern of the ornament and what the figures are: `INFER`. Still wrong below the drum: S15 shows the colonnaded stage as a square with cut corners, a bowed bay in each corner and about eight columns on a long side; ours is a regular octagon.
 
 ## The west side: Education, Commerce's tower, Knights of Pythias and the grotto rock
 
@@ -47,15 +47,21 @@ Code: `src/west.hpp`; roads in `src/site.hpp`; planting in `src/plants.hpp`.
 | Commerce tower: one large arch a face, paired pilasters, four pediments, low pale dome | S39, S16 | The infill of the arches, pale in S39, is built as pale boards. The dome's ribs and peeling paint are not modelled |
 | Commerce, north-west corner | S39 shows no tower. W128's plan prints a corner room there | Built without a tower |
 | Knights of Pythias: columned and pedimented porch, wing with tall windows, star on the wall, pale ribbed dome with a lantern | S29; S39, distant | East and south sides, all sizes, colour of the dome |
-| Grotto rock: tall two-stage round tower with battlements and flag, awning-roofed deck, pavilion, rustic arch | S29, plate 42 (R42), R45 | Heights: rock 9 m, tower top 18.5 m, flag 25 m, each give or take 2 m because the three pictures differ (S29 about 20 m to the top, R42 17 to 21, R45 14 to 20). Rocks, planting, the grotto mouth. S29's arch reads "Blue Grotto"; ours is blank |
+| Grotto rock: tall two-stage round tower with battlements and flag, awning-roofed deck, pavilion, rustic arch | S29, plate 42 (R42), R45 | Heights: rock 9 m, tower top 18.5 m, flag 25 m, each give or take 2 m because the three pictures differ (S29 about 20 m to the top, R42 17 to 21, R45 14 to 20). The mound is now thickly planted with a few half-sunk rocks, as S29 and R42 show it, instead of piled boulders; kinds and places of the plants, the rocks and the grotto mouth. S29's arch reads "Blue Grotto"; ours is blank. S29 shows the deck's striped awning with a dark scalloped edge, and the pavilion's dark counter with a row of pale rings under a white cloth; their colours, and the sides not seen, are `INFER` |
 | Roads and round bed west of Education | S39, traced through its camera. The photograph and M01 differ by up to 9 m here; the photograph is followed | Everything outside the frame; the flowers |
 | Trees on that lawn: fifteen, by place and height; two poles; a small hip-roofed shelter | S39 | Kinds of tree |
 | Restaurant moved about 6 m north, and the Gas exhibit about 4 m | S39 shows open road and lawn where they stood; M01's blocks agree with the new places | |
-| Reeds, three great leaves and bushes at the foot of S29 | S29 | Species, exact places, and everything behind the camera |
+| Lily Lake's planting in S29: a dense stand of dark reeds leaning to the right in front, three great drooping leaves, a dark mass of bushes at the lower right with taller growth behind, two curled dead leaves, a thin stake in the shallows, open water, pads at the far left, before the reeds and in a belt to the right; on the far bank lawn with one tall plant, a clump of reeds, then bushes that grow taller to the right | S29; pads also S30 | Species, colours, exact places and depths, what the stake was, and everything outside the picture. Growth is lower than the photograph's where the Transportation stop looks across the lake |
+| Lily Lake's outline | M01. The east bank between about M01 y 364 and 378 was moved 1.8 m east on 23 December 2026, on to the printed line | Depth |
 
 ### Open questions for the owner
 
-- **S29's camera.** S39's bearing to the Knights of Pythias dome passes within 0.02 m of M01's place for it, so the pavilion stays where the plan has it and is still about 124 px out in S29. A camera fitted to the pyramid and the castle together stands near M01 (636.6, 371), 11.5 m up, and puts the dome within 3 px without having been told of it. It would need a lens of about 41% of the focal length of the other two cameras, and would leave the great leaves in the foreground some 9 m up in the air. Neither camera is satisfactory, and nothing has been moved to suit either.
+- **S29's camera.** S39's bearing to the Knights of Pythias dome passes within 0.02 m of M01's place for it, so the pavilion stays where the plan has it and is 168 px out in S29. A camera fitted to the pyramid and the castle together stands near M01 (636.6, 371), 11.5 m up, and puts the dome within 3 px without having been told of it. It would need a lens of about 41% of the focal length of the other two cameras, and would leave the great leaves in the foreground some 9 m up in the air. No camera tried satisfies everything, and nothing has been moved to suit any of them.
+- **S29's camera was moved (Daniel's choice, 23 December 2026).** The one used before stood 8.9 m above the lake at (-44.6, -246.4). From it, five points on the photograph's far waterline land 19 to 22 m beyond M01's east bank, so the picture showed too little water; with the eye 5 m up at the same spot they land on it, 1.3 m rms. The new camera is fitted to the pyramid and that waterline together, held to x -44.6: M01 (595.3, 325.9), X -44.6, Y 3.11, Z -226.8, yaw 131.66 degrees, pitch -0.12729 rad, roll 0.0154 rad, focal length 2935 px, centre column 1201 px. The ground there is 1.38 m, so the eye is 1.73 m above it.
+  - Better: pyramid 3.0 px rms (6.2 before); waterline within 3.3 m; the castle tower, which the fit was not told about, 22 px sideways (236 before); and the three great leaves, read off the photograph, now hang within about half a metre of the ground and are 0.35 to 0.45 m long, where the old camera made them giants.
+  - Worse: the Knights of Pythias dome is 168 px too far left (124 before), and the castle tower's top is 59 px too high (18 px too low before). The tower's height is uncertain by 2 m in any case.
+  - Loose: places up to 12 m further west fit the pyramid slightly better (2.5 px) but run into the Transportation building. The centre row is taken as the middle of the 2590 px frame, 1295, not solved: with 1095 to 1495 the pyramid fits within 2.8 to 3.5 px, and the pitch changes to make up for it.
+  - The numbers live in `web/places.js`; the checks and `tools/pairs.sh` read them from there through `tools/s29cam.py`. `src/plants.hpp` repeats them, for planting only. `evidence/fit_s29.json` and `evidence/s29_position.txt` still hold the earlier fits.
 - **Plate 42.** The building behind at the left is Machinery Hall (two square towers and a pedimented porch, as in S23), not Agriculture; the one at the right, with two domed towers, is the Negro Building. With the castle on its plan rock they line up from about M01 (567, 413), looking over the south end of Lily Lake, to within 36 px. The largest misfit is Machinery Hall's towers: ours stand 31 m apart, the plate suggests 22 to 24 m.
 
 ## From words, not pictures
@@ -147,7 +153,7 @@ Gravel, lawn, bark, cloth, plaster and board textures are modern CC0 photographs
 
 ## The visitors
 
-About 1,600 modelled figures stroll, talk, queue and sit. What the photographs support: women in white or light shirtwaists with full sleeves, long skirts, trimmed straw hats and black parasols; men in dark suits with boaters, soft hats and canes; a boy in a dark suit and cap; a queue at the gabled ticket booths (plates R42 and R46).
+About 2,000 modelled figures (1,996 at checkpoint 12, 1,641 at checkpoint 11) stroll, talk, queue and sit. What the photographs support: women in white or light shirtwaists with full sleeves, long skirts, trimmed straw hats and black parasols; men in dark suits with boaters, soft hats and canes; a boy in a dark suit and cap; a queue at the gabled ticket booths (plates R42 and R46).
 
 Their bodies and faces are shaped from MakeHuman, a modern CC0 model of a human figure. Every face, age, build and expression is `INFER`; none is a likeness of a named person.
 
@@ -166,6 +172,15 @@ What each part of a figure rests on:
 | Hair styles, moustaches, beards | General knowledge of the 1890s; not legible in the plates | All of it |
 | Hands, gloves and how things are held | Canes and parasols are in the plates | Hand poses, gloves and who wears them |
 | Black and white visitors together, in the same range of dress | A modelling choice, as the ledger already says | It is not evidence that the grounds were integrated |
+
+Where the crowds of checkpoint 12 stand:
+
+| Place | Rests on | Inferred |
+| --- | --- | --- |
+| Main entrance: pressing in at both booths and facing in, a couple apart on the left, people behind the booths and between the piers | Plate R46, laid out by eye | Which figure stands where; the exact number |
+| Lakeside walk: women alone and with a boy near by, men in pairs, a knot at the bridge and another along the water | Plate R42, by eye. The kinds of party and where they gather; our ground differs, so each spot is fitted to it | Exact spots and numbers |
+| Vanity Fair: gathered at the show fronts | Nothing shows this lane from here | All of it, from what the shows were for |
+| Every other stop | Nothing | All of it |
 
 Everything else about them is `INFER`: how many there are, where they walk, the colours of cloth, and who stands with whom. They are not a count of who came. Black and white visitors are shown among each other throughout; that is a modelling choice and not evidence that the grounds were integrated. No figure is a portrait of a real person. Side-by-side comparisons with photographs leave the figures out, because none of them stands where a real visitor stood.
 

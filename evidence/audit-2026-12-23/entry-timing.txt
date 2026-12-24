@@ -1,0 +1,7 @@
+normal:
+{"direct_cold":null,"front_cold":{"front_page_ready_s":6.59,"front_page_smooth_s":7.4,"opening_played":true,"opening_longest_frame_ms":18.4,"skip_to_smooth_s":0,"walks":true,"interactive_s":7.4,"level":"2"},"direct_warm":{"ready_s":2.8,"interactive_s":2.8,"level":"2"},"front_warm":{"front_page_ready_s":2.85,"front_page_smooth_s":2.86,"opening_played":true,"opening_longest_frame_ms":18.6,"skip_to_smooth_s":0,"walks":true,"interactive_s":2.87,"level":"2"}}
+exit 0
+
+3 seconds held up in the opening's preparation only:
+{"direct_cold":null,"front_cold":{"front_page_ready_s":9.59,"front_page_smooth_s":10.42,"opening_played":true,"opening_longest_frame_ms":18.3,"skip_to_smooth_s":0.13,"walks":true,"interactive_s":10.55,"level":"2"},"direct_warm":{"ready_s":2.91,"interactive_s":2.91,"level":"2"},"front_warm":{"front_page_ready_s":6.02,"front_page_smooth_s":6.03,"opening_played":true,"opening_longest_frame_ms":18.8,"skip_to_smooth_s":0,"walks":true,"interactive_s":6.04,"level":"2"}}
+exit 0
