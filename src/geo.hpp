@@ -1,7 +1,7 @@
 // Mesh builder. Everything that receives baked ambient occlusion goes into one static mesh.
 #pragma once
 #include "base.hpp"
-enum Mat:u8{PLASTER,GREYBOARD,TILE,PAINTWOOD,IRON,LEAF,BARK,GROUND,FLAG,GLASS,GLOBE,FASCIA,BANDED,ROCK,ROOF,CLAP,CLOTH,BRICK,BLOSSOM,CARD,HEDGE,WOOL,SKIN};
+enum Mat:u8{PLASTER,GREYBOARD,TILE,PAINTWOOD,IRON,LEAF,BARK,GROUND,FLAG,GLASS,GLOBE,FASCIA,BANDED,ROCK,ROOF,CLAP,CLOTH,BRICK,BLOSSOM,CARD,HEDGE,WOOL,SKIN,STATUE,DAYGLASS,CANVAS,GILT};
 struct Vtx{float p[3];int8_t n[3];u8 mat;u8 c[4];float u,v;};
 static_assert(sizeof(Vtx)==28);
 constexpr int MAXV=3000000,MAXI=9600000;

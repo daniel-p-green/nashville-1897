@@ -1,0 +1,41 @@
+{
+ "build": "76e6cd47ded7c041",
+ "films": {
+  "walk-before": {
+   "file": "captures/verify/e451bca/walk-before.mp4",
+   "width": 1920,
+   "height": 1080,
+   "fps": "30/1",
+   "seconds": 30.0,
+   "sound": false,
+   "mb": 155.1,
+   "upscaled": false,
+   "level": "High",
+   "pass": true
+  },
+  "walk-after": {
+   "file": "captures/verify/e451bca/walk-after.mp4",
+   "width": 1920,
+   "height": 1080,
+   "fps": "30/1",
+   "seconds": 30.0,
+   "sound": false,
+   "mb": 152.4,
+   "upscaled": false,
+   "level": "High",
+   "pass": true
+  },
+  "walk-side-by-side": {
+   "file": "captures/verify/e451bca/walk-side-by-side.mp4",
+   "width": 1920,
+   "height": 1080,
+   "fps": "30/1",
+   "seconds": 30.0,
+   "sound": false,
+   "mb": 114.2,
+   "upscaled": false,
+   "level": "High",
+   "pass": true
+  }
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "_build": "daafc9c687ee6117",
+ "s36": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Unchanged from checkpoint 12, as intended."
+ },
+ "s39": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Pallas Athena now stands clear beside the temple as in the photograph; before she was a low lump. Nothing else moved."
+ },
+ "s29": {
+  "silhouette": true,
+  "placement": false,
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "No visible change from checkpoint 12, whose verdict stands: Seen from the west bank since 23 December 2026. Water, reflection, castle hill, awning, reeds and bush fall where the photograph has them, and people now line the far walk. Still wrong: the rides and arch behind the lake are missing, the pavilion's dome stands in front of the pyramid (known conflict), the three great leaves sink into the dark reeds, and the far bushes are one solid clump."
+ },
+ "athena": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": false,
+  "note": "Height, pose, pedestal and temple agree with the photograph. The temple front is greyer than the pale staff in the picture. Open lawn; the photograph has long benches on it."
+ },
+ "hall": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "No reference: a later statue in an inferred room. Judged by eye against published photographs of the statue. Pictures and gilt are simple close up; the shield is smooth inside."
+ },
+ "bandstand": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Camera now worked back from the photograph. Bandstand, walk, flagstaff, statue and temple fall in the same order and size. Seats and bushes along the walk are thinner than in 1897."
+ },
+ "crowd-gate": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "The figure over the gate is the new model of Pallas Athena, close to the pose and drapery in plate 46. The rest is as in checkpoint 12: people press in at both booths; the gate is in shade at our hour and sunlit in the photograph."
+ },
+ "crowd-general": {
+  "silhouette": false,
+  "placement": false,
+  "proportion": false,
+  "material": true,
+  "light": true,
+  "note": "No visible change from checkpoint 12, whose verdict stands: Still a failure. The new crowd by the lake was fitted to a different stop, so from this spot it is mostly out of sight: a few people on the bridge and far walks, where the photograph has a hundred. Our spot is not the photographer's and a lamp post stands in the middle."
+ },
+ "parthenon": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "The visitor now stands higher, about 1.2 m below the temple floor at eye level, as the photograph shows. Shaded columns are still too grey."
+ },
+ "womans": {
+  "silhouette": false,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": false,
+  "note": "No visible change from checkpoint 12, whose verdict stands: More people, but the same faults: from our stop the roof pavilion that makes it recognisable is out of sight, and the front is flat grey shade."
+ },
+ "negro-building": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "No visible change from checkpoint 12, whose verdict stands: No visible change. Good match in towers, arches, roof frame and reflection. One large tree still covers the right wing, where the photograph shows open bank."
+ },
+ "illinois": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "No visible change from checkpoint 12, whose verdict stands: The dome has its ribs, dark panels, openings and crown. People on the path now hide part of the lawn lettering, which the photograph shows clear. The stage below the dome is a plain octagon; the photograph shows a square with curved corners."
+ },
+ "vanity-fair": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "No visible change from checkpoint 12, whose verdict stands: Now a street with people in it: a knot at the show front, couples in the middle of the lane. No photograph shows this lane from here, so where they stand is a guess. The bank by the Cyclorama is too low."
+ },
+ "close-people": {
+  "silhouette": false,
+  "placement": "n/a",
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "No visible change from checkpoint 12, whose verdict stands: Different people from before, because the crowd is new. Better: hats, collars, a sewn sleeve, a face each. Still weak: skin is smooth as a doll's, arms hang stiffly away from the body, cloth has little weave, and the child looks like a porcelain doll."
+ },
+ "close-porch": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "The lawn is higher, so the visitor stands higher and the lion and benches sit lower in the frame. The lion's face is still simple."
+ }
+}

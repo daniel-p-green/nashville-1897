@@ -18,7 +18,8 @@ constexpr float SE=.6109f; // 35 degrees up, almost due west: read from the lit 
 static const V3 SUN=norm({-.777f*.8192f,.5736f,-.629f*.8192f});
 static const float ISTATE=0;
 // ---------------- walking ----------------
-static bool deckAt(float x,float z,float&h){if(stepAt(x,z,h))return true;float u=x-RX,v=z-RZ;if(abs_(u)<17.6f&&abs_(v)<RHW-.3f){h=rialtoTop(u);return true;}
+static bool deckAt(float x,float z,float&h){if(stepAt(x,z,h))return true;if(abs_(z)<16&&abs_(x)<37.4f){if(abs_(x)<34.75f&&abs_(z)<15.44f){h=EP;return true;}if(x>0&&abs_(z)<2.45f){h=mix(EP,5.25f,(x-34.75f)/2.65f);return true;}} // the temple floor and the steps up to it
+  float u=x-RX,v=z-RZ;if(abs_(u)<17.6f&&abs_(v)<RHW-.3f){h=rialtoTop(u);return true;}
   auto pier=[&](V2 c,float yaw,float y){float cs=pfCos(yaw),sn=pfSin(yaw),a=(x-c.x)*cs+(z-c.z)*sn,b=-(x-c.x)*sn+(z-c.z)*cs;return a>-1.6f&&a<1.75f&&abs_(b)<.85f;};
   if(pier(ISLELAND,-.62f,.89f)){h=max_(.89f,ground(x,z));return true;}if(pier(EASTLAND,PI,.99f)){h=max_(.99f,ground(x,z));return true;}
   for(int i=0;i<nDeck;i++){if(deckH(gDeck[i],x,z,h)){float g=ground(x,z);h=max_(h,g);return true;}}return false;}
@@ -88,7 +89,9 @@ static void scene(int prog,const Pose&p,int pass){ // pass 0 main, 1 reflection,
   (void)fl;
   if(pass==0){gpuState(1,2);if(opOn)U4(prog,"uObj",0,-.5f*smooth(5,11,p.y-ground(p.x,p.z)),0,0);for(int k=0;k<GN*GN;k++){const GCell&g=gGrass[k];if(!g.n)continue;float x=(g.ix+.5f)*GCS,z=(g.iz+.5f)*GCS,d=len(V2{x-p.x,z-p.z});if(!seen(x,p.y-1.5f,z,GCS*.75f)||p.y-ground(p.x,p.z)>12)continue;float q=clamp(1.3f-max_(0.f,d-5)/17,.10f,1.f)*quality;q=min_(q,1.f);draw(gProto[TUFT].mesh,-1-k*GCAP,(int)(g.n*q));}gpuState(1,0);}
   if(pass<3){Pose b=mode==1?boatPose():Pose{ISLELAND.x+1.9f,0,ISLELAND.z-1.6f,-1.15f,0};if(mode!=1&&(reach[1]&&!onIsland()))b={EASTLAND.x-2.9f,0,EASTLAND.z-1.0f,PI*.5f,0};U4(prog,"uObj",b.x,.02f+.018f*pfSin(gT*1.3f),b.z,b.yaw);draw(rBoat);U4(prog,"uObj",0,0,0,0);}}
-static void common(int p,const View&v,bool mirror){U4(p,"uCam",v.eye.x,mirror?-v.eye.y:v.eye.y,v.eye.z,mirror?1.f:0.f);U4(p,"uSun",gSun.x,gSun.y,gSun.z,1.f);if(opOn)opSet(p);U4(p,"uTime",gT,1.05f/lv.nearMap,1.3f/shFar,reflOn?1.f:0.f);UM(p,"uSM0",SM0);UM(p,"uSM1",SM1);UM(p,"uSM2",SM2);UM(p,"uSM3",SM3);gpuBind(10,sh3);gpuBind(14,tSkyMap);gpuBind(15,sh2);}
+// the eye opens in the shade of the temple hall and closes again outside
+static float gEye=1;
+static void common(int p,const View&v,bool mirror){U4(p,"uCam",v.eye.x,mirror?-v.eye.y:v.eye.y,v.eye.z,mirror?1.f:0.f);U4(p,"uSun",gSun.x,gSun.y,gSun.z,gEye);if(opOn)opSet(p);U4(p,"uTime",gT,1.05f/lv.nearMap,1.3f/shFar,reflOn?1.f:0.f);UM(p,"uSM0",SM0);UM(p,"uSM1",SM1);UM(p,"uSM2",SM2);UM(p,"uSM3",SM3);gpuBind(10,sh3);gpuBind(14,tSkyMap);gpuBind(15,sh2);}
 static void colour(const Pose&p,int target,int w,int h,bool refl){View v=makeView(p,refl);gpuPass(target,w,h,.7f,.75f,.8f);
   gpuUse(pSky);{V3 e=v.eye;(void)e;common(pSky,v,refl);U4(pSky,"uR",v.r.x,refl?v.r.y:v.r.y,v.r.z,tanX);U4(pSky,"uU",v.u.x,v.u.y,v.u.z,tanY);U4(pSky,"uF",v.f.x,v.f.y,v.f.z,-shiftY);if(refl){ // mirrored view: same rays with y flipped in the shader
      }gpuState(0,0);gpuBind(0,sh0);gpuBind(1,sh1);gpuDraw(mSky,0,6,iAll,0,1);}
@@ -103,7 +106,7 @@ static void finish(){ int hw=max_(scW/2,1),hh=max_(scH/2,1);float it=1/tanY;(voi
   quad_(pBlur,tB[0],bw,bh,1.f/bw,0,1,0);gpuBind(10,tScene);quadDraw();quad_(pBlur,tB[1],bw,bh,0,1.f/bh,0,0);gpuBind(10,tB[0]);quadDraw();
   quad_(pBlur,tB[2],cw,ch,1.3f/cw,0,0,0);gpuBind(10,tB[1]);quadDraw();quad_(pBlur,tB[3],cw,ch,0,1.3f/ch,0,0);gpuBind(10,tB[2]);quadDraw();
   quad_(pFinal,-1,W_,H_,.10f,1.f/hw,1.f/hh,gT-floor_(gT));gpuBind(10,tScene);gpuBind(11,tScene+1);gpuBind(12,tAO);gpuBind(13,tB[1]);gpuBind(9,tB[3]);quadDraw();}
-static void render(const Pose&p){drawn=tris=0;float aspect=(float)W_/H_;
+static void render(const Pose&p){drawn=tris=0;{bool up=p.y>EP&&p.y<EP+14;float in=up?smooth(26.5f,19.f,abs_(p.x))*smooth(10.6f,9.6f,abs_(p.z)):0,porch=up?smooth(35.5f,31.f,abs_(p.x))*smooth(16.f,13.5f,abs_(p.z)):0,to=mix(1+.7f*porch,4.3f,in);static float was=0;float d=clamp(gT-was,0.f,.1f);was=gT;gEye=farJump||mode==4?to:gEye+(to-gEye)*(1-1/(1+d*1.6f));}float aspect=(float)W_/H_;
   if(!freeLens){float hw=1/lensF,hh=PX_H*.5f/FOCAL;tanY=hh;tanX=hh*aspect;if(tanX<hw){tanX=hw;tanY=hw/aspect;}shiftY=-lensCy;}
   // shadows: the sun is fixed, so the far map renders once and the near map only as you move
   if(!farDone){SM1=ortho({44,0,-30},690,900,shFar);gpuPass(sh1,shFar,shFar,0,0,0);gpuUse(pDepth);gpuBind(7,tAlb);UM(pDepth,"uVP",SM1);U4(pDepth,"uTime",0,0,0,0);gpuState(1,1);scene(pDepth,p,3);farDone=true;}

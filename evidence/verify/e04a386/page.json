@@ -1,0 +1,28 @@
+{
+ "build": "b30b6ba7a2ca32d7",
+ "parts": {
+  "hall": {
+   "exit": 0,
+   "stderr": "",
+   "timed_out": false,
+   "finished": true,
+   "lines": [
+    "waiting for another browser check to finish",
+    "pass  you can walk up the steps and in at the east door  [x 19.7, eye 8.45 m]",
+    "pass    without a jump on the steps",
+    "pass  the label changes, and says she came later  [The Parthenon / Athena Parthenos, a later addition]",
+    "pass    and the card gives the date, the sculptor and what is guessed",
+    "pass  the statue stops you  [x 8.3]",
+    "pass  the picture keeps up inside  [median 16.7, 95th 16.7 ms]",
+    "pass  the aisle can be walked and the wall holds",
+    "pass  and you can walk out again  [x 42.2, eye 6.81 m]",
+    "pass  no errors in the console",
+    "9 passed, 0 failed"
+   ]
+  }
+ },
+ "asked": [
+  "hall"
+ ],
+ "load": 13.5
+}

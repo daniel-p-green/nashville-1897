@@ -5,7 +5,7 @@
 #include "geo.hpp"
 struct Clay{V3 a,b;float r0,r1,k,fold,n,flat;V3 w,e1,e2;u8 cap,cut;float inv;};
 inline Clay gClay[160]; inline int nClay=0;
-constexpr int CLAYN=420000; inline float gField[CLAYN]; inline int gNet[CLAYN];
+constexpr int CLAYN=1100000,CLAYV=150000; inline float gField[CLAYN]; inline int gNet[CLAYN];
 inline float smin(float a,float b,float k){float h=max_(k-abs_(a-b),0.f)/k;return min_(a,b)-h*h*k*.25f;}
 // a tapering tube. fold/n: depth and number of folds round it; flat+w: squashed along w; cap: cut square at b, for hems
 inline Clay& clay(V3 a,V3 b,float r0,float r1,float k,float fold=0,float n=0,float flat=1,V3 w={0,0,1},bool cap=false){
@@ -64,7 +64,7 @@ inline Cast cast(float h,float back=-.8f,float zmin=-1e9f,float ymin=-1e9f,float
   // drop the vertices no face uses
   int n=nV-out.v0;if(n<CLAYN){for(int i=0;i<n;i++)gNet[i]=-1;for(int i=out.i0;i<nI;i++)gNet[gI[i]-out.v0]=0;int w=out.v0;for(int i=0;i<n;i++)if(gNet[i]==0){gNet[i]=w;gV[w++]=gV[out.v0+i];}for(int i=out.i0;i<nI;i++)gI[i]=(u32)gNet[gI[i]-out.v0];nV=w;}
   // thinning leaves some corners leaning away from the faces they carry, which then catch the sky edge-on; lean them back
-  n=nV-out.v0;if(n<CLAYN){static V3 lean[CLAYN];for(int i=0;i<n;i++)lean[i]={0,0,0};auto N=[&](u32 v){int8_t*q=gV[v].n;return V3{q[0]/127.f,q[1]/127.f,q[2]/127.f};};auto P=[&](u32 v){float*q=gV[v].p;return V3{q[0],q[1],q[2]};};
+  n=nV-out.v0;if(n<CLAYV){static V3 lean[CLAYV];for(int i=0;i<n;i++)lean[i]={0,0,0};auto N=[&](u32 v){int8_t*q=gV[v].n;return V3{q[0]/127.f,q[1]/127.f,q[2]/127.f};};auto P=[&](u32 v){float*q=gV[v].p;return V3{q[0],q[1],q[2]};};
     for(int i=out.i0;i<nI;i+=3){u32 a=gI[i],b=gI[i+1],c=gI[i+2];V3 k=cross(P(b)-P(a),P(c)-P(a));if(dot(k,N(a)+N(b)+N(c))<0)k=k*-1;for(int j=0;j<3;j++)lean[gI[i+j]-out.v0]=lean[gI[i+j]-out.v0]+k;}
     for(int i=0;i<n;i++){V3 k=lean[i];float l=len(k);if(l<1e-9f)continue;V3 q=norm(N((u32)(out.v0+i))*.35f+k*(.65f/l));int8_t*w=gV[out.v0+i].n;w[0]=(int8_t)(q.x*127);w[1]=(int8_t)(q.y*127);w[2]=(int8_t)(q.z*127);}}
   out.v1=nV;out.i1=nI;nClay=0;return out;}

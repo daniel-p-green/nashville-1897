@@ -1,0 +1,35 @@
+{
+ "_build": "a01525f3527f3dfb",
+ "athena": {
+  "silhouette": null,
+  "placement": null,
+  "proportion": null,
+  "material": null,
+  "light": null,
+  "note": ""
+ },
+ "hall": {
+  "silhouette": null,
+  "placement": null,
+  "proportion": null,
+  "material": null,
+  "light": null,
+  "note": ""
+ },
+ "bandstand": {
+  "silhouette": null,
+  "placement": null,
+  "proportion": null,
+  "material": null,
+  "light": null,
+  "note": ""
+ },
+ "close-porch": {
+  "silhouette": null,
+  "placement": null,
+  "proportion": null,
+  "material": null,
+  "light": null,
+  "note": ""
+ }
+}
