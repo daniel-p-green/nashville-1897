@@ -34,6 +34,9 @@ ok('random walks (12 min of walking) never leave the ground',startOK&&bad===0,ba
 // compare returns you to where you were
 X.action(0);hold(0,3);X.look(.6,-.1);const here=P();X.action(1);ok('compare moves to the photograph’s camera',d(P(),s36)<1e-5&&Math.abs(g(3)-s36[3])<1e-6);X.key(0,1);run(1);X.key(0,0);ok('compare holds still',d(P(),s36)<1e-5);X.action(2);ok('compare returns to the same place and heading',P().every((v,i)=>Math.abs(v-here[i])<1e-5));
 // the crossing
+{X.setMode(0);X.setPose(147.65,-99,-163.18,0,0);X.key(0,1);X.key(4,1);run(1);X.key(0,0);X.key(4,0);X.setPose(147.65,-99,-163.18,0,0);run(2);ok('arriving somewhere at a run, you stand still',Math.hypot(g(0)-147.65,g(2)+163.18)<.02);}
+for(const[dir,over]of[[1,0],[-1,1]]){X.setMode(0);X.resumeBoat(over,dir,.5);run(.1);const on=g(5)===1&&g(17)>.5&&g(18)===dir&&g(19)===over;run(14);ok(`put back aboard halfway ${dir>0?'out':'back'}, the crossing ends on land`,on&&g(5)===0&&X.walkable(g(0),g(2))===1&&(dir>0)===(g(0)>160));}
+X.setMode(0);X.resumeBoat(0,1,-1);
 run(1);X.setPose(149.2,-99,-166.2,0,0);ok('boat offered at the island step',X.nearBoat()===1);X.action(3);run(5);ok('aboard',X.nearBoat()===3&&g(17)>.15);run(22);ok('lands on the east bank on walkable ground',g(5)===0&&X.walkable(g(0),g(2))===1&&Math.abs(g(0)-170.7)<.5);ok('return trip offered',X.nearBoat()===2);X.action(3);run(.5);X.action(3);run(.1);ok('crossing can be skipped back to the island',g(5)===0&&X.walkable(g(0),g(2))===1&&g(0)<152);
 X.action(3);run(4);X.action(0);ok('return works mid-crossing',P().every((v,i)=>Math.abs(v-s36[i])<1e-5)&&g(5)===0);
 // resizing keeps the whole photograph framed

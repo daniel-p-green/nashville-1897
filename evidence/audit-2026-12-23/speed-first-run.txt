@@ -1,0 +1,16 @@
+pass  Front page and opening, first visit: waiting until walking is smooth: 6.25 s (goal 8)
+pass  Front page and opening, later visit: 3 s (goal 6)
+pass  Link to a stop, first visit: until walking is smooth: 5.56 s (goal 8)
+pass  Link to a stop, later visit: 2.84 s (goal 6)
+pass  Median frame, worst place: 16.7 ms (goal 17)
+pass  95th frame in 100, worst place: 18.5 ms (goal 18.5)
+pass  Longest frame: 22.3 ms (goal 50)
+pass  Frames slower than 25 ms: 0 % (goal 1)
+pass  Browser memory at peak: 3457 MB (goal 3500)
+pass  World memory: 208 MB (goal 256)
+pass  Download, as stored: 19.5 MB (goal 24)
+FAIL  Download, compressed: 18.4 MB (goal 16)
+pass  Everything measured at High: 0 not at High (goal 0)
+pass  Screen refreshes with a new picture, worst place: 100 % (goal 95)
+note  the computer was busy (load 23 to 114 on 18 cores): timings are provisional
+

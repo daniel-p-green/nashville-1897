@@ -16,7 +16,9 @@ The orchestrating session owns these. They are measured after every integration 
 | World memory | 256 MB | 203 MB today, with room for people and trees |
 | Download as stored / compressed | 24 / 16 MB | 17.5 MB today; the new people alone want 15.8 MB, so this will force a decision |
 
-- "Smooth" is the first moment after the page says it is ready that is followed by 50 frames within one second.
+- **Two ways in are timed apart.** Most visitors come through the front page and the opening; a link to a stop goes round both. Until 23 December 2026 only the link was timed, so earlier opening times (up to checkpoint 11) are for the link alone. For the front page we add the wait until it draws smoothly to the wait between Skip and smooth walking; time spent watching the opening is not counted.
+- "Smooth" is the first moment after the page says it is ready that is followed by 50 pictures within one second. Pictures are counted when the engine draws them, not when the screen refreshes.
+- Every figure must be taken at High, and the check fails if the page stepped down on its own.
 - "Cold" makes the browser compile the graphics programs afresh. It does not include internet download time; everything is served from this computer.
 - A measurement on a busy computer (load above 0.6 per core) is marked provisional. It is kept, but it is not a verdict.
 - Goals live in `tools/verify/goals.json`. Tighten freely. Loosening one is Daniel's decision.
