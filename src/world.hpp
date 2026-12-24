@@ -64,6 +64,14 @@ inline void templeDoor(int s,float x){Place q(sub(fr,x,0,0,s>0?-PI/2:PI/2));cons
   {Paint f(hex(0x7D715E),PLASTER);quad({-X,.02f,B},{X,.02f,B},{X,.02f,-D},{-X,.02f,-D},{0,1,0},1.5f);}
   leaf(sub(fr,-W+.06f,0,-D-.02f,-PI*.36f),true);{Place m(sub(fr,W-.06f,0,-D-.02f,PI+PI*.36f));leaf(fr,true);}}
 inline void precinct();
+// The east stair, from T PDF 14, first picture: a flight to a wide landing, a wider flight below it parted by a block with a lion, great blocks
+// with a lion each at both sides, and a pier beyond the northern one. Sizes are read against the columns; the pier at the south is INFER.
+inline void stairs(float x0,float x1,float y1,float y0,float z,float run);
+inline void eastStair(){Place f(at(0,0,0,-PI/2));Paint g(STAFF2,PLASTER);stairs(-5.2f,5.2f,5.25f,3.95f,43.2f,.33f);box(-8,8,2.0f,3.95f,45.82f,47.22f,3);stairs(-8,8,3.95f,2.6f,47.2f,.35f);static Cast L;bool first=true;
+  auto cap=[&](float x0,float x1,float y,float z0,float z1){box(x0,x1,1.9f,y,z0,z1,2);box(x0-.09f,x1+.09f,y-.01f,y+.15f,z0-.09f,z1+.09f,2);box(x0-.07f,x1+.07f,1.9f,2.86f,z0-.07f,z1+.07f,2);block(x0,x1,z0,z1);};
+  auto beastAt=[&](float x,float y,float z,float yaw){Place q(sub(fr,x,y,z,yaw));box(-1.06f,1.2f,-.02f,.07f,-.50f,.56f,2);Place u(sub(fr,0,.06f,0));if(first)L=lion();else stamp(L);first=false;};
+  for(int s=-1;s<=1;s+=2){auto side=[&](float a,float b,float y,float z0,float z1){cap(s>0?a:-b,s>0?b:-a,y,z0,z1);};side(5.2f,6.5f,5.45f,43.0f,46.0f);side(6.5f,8.05f,4.70f,43.4f,45.86f);side(8.0f,10.1f,4.30f,45.9f,50.05f);side(10.45f,11.25f,4.60f,48.8f,49.6f);beastAt(s*9.05f,4.45f,48.4f,PI/2);}
+  cap(-1.35f,1.35f,4.05f,47.5f,50.2f);beastAt(0,4.20f,48.9f,PI/2);}
 inline void parthenon(){
   Place pl(at(0,EP,0)); Paint p(STAFF,PLASTER); constexpr float HX=34.75f,HZ=15.44f,CH=10.43f;
   for(int i=0;i<3;i++){float o=.72f*i;quad({-HX-o,-.55f*i,-HZ-o},{HX+o,-.55f*i,-HZ-o},{HX+o,-.55f*i,HZ+o},{-HX-o,-.55f*i,HZ+o},{0,1,0},2.2f,-HX,-HZ,HX,HZ);
@@ -115,8 +123,9 @@ inline void parthenon(){
     if(s>0){Place q(sub(fr,s*(ex+.35f),apex+.46f,0,-PI/2));box(-.60f,.60f,-.46f,.12f,-.22f,.22f);palmette();}}
   box(-34,34,apex-.05f,apex+.14f,-.18f,.18f);
   for(int i=-3;i<=3;i++){Paint t(TILEC,TILE);box(i*7.2f-1.1f,i*7.2f+1.1f,apex-.2f,apex+.42f,-.6f,.6f);}
-  // the terrace stair on the east front, flank stairs INFER from M01
-  {Place q(at(0,0,0));Paint g(STAFF2,PLASTER);for(int i=0;i<16;i++){float y=5.22f-i*.165f,x=43.2f+i*.36f;box(x,x+.4f,y-1.2f,y,-4.6f,4.6f,3);}box(43,49.6f,2.2f,5.55f,-5.5f,-4.6f,2);box(43,49.6f,2.2f,5.55f,4.6f,5.5f,2);
+  eastStair();
+  // flank stairs INFER from M01
+  {Place q(at(0,0,0));Paint g(STAFF2,PLASTER);
     for(int i=0;i<15;i++){float y=5.22f-i*.165f,z=-23.7f-i*.34f;box(-3.4f,3.4f,y-1.2f,y,z-.38f,z,3);}}
   precinct();}
 // ============ MEMPHIS & SHELBY COUNTY PYRAMID ============
@@ -189,7 +198,7 @@ inline void pewRow(V2 a,V2 b,int most,float lo){V2 d=b-a;float l=len(d);d=d*(1/l
     for(int i=0;i<n;i++){V2 c=m+u*((i-(n-1)*.5f)*2.42f),e=c+u*2.42f;bool ok=fits(c,u),next=i+1<n&&fits(e,u);if(ok){pew(c.x,ground(c.x,c.z),c.z,yaw,!was,!next);{Place f(at(c.x,0,c.z,yaw));block(-1.21f,1.21f,-.36f,.28f);}if(nPew<240)gPew[nPew++]={c.x,c.z,yaw};}was=ok;}
     s+=w+.35f+hash2(q,11)*1.1f;}}
 inline void precinct(){Place o(at(0,0,0));nPew=0;
-  pewRow({-44,31.2f},{44,31.2f},4,.3f);pewRow({45.5f,30.4f},{50.4f,25.5f},4,-9);pewRow({50.6f,25.f},{50.6f,7.2f},4,-9);pewRow({50.6f,-7.2f},{50.6f,-25.f},4,-9);
+  pewRow({-44,31.2f},{44,31.2f},4,.3f);pewRow({45.5f,30.4f},{50.4f,25.5f},4,-9);pewRow({50.6f,25.f},{50.6f,11.8f},4,-9);pewRow({50.6f,-11.8f},{50.6f,-25.f},4,-9);
   pewRow({44,-31.2f},{5,-31.2f},4,.3f);pewRow({-5,-31.2f},{-44,-31.2f},4,.3f);pewRow({-50.6f,-25},{-50.6f,-10},4,.3f);pewRow({-50.6f,10},{-50.6f,25},4,.3f);
   pewRow({42.7f,21.5f},{42.7f,6.6f},4,-9);pewRow({42.7f,-6.6f},{42.7f,-21.5f},4,-9);pewRow({22,22.9f},{41.5f,22.9f},4,-9);}
 inline void bench(float x,float y,float z,float yaw){Place p(at(x,y,z,yaw));Paint q(hex(0xD8D2C2),PAINTWOOD);for(int i=0;i<4;i++)box(-1.05f,1.05f,.42f,.45f,-.22f+i*.125f,-.12f+i*.125f);for(int i=0;i<4;i++)box(-1.05f,1.05f,.55f+i*.115f,.64f+i*.115f,-.30f-i*.03f,-.27f-i*.03f);

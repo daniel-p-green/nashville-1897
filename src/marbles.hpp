@@ -77,6 +77,15 @@ inline Cast beast(){constexpr float B=1.45f;auto T=[&](V3 a,V3 b,float r0,float 
     T({-.04f,.66f,s*.14f},{-.34f,.98f,s*.24f},.13f,.165f,.04f,.30f);T({-.34f,.98f,s*.24f},{-.72f,1.29f,s*.31f},.165f,.050f,.05f,.42f);for(int i=0;i<3;i++)T({-.20f-.05f*i,.76f+.02f*i,s*(.23f+.01f*i)},{-.62f+.10f*i,1.14f-.13f*i,s*(.30f-.01f*i)},.040f,.026f,.012f,.6f);}
   T({.10f,1.02f,0},{.05f,1.06f,0},.145f,.150f,.03f);T({.02f,.98f,0},{-.02f,.84f,0},.13f,.13f,.05f);T({.19f,1.03f,0},{.22f,1.02f,0},.092f,.085f,.02f);T({.27f,.985f,0},{.30f,.98f,0},.058f,.050f,.02f);T({-.44f,.16f,.02f},{-.56f,.30f,.08f},.05f,.035f,.03f);T({-.56f,.30f,.08f},{-.46f,.46f,.10f},.035f,.04f,.02f);
   return cast(.044f,-2,-1e9f,0);}
+// a lion lying with raised head, facing +x. T PDF 14, first picture, shows three on the blocks of the east stair, too small for more than mass and mane;
+// the pose of the legs, the face and the tail are INFER
+inline Cast lion(){auto T=[&](V3 a,V3 b,float r0,float r1,float k,float fold=0,float n=0,float fl=1){clay(a,b,r0,r1,k,fold,n,fl);};
+  T({-.82f,.33f,0},{-.50f,.38f,0},.29f,.31f,.08f);T({-.50f,.38f,0},{.22f,.46f,0},.28f,.33f,.10f);T({.20f,.50f,0},{.40f,.84f,0},.35f,.33f,.07f,.030f,11);T({.40f,.86f,0},{.50f,.98f,0},.30f,.25f,.05f,.028f,11);
+  T({.56f,1.00f,0},{.64f,.98f,0},.185f,.165f,.03f);T({.70f,.92f,0},{.84f,.89f,0},.115f,.085f,.03f);T({.68f,1.05f,0},{.82f,.97f,0},.050f,.040f,.03f);
+  for(int s=-1;s<=1;s+=2){T({.24f,.34f,s*.22f},{.52f,.13f,s*.24f},.17f,.115f,.06f);T({.52f,.12f,s*.24f},{1.02f,.11f,s*.23f},.110f,.095f,.03f);T({1.02f,.11f,s*.23f},{1.13f,.09f,s*.23f},.115f,.095f,.03f);
+    T({-.66f,.32f,s*.20f},{-.38f,.22f,s*.32f},.25f,.15f,.06f);T({-.44f,.11f,s*.37f},{-.04f,.09f,s*.39f},.105f,.085f,.04f);T({.46f,1.18f,s*.17f},{.44f,1.24f,s*.19f},.060f,.040f,.03f);dent({.755f,1.02f,s*.085f},{.765f,1.015f,s*.10f},.026f,.022f,.015f);}
+  T({-1.02f,.22f,.05f},{-.92f,.08f,.34f},.055f,.045f,.03f);T({-.92f,.08f,.34f},{-.50f,.07f,.52f},.045f,.040f,.03f);T({-.50f,.07f,.52f},{-.36f,.08f,.53f},.070f,.045f,.03f);dent({.80f,.855f,-.06f},{.80f,.855f,.06f},.012f,.012f,.01f);
+  return cast(.040f,-2,-1e9f,0);}
 // the palmette at the peak: S17 shows a solid leaf, half again as tall as wide, toothed all round its edge, a small raised motif
 // up the middle, on a wide base that scrolls out at both sides. The ribs running to the teeth are INFER. Facing +z
 inline Cast palmette(){clay({0,.74f,-.02f},{0,1.18f,-.02f},.37f,.38f,.03f,0,0,.20f);constexpr int N=19;

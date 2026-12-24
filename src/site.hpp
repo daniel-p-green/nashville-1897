@@ -64,7 +64,11 @@ inline float groundRaw(float x,float z){
 struct Pad{float x,z,c,s,hx,hz,y,rise;}; inline Pad gPad[200]; inline int nPad=0;
 inline float padSd(const Pad&p,float x,float z){float a=x-p.x,b=z-p.z;return sdBox(a*p.c+b*p.s,-a*p.s+b*p.c,p.hx,p.hz);}
 inline float pad(V2 c,float yaw,float hx,float hz,float rise=0){Pad p{c.x,c.z,pfCos(yaw),pfSin(yaw),hx,hz,0,rise};p.y=groundRaw(c.x,c.z)+rise;if(nPad<200)gPad[nPad++]=p;else gOverflow=true;return p.y;}
-inline float ground(float x,float z){float h=groundRaw(x,z);for(int i=0;i<nPad;i++){const Pad&p=gPad[i];float e=p.hx+p.hz+10;if(abs_(x-p.x)>e||abs_(z-p.z)>e)continue;float d=padSd(p,x,z);if(d<9)h=mix(h,p.y,smooth(p.rise>.8f?p.rise*2.2f:7.5f,.6f,d));}return h;}
+// flights of steps let into a bank: the turf is cut away beneath them, and a visitor stands on the steps. Local +z runs down the flight
+struct Cut{float x,z,c,s,hw,z0,z1,y0,y1;}; inline Cut gCut[8]; inline int nCut=0;
+inline bool stepAt(float x,float z,float&h){for(int i=0;i<nCut;i++){const Cut&k=gCut[i];float a=x-k.x,b=z-k.z,u=a*k.c+b*k.s,v=-a*k.s+b*k.c;if(abs_(u)<k.hw&&v>=k.z0&&v<k.z1){h=mix(k.y0,k.y1,(v-k.z0)/(k.z1-k.z0));return true;}}return false;}
+inline float ground(float x,float z){float h=groundRaw(x,z);for(int i=0;i<nPad;i++){const Pad&p=gPad[i];float e=p.hx+p.hz+10;if(abs_(x-p.x)>e||abs_(z-p.z)>e)continue;float d=padSd(p,x,z);if(d<9)h=mix(h,p.y,smooth(p.rise>.8f?p.rise*2.2f:7.5f,.6f,d));}
+  for(int i=0;i<nCut;i++){const Cut&k=gCut[i];float a=x-k.x,b=z-k.z,u=abs_(a*k.c+b*k.s),v=-a*k.s+b*k.c;if(u<k.hw+1.4f&&v>=k.z0&&v<k.z1){float y=mix(k.y0,k.y1,(v-k.z0)/(k.z1-k.z0))-.34f;if(y<h)h=mix(y,h,smooth(k.hw+.1f,k.hw+1.4f,u));}}return h;}
 inline float builtSd(float x,float z){float d=40;for(int i=0;i<nPad;i++){const Pad&p=gPad[i];float e=p.hx+p.hz+12;if(abs_(x-p.x)>e||abs_(z-p.z)>e)continue;d=min_(d,padSd(p,x,z));}return d;}
 // ---- the walks, from the plan itself ----
 inline float gPlan[PLW*PLH],gTmp[PLW*PLH];

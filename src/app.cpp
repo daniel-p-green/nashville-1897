@@ -18,7 +18,7 @@ constexpr float SE=.6109f; // 35 degrees up, almost due west: read from the lit 
 static const V3 SUN=norm({-.777f*.8192f,.5736f,-.629f*.8192f});
 static const float ISTATE=0;
 // ---------------- walking ----------------
-static bool deckAt(float x,float z,float&h){float u=x-RX,v=z-RZ;if(abs_(u)<17.6f&&abs_(v)<RHW-.3f){h=rialtoTop(u);return true;}
+static bool deckAt(float x,float z,float&h){if(stepAt(x,z,h))return true;float u=x-RX,v=z-RZ;if(abs_(u)<17.6f&&abs_(v)<RHW-.3f){h=rialtoTop(u);return true;}
   auto pier=[&](V2 c,float yaw,float y){float cs=pfCos(yaw),sn=pfSin(yaw),a=(x-c.x)*cs+(z-c.z)*sn,b=-(x-c.x)*sn+(z-c.z)*cs;return a>-1.6f&&a<1.75f&&abs_(b)<.85f;};
   if(pier(ISLELAND,-.62f,.89f)){h=max_(.89f,ground(x,z));return true;}if(pier(EASTLAND,PI,.99f)){h=max_(.99f,ground(x,z));return true;}
   for(int i=0;i<nDeck;i++){if(deckH(gDeck[i],x,z,h)){float g=ground(x,z);h=max_(h,g);return true;}}return false;}

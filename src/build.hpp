@@ -9,7 +9,7 @@ constexpr int MW=2048,MKH=1536,IW=768; inline u8 gMask[MW*MKH*4],gMaskI[IW*IW*4]
 constexpr float MX0=-580,MZ0=-490,MSX=1260,MSZ=945,IX0=112,IZ0=-180,ISZ=50;
 inline void buildPart(int part){fr={};gC=STAFF;gM=PLASTER;auto R=[&](Range&r,auto f){r.first=nI;f();r.count=nI-r.first;};
   auto C=[&](auto f,int g=0){int i0=nI,v0=nV;f();fr={};if(nI==i0)return;if(nChunk>=400){gOverflow=true;return;}float lo[3]={1e9f,1e9f,1e9f},hi[3]={-1e9f,-1e9f,-1e9f};for(int v=v0;v<nV;v++)for(int k=0;k<3;k++){lo[k]=min_(lo[k],gV[v].p[k]);hi[k]=max_(hi[k],gV[v].p[k]);}V3 d{hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]};gChunk[nChunk++]={i0,nI-i0,(lo[0]+hi[0])*.5f,(lo[1]+hi[1])*.5f,(lo[2]+hi[2])*.5f,len(d)*.5f,g};};
-  if(part==0){nV=nI=nInst=nWant=nFlags=nObs=nCell=nPad=nChunk=0;gOverflow=false;planInit();placeSites();deckTable();rTerrain.first=nI;
+  if(part==0){nV=nI=nInst=nWant=nFlags=nObs=nCell=nPad=nCut=nChunk=0;gOverflow=false;planInit();placeSites();deckTable();rTerrain.first=nI;
     for(int J=0;J<TNZ;J+=3)for(int I=0;I<TNX;I+=4)C([&]{for(int j=J;j<J+3;j++)for(int i=I;i<I+4;i++)tile(i,j);},1);C([]{patch(112,-180,192,200,.25f,1e9f,1e9f,-1e9f,-1e9f,4);},1);C(skirt,1);rTerrain.count=nI-rTerrain.first;}
   if(part==1){rStatic.first=nI;C(parthenon);C([]{for(int k=0;k<4;k++)pyramidFace(k);});C(landing);C(kiosk);C(commerce);C(commerceShell);C(education);C(kofp);C(flagstaff);C(athena);C(negroBuilding);C(rialto);C(backdrop);
     C(agriculture);C(machinery);C(transportation);C(auditorium);C(government);C(minerals);C(history);C(childrens);C(womans);C(illinois);C(entrance);C(terminal);C(sheds);C(casino);C(states);C(vanityFair);C(grounds);C(midway);C(waterside);

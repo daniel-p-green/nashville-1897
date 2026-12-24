@@ -71,6 +71,22 @@ What the photographs show, and what is `INFER`:
 | Slat benches on the mound foot and terrace, south and east | S17, R55 | Exact number and the gaps |
 | Slat benches, north and west | None | All of it |
 
+### Pallas Athena, the gate figure, the east stair and the bandstand
+
+T is the museum tour in Books, PDF page 14. E and W are the period notices listed at the top.
+
+| Feature | Source | Inferred |
+|---|---|---|
+| Athena: raised right arm, left forearm held out, helmet, mantle rolled across the waist, square pedestal with cut corners, dentils and spreading foot | T, first and fourth pictures | The back, the face, what the left hand held, every single fold |
+| Athena's height, 40 to 41 feet with the pedestal, and that Enid Yandell made it | E, W. Another notice gives the figure alone as 25 feet, and that is what is built | How the total divides |
+| Athena faces east | E: toward the State House | The exact angle |
+| Helmeted figure with a raised arm over the main entrance | R46 | That it was the same model |
+| East stair: two flights, a landing, side blocks with a lion each, a third lion on a block in the lower flight, a pier at the north | T, first picture | The pier at the south, the lions' faces and legs, and all sizes, read against the columns |
+| Open lawn between Athena and the temple | T, first and fourth pictures | Which small evergreens stand there |
+| Bandstand: white, eight-sided, dome with an onion cupola, pointed arches in fretwork, spindle rail | T, fourth picture | The ceiling, the floor and the side away from the camera |
+
+Open question: M01 draws a long narrow strip along Broadway in Vanity Fair, crossed by solid black blocks that look like bridges. It may have been a channel or a ditch. The world shows only a strip of grass there.
+
 ## Photographed surfaces
 
 Gravel, lawn, bark, cloth, plaster and board textures are modern CC0 photographs from Poly Haven, listed in the README. They stand in for materials the 1897 pictures are too coarse to show: the size of the gravel, the weave of the cloth and the finish of the staff are all `INFER`. Beaded boarding under the pavilion roofs and plank decking on their floors are also `INFER`.
