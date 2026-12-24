@@ -21,7 +21,7 @@ inline void buildPart(int part){fr={};gC=STAFF;gM=PLASTER;auto R=[&](Range&r,aut
     R(rLow,[]{Paint p({255,255,255},GLASS);u32 a=vert({205,YLOW,-110},{0,1,0}),b=vert({655,YLOW,-110},{0,1,0}),c=vert({655,YLOW,350},{0,1,0}),d=vert({205,YLOW,350},{0,1,0});tri(a,b,c);tri(a,c,d);});}
   if(part==3){ // sort placed props into cells
     inst(0,0,0,0,1,1,1);
-    for(int k=0;k<NPROTO;k++){bool tr=(k>=TREE0&&k<=TREE3);float cs=k<=LAMPTALL?48:tr?64:k==SHRUB?30:14;constexpr int G=110;static int cnt[G*G+1];memset(cnt,0,sizeof cnt);auto id=[&](const Inst&i){int a=(int)clamp((i.x+700)/cs,0,G-1),b=(int)clamp((i.z+640)/cs,0,G-1);return b*G+a;};
+    for(int k=0;k<NPROTO;k++){bool tr=(k>=TREE0&&k<=TREE3);float cs=k<=LAMPTALL?48:tr?64:k==SHRUB?30:k>=WOOD?160:14;constexpr int G=110;static int cnt[G*G+1];memset(cnt,0,sizeof cnt);auto id=[&](const Inst&i){int a=(int)clamp((i.x+(k>=WOOD?2900:700))/cs,0,G-1),b=(int)clamp((i.z+(k>=WOOD?2900:640))/cs,0,G-1);return b*G+a;};
       for(int i=0;i<nWant;i++)if(gWant[i].kind==k)cnt[id(gWant[i].i)+1]++;for(int i=0;i<G*G;i++)cnt[i+1]+=cnt[i];int base=nInst,tot=cnt[G*G];static int cur[G*G];for(int i=0;i<G*G;i++)cur[i]=cnt[i];
       for(int i=0;i<nWant;i++)if(gWant[i].kind==k)gInst[base+cur[id(gWant[i].i)]++]=gWant[i].i;nInst+=tot;gProto[k].inst0=base;gProto[k].count=tot;
       for(int c=0;c<G*G;c++){int n=cnt[c+1]-cnt[c];if(!n)continue;float x=0,z=0,r=0;Inst*q=gInst+base+cnt[c];for(int i=0;i<n;i++){x+=q[i].x;z+=q[i].z;}x/=n;z/=n;for(int i=0;i<n;i++)r=max_(r,len(V2{q[i].x-x,q[i].z-z}));if(nCell<24000)gCell[nCell++]={k,base+cnt[c],n,x,z,r+((k>=TREE0&&k<=TREE3)?9.f:2.f)};else gOverflow=true;}}}
