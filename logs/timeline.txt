@@ -32,3 +32,4 @@ SUMMARY  phase 2: began 13:23:00, separate from the comparison figures above
 17:21:57 visitors, sculpture and surfaces combined on branch close-up: run 25/25, site 10/10; start-up work cut (crowd 1.7 s to 0.3 s, sculpture 1.0 s to 0.6 s)
 17:25:12 project moved out of iCloud to Downloads; 1,877 files verified by checksum
 18:34:53 checkpoint 10 saved at f0b85c1: run 33/33, site 10/10, browser opening 17, walk 23, compare 8, shapes 5, picture 12, speed 7; High 60 fps at six stops; peak browser memory 3719 MB against a goal of 3500; 30 s before/after film made
+19:29:37 checkpoint 11 saved at 3246727: run 36/36, site 10/10, browser opening 17, walk 26, compare 8, shapes 5, picture 12, speed 7; High 60 fps at every stop; peak browser memory 3727 MB against 3500; 19.5 MB stored, 18.4 MB compressed against 16; 30 s before/after film made
