@@ -4,9 +4,9 @@ What each part of the fairground rests on, and how sure it is. Files named here 
 
 Three grades are used in the page, on the map and in the code:
 
-- **Photographs (16 buildings):** massing and main features follow at least one 1897 photograph; position follows the engineer's plan. Sides no photograph shows are guessed to match.
-- **Descriptions (11):** the plan gives the position, 1897 text gives the character, and the look is ours.
-- **Plan only (40):** the footprint and name are real. The building on it is a plausible stand-in.
+- **Photographs (18 buildings):** massing and main features follow at least one 1897 photograph; position follows the engineer's plan. Sides no photograph shows are guessed to match.
+- **Descriptions (13):** the plan gives the position, 1897 text gives the character, and the look is ours.
+- **Plan only (36):** the footprint and name are real. The building on it is a plausible stand-in.
 
 ## Position and scale
 
@@ -116,7 +116,7 @@ Pay stands, talkers' platforms, painted cloths, folding boards, crates, ladders 
 
 **Not built:** Old Vienna, the Schlitz pavilion and the sod house, all named on G p.86 or M01, have no plot in the world yet.
 
-The photographs in E would support raising the Cyclorama from "plan only" and the Chutes from "descriptions" to "photographs". G would support raising Edison's Mirage and the Streets of Cairo from "plan only" to "descriptions". The counts at the top and the grades on the page have not been changed.
+On 23 December 2026 the Cyclorama and the Chutes were raised to "photographs" on the strength of E p.40, and Edison's Mirage and two Streets of Cairo plots to "descriptions" from G. The counts at the top and the grades on the page include this.
 
 ## Photographed surfaces
 

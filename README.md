@@ -78,7 +78,7 @@ The visitors' bodies start from the base mesh and shape files of [MakeHuman](htt
 
 ## Picking it up again
 
-Read the ledger, then `make test`. The next jobs, in order: people from real body shapes; the 40 plan-only buildings, starting with Vanity Fair, where M01 also shows a long narrow strip with crossings that nobody has explained; the Knights of Pythias conflict in S29; interiors.
+Read the ledger, then `make test`. The next jobs, in order: fuller crowds and more varied faces; the remaining plan-only buildings; the Knights of Pythias conflict in S29; interiors.
 
 ## How changes land
 
