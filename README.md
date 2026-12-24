@@ -69,12 +69,14 @@ The photographs come from [Poly Haven](https://polyhaven.com) under CC0 1.0: `wh
 - `src/` the world and renderer. `plan.hpp` is the traced plan, `fair.hpp` and `quarter.hpp` the buildings, `plants.hpp` the planting, `shaders.hpp` the materials and light.
 - `web/` the page. `places.js` holds the stops and their text. `local-reference/` holds photograph copies and is for this computer only.
 - `evidence/ledger.md` what is documented and what is guessed.
-- `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` the first full fairground; `07-light-and-people` this version.
+- `checkpoints/03-s36-milestone` the finished shoreline proof; `06-walkable-fairground` the first full fairground; `09-photographed-surfaces` the version every check is compared with; `10-close-up` this version, with sculpture, sound, grown trees, bounced light and the opening from 2026.
+- `docs/PRODUCT.md`, `docs/DESIGN.md`, `docs/PERFORMANCE.md` what good looks like and the speed goals.
+- `tools/verify/` the one way to check a version: `verify.sh pictures`, `page`, `speed`, `film`, `report`. Results are in `evidence/verify/`.
 - `logs/timeline.txt` setup and working times.
 
 ## Picking it up again
 
-Read the ledger, then `make test`. The next jobs, in order: the 40 plan-only buildings, starting with Vanity Fair; the Knights of Pythias conflict in S29; interiors.
+Read the ledger, then `make test`. The next jobs, in order: people from real body shapes; the 40 plan-only buildings, starting with Vanity Fair, where M01 also shows a long narrow strip with crossings that nobody has explained; the Knights of Pythias conflict in S29; interiors.
 
 ## How changes land
 

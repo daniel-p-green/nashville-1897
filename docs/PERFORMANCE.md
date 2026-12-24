@@ -24,6 +24,6 @@ The orchestrating session owns these. They are measured after every integration 
 
 ## Budgets for work in progress
 
-The world holds at most 3,000,000 vertices; it uses 2,529,240. People may add 500,000 in place of the old ones, trees 150,000, Vanity Fair 130,000, the opening 60,000. That does not all fit, so each piece reports its count before it is combined.
+The world holds at most 3,000,000 vertices; it uses 2,611,696 with the trees, statues, stair and opening in. People may add 200,000 net of the old ones and Vanity Fair 130,000. Each piece reports its count before it is combined.
 
 Latest results: the newest folder in `evidence/verify/`.

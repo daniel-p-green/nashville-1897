@@ -25,7 +25,15 @@ def turn():  # heavy drawing takes turns with the browser checks, through the sa
             if time.time()-t>1500:sys.exit('the graphics card was busy for 25 minutes')
             time.sleep(1.5)
     atexit.register(lambda:os.path.isdir(L) and os.rmdir(L));signal.signal(signal.SIGTERM,lambda *a:sys.exit(1))
-def ff(*a):sp.run(['ffmpeg','-v','error','-y',*a],check=True)
+# labels need an ffmpeg that can draw text; not every one on this Mac can, and which comes first depends on the shell
+def labeller():
+    c=[os.path.join(d,'ffmpeg') for d in os.environ.get('PATH','').split(':')+['/opt/homebrew/opt/ffmpeg@6/bin','/opt/homebrew/opt/ffmpeg-full/bin']]
+    for x in dict.fromkeys(c):
+        if os.access(x,os.X_OK) and ' drawtext ' in sp.run([x,'-hide_banner','-filters'],capture_output=True,text=True).stdout:return x
+    sys.exit('no ffmpeg on this computer can draw text (needed for the labels)')
+FF=None
+def ff(*a):
+    global FF;FF=FF or labeller();sp.run([FF,'-v','error','-y',*a],check=True)
 def build(root,out):
     src=[os.path.join(root,'src',f) for f in os.listdir(os.path.join(root,'src'))]+[f'{HERE}/still.cpp']
     if os.path.exists(out) and os.path.getmtime(out)>max(map(os.path.getmtime,src)):return
