@@ -12,7 +12,7 @@ HERE='tools/verify';SDL='/opt/homebrew/opt/sdl3';R=next((p+'Research' for p in (
 def git(*a):return sp.run(['git',*a],capture_output=True,text=True).stdout.strip()
 def opt(k,d):return sys.argv[sys.argv.index(k)+1] if k in sys.argv else d
 def latest():
-    c=sorted(d for d in os.listdir('checkpoints') if os.path.exists(f'checkpoints/{d}/web/ao.bin') and os.path.exists(f'checkpoints/{d}/src/native.cpp'));return 'checkpoints/'+c[-1] if c else None
+    c=sorted(d for d in (os.listdir('checkpoints') if os.path.isdir('checkpoints') else []) if os.path.exists(f'checkpoints/{d}/web/ao.bin') and os.path.exists(f'checkpoints/{d}/src/native.cpp'));return 'checkpoints/'+c[-1] if c else None
 RUN=opt('--run',git('rev-parse','--short','HEAD')+('' if not git('status','--porcelain','--','src','web') else '-edited'))
 CAP=f'captures/verify/{RUN}';EV=f'evidence/verify/{RUN}';BEFORE=opt('--before',latest())
 os.makedirs(CAP,exist_ok=True);os.makedirs(EV,exist_ok=True);os.makedirs('out/verify',exist_ok=True)

@@ -82,11 +82,7 @@ inline void arbor(float x0,float x1,float z0,float z1){ // trellised walk with g
 inline void fence(){ // tall board fence round the grounds; gaps only at the entrances
   constexpr int N=sizeof(BOUND)/sizeof(V2);for(int i=0;i<N;i++){V2 a=BOUND[i],b=BOUND[(i+1)%N];if(i==N-1)break;V2 d=b-a;float L=len(d);int n=max_(1,(int)(L/3.6f));for(int k=0;k<n;k++){V2 p=a+d*((float)k/n),q=a+d*((float)(k+1)/n);V2 m=(p+q)*.5f,e=M(892,952);if(len(m-e)<11.5f||waterSd(m.x,m.z)<1||lowSd(m.x,m.z)<1.2f)continue;float y=ground(m.x,m.z),yaw=pfAtan2(d.z,d.x);Place f(at(m.x,y,m.z,yaw));float h=L/n*.5f;{Paint w(hex(0xA89A7C),CLAP);box(-h,h,-.6f,2.5f,-.03f,.03f);}Paint w(hex(0x93866c),PAINTWOOD);box(-h-.07f,-h+.07f,-.5f,2.6f,-.12f,.0f);block(-h,h,-.2f,.2f);}}
   Place g(gSite[S_ENT]);for(int s=-1;s<=1;s+=2){V3 e=W({s*6.8f,0,.6f});V2 a{e.x,e.z},b=len(V2{e.x,e.z}-BOUND[0])<len(V2{e.x,e.z}-BOUND[N-1])?BOUND[0]:BOUND[N-1];V2 d=b-a;float L=len(d);int n=max_(1,(int)(L/2.6f+.5f));for(int k=0;k<n;k++){V2 m=a+d*((k+.5f)/n);Place f(at(m.x,ground(m.x,m.z),m.z,pfAtan2(d.z,d.x)));float h=L/n*.5f;{Paint w(hex(0xA89A7C),CLAP);box(-h,h,-.6f,2.5f,-.03f,.03f);}Paint w(hex(0x93866c),PAINTWOOD);box(-h-.07f,-h+.07f,-.5f,2.6f,-.12f,.0f);block(-h,h,-.2f,.2f);}}}
-inline void rockCastle(){ // Blue Grotto (R45 shows the rock island and its castle tower; openings INFER)
-  V2 b=P(800,322);float g=ground(b.x,b.z);Place f(at(b.x,g-.4f,b.z,.35f));Rng r{77};{Paint p(hex(0x8f8676),ROCK);for(int i=0;i<150;i++){float a=r.r(0,2*PI),q=sqrt_(r.f());float x=q*11.5f*pfCos(a),z=q*9*pfSin(a);if(abs_(z)<1.7f)continue;float top=5.4f*(1-q*q)+.6f;V3 wq=W({x,0,z});float gy=ground(wq.x,wq.z)-fr.y;blob({x,min_(gy,0.f)+r.r(-.3f,top-min_(gy,0.f)),z},{r.r(1.1f,2.6f),r.r(.8f,1.9f),r.r(1.1f,2.6f)},10,7,.38f,i);}}
-  {Paint p(hex(0xA19781),ROCK);for(int s=-1;s<=1;s+=2)box(-9,9,0,3.2f,s*2.1f-.5f,s*2.1f+.5f,2);box(-9,9,3.2f,4,-2.6f,2.6f,2);{Paint w(hex(0x2d4f78),GLASS);quad({-8.8f,.12f,-1.6f},{8.8f,.12f,-1.6f},{8.8f,.12f,1.6f},{-8.8f,.12f,1.6f},{0,1,0},3);}
-    box(-6.5f,6.5f,4,4.5f,-5.5f,5.5f,3);for(int k=0;k<4;k++){float a=k&1?5.3f:6.3f,c=k&1?6.3f:5.3f;Place q(sub(fr,0,4.5f,0,k*PI/2));for(int i=0;i<5;i++){float x=mix(-a,a,i/4.f);box(x-.3f,x+.3f,0,3.1f,c-.3f,c+.3f);}box(-a-.3f,a+.3f,3.1f,3.7f,c-.3f,c+.3f);for(int i=0;i<9;i++)if(i%2==0)box(mix(-a-.3f,a+.3f,i/9.f),mix(-a-.3f,a+.3f,(i+1)/9.f),3.7f,4.4f,c-.25f,c+.3f);box(-a,a,0,.95f,c-.12f,c+.12f);}box(-6.3f,6.3f,7.6f,7.8f,-5.3f,5.3f);}
-  Paint p(hex(0x8f8676),ROCK);RY q[]={{4.2f,-3.5f},{3.4f,0},{2.6f,3},{2.2f,12.5f},{2.7f,12.9f},{2.7f,14.2f},{2.2f,14.2f},{2.2f,13.4f},{0,13.4f}};lathe(q,16,-7.4f,-4.6f);for(int i=0;i<8;i++){float t=2*PI*i/8;Place v(sub(fr,-7.4f+2.45f*pfCos(t),14.2f,-4.6f+2.45f*pfSin(t),t));box(-.25f,.25f,0,.65f,-.42f,.42f);}{Paint d(hex(0x211d1a),PAINTWOOD);for(int i=0;i<3;i++){float t=.8f+i*2.f;Place v(sub(fr,-7.4f+2.36f*pfCos(t),7.f+i*1.6f,-4.6f+2.36f*pfSin(t),t-PI/2));box(-.22f,.22f,0,1.2f,-.12f,.05f);}}pole(-7.4f,13.4f,-4.6f,5,FL_R,2);block4(11,8.4f);}
+inline void rockCastle(){westCastle();} // see west.hpp
 // ---- bridges people can walk over; the walker uses the same table ----
 struct Deck{V2 a,b;float hw,rise,ya,yb;int kind;}; inline Deck gDeck[12]; inline int nDeck=0;
 inline void deck(V2 a,V2 b,float hw,float rise,int kind){gDeck[nDeck++]={a,b,hw,rise,ground(a.x,a.z),ground(b.x,b.z),kind};}
@@ -102,8 +98,8 @@ inline void grounds(){
   {V2 b=M(768,596);Place f(at(b.x,gPad[S_BAND].y,b.z));bandstand();}
   // sculpture between the cotton and tobacco fields (M01 prints columns and statues here)
   for(int i=0;i<2;i++){V2 b=M(i?703.f:689.f,263);Place f(at(b.x,ground(b.x,b.z),b.z));Paint p(IVORY,PLASTER);box(-1.3f,1.3f,-.3f,.8f,-1.3f,1.3f);col(0,0,.55f,.8f,8.6f,DORIC);box(-.7f,.7f,8.6f,9,-.7f,.7f);statue(0,9,0,2.6f,i+700);}
-  // mermaid / shepherd-boy groups on Lily Lake (S30); positions INFER
-  for(int i=0;i<2;i++){V2 b=i?QN(212,650):QN(232,480);float y=max_(-.2f,ground(b.x,b.z));Place f(at(b.x,y,b.z,i*2.f));{Paint r(hex(0x8f8676),ROCK);for(int k=0;k<9;k++){Rng q{(u32)k+i*20};blob({q.r(-1.1f,1.1f),q.r(-.2f,.6f),q.r(-1.1f,1.1f)},{q.r(.5f,.9f),q.r(.35f,.6f),q.r(.5f,.9f)},8,6,.3f,k);}}statue(0,.7f,0,2.0f,i+800);block4(1.3f,1.3f);}
+  // stand-in for the Shepherd Boy and Mermaid on Lily Lake (S30 shows one group); position INFER, kept out of S29, which does not show it
+  for(int i=1;i<2;i++){V2 b=i?QN(212,650):QN(232,480);float y=max_(-.2f,ground(b.x,b.z));Place f(at(b.x,y,b.z,i*2.f));{Paint r(hex(0x8f8676),ROCK);for(int k=0;k<9;k++){Rng q{(u32)k+i*20};blob({q.r(-1.1f,1.1f),q.r(-.2f,.6f),q.r(-1.1f,1.1f)},{q.r(.5f,.9f),q.r(.35f,.6f),q.r(.5f,.9f)},8,6,.3f,k);}}statue(0,.7f,0,2.0f,i+800);block4(1.3f,1.3f);}
   // Minerals and Forestry: the 36 ft granite shaft at its north door (guide)
   {V3 q;{Place f(gSite[S_MIN]);q=W({-66,0,3});}Place f(at(q.x,ground(q.x,q.z),q.z));Paint p(hex(0x9c958a),ROCK);box(-1.3f,1.3f,-.3f,1,-1.3f,1.3f);RY s[]={{.86f,1},{.62f,10.2f},{0,11}};lathe(s,4,0,0,PI/4);block4(1.4f,1.4f);}
   // Agriculture: urns and statuary on the lake terrace
@@ -119,45 +115,7 @@ inline void grounds(){
   rockCastle();bridges();fence();}
 
 // Commerce (S16, R40, R41, M01): arcaded wings, four domed corner pavilions, a pedimented east portico with Mercury, and the west annex. The drum and dome stay in world.hpp, where S36 fixed them.
-inline void commerceShell(){Place f(at(-208,3.4f,0));Paint p(IVORY,PLASTER);constexpr float X0=34,X1=78,Z0=-82,Z1=86,H=10.2f,T=16.8f;
-  auto side=[&](float cx,float cz,float yaw,float L,float h,int n,float w,float spring,bool aw){Place q(sub(fr,cx,0,cz,yaw));arcadeWall(-L,L,-.6f,h,n,w,1.3f,spring,true,.55f,GLASSD);
-    for(int i=0;i<=n;i++){float x=mix(-L,L,(float)i/n);box(x-.38f,x+.38f,-.6f,h-1.5f,0,.26f);box(x-.46f,x+.46f,h-2.0f,h-1.6f,0,.34f);box(x-.48f,x+.48f,-.6f,.5f,0,.36f);}
-    for(int i=0;i<n;i++){float x=mix(-L,L,(i+.5f)/n);box(x-w*.5f-.12f,x+w*.5f+.12f,1.08f,1.3f,0,.24f);box(x-.2f,x+.2f,spring+w*.5f-.1f,spring+w*.5f+.62f,0,.22f);u32 k=hash((u32)(i*31+(int)cx*7+(int)cz*3+(int)(yaw*9)+900));if(aw&&k%5<2)awning(x-w*.5f,x+w*.5f,spring+.2f,.1f,1.7f+.1f*(k>>8&7),1.1f,CANV);}
-    box(-L,L,-.6f,.35f,0,.3f,6);box(-L,L,h-1.5f,h-1.0f,0,.3f,6);box(-L,L,h-1.0f,h-.45f,0,.2f,6);box(-L-.3f,L+.3f,h-.45f,h-.2f,-.3f,.6f,6);box(-L-.5f,L+.5f,h-.2f,h+.1f,-.3f,.9f,6);int m=(int)(L*2/.62f);for(int i=0;i<m;i++){float x=mix(-L,L,(i+.5f)/m);box(x-.11f,x+.11f,h-.68f,h-.45f,.2f,.5f);}};
-  for(int s=-1;s<=1;s+=2){float za=s<0?Z0+13:19.5f,zb=s<0?-19.5f:Z1-13,m=(za+zb)/2,L=(zb-za)/2;core(X0,X1,-.6f,H,za,zb,.57f,.57f,7);for(int d=-1;d<=1;d+=2)side(d>0?X1:X0,m,d>0?-PI/2:PI/2,L,H,(int)(2*L/5.f),3.3f,5.4f,true);
-    {Paint t(SLATE,ROOF);box(X0-.2f,X1+.2f,H,H+.16f,za,zb,8);}box(X0+8,X1-8,H+.1f,H+3.1f,za,zb,6);for(int d=-1;d<=1;d+=2){Place q(sub(fr,d>0?X1-8:X0+8,0,m,d>0?-PI/2:PI/2));windowsRow(-L,L,(int)(L*2/2.6f),1.7f,H+.9f,H+2.4f,.02f,3,2);box(-L,L,H+2.8f,H+3.2f,0,.4f,8);}gable(X0+7.4f,X1-7.4f,za,zb,H+3.1f,4.2f,SLATE,true);
-    {Place q(sub(fr,(X0+X1)/2,0,0));for(int i=0;i<3;i++)pole(21.5f,H+.1f,mix(za+4,zb-4,i/2.f),5.5f,i&1?FL_B:FL_R,1.9f);}}
-  // corner towers: height, impost line and pale finialled dome measured on the north-east one through the solved S39 camera; the other two repeat it (INFER)
-  for(int s=-1;s<=1;s+=2)for(int d=-1;d<=1;d+=2){if(s<0&&d<0)continue;Place c(sub(fr,d>0?X1-6.4f:X0+6.4f,0,s>0?Z1-6.5f:Z0+6.5f));constexpr float R=7.3f,T=19.8f;core(-R,R,-.6f,T,-R,R,.57f,.57f,5);
-    for(int k=0;k<4;k++){Place q(sub(fr,0,0,0,k*PI/2));Place v(sub(fr,0,0,R));arcadeWall(-R,R,-.6f,H-.2f,1,4.4f,1.3f,5.2f,true,.55f,GLASSD);if((k+d+s)&1)awning(-2.2f,2.2f,5.4f,.1f,2.1f,1.3f,CANV);for(int e=-1;e<=1;e+=2){box(e*6.6f-.65f,e*6.6f+.65f,-.6f,H-1.4f,0,.3f);box(e*3.6f-.4f,e*3.6f+.4f,-.6f,H-1.4f,0,.24f);box(e*6.6f-.6f,e*6.6f+.6f,H+.6f,T-1.4f,0,.3f);box(e*3.1f-.35f,e*3.1f+.35f,H+.6f,T-1.4f,0,.24f);}
-      box(-R-.2f,R+.2f,H-1.4f,H-.3f,0,.34f);box(-R-.8f,R+.8f,H-.3f,H+.1f,-.3f,.95f);box(-R,R,H+.1f,H+.65f,0,.36f);arcadeWall(-R,R,H-.2f,T,1,4.7f,H+2.2f,H+5.0f,true,.55f,GLASSD);box(-R-.2f,R+.2f,T-1.4f,T-.4f,0,.34f);box(-R-.9f,R+.9f,T-.4f,T+.05f,-.4f,1.0f);
-      gable(-R-.9f,R+.9f,-R+1,1.0f,T+.05f,2.5f,SLATE,false,.36f);balus(-1.7f,1.7f,H+.1f,.3f,.8f,1);}
-    RY b[]={{5.5f,T},{5.5f,T+1.6f},{5.9f,T+1.7f},{5.9f,T+2.0f}};lathe(b,32,0,0);domeOn(0,0,T+2.0f,5.6f,3.0f,hex(0xCFC6B4),TILE,32);RY l[]={{.75f,T+4.9f},{.6f,T+5.3f},{.2f,T+5.7f},{0,T+6.6f}};lathe(l,14,0,0);}
-  // middle block and the portico
-  core(X0,X1,-.6f,T+.6f,-19.5f,19.5f,.57f,.57f,6);for(int d=-1;d<=1;d+=2)for(int s=-1;s<=1;s+=2){float a=s*15.3f;Place q(sub(fr,d>0?X1:X0,0,a,d>0?-PI/2:PI/2));for(int l=0;l<2;l++)arcadeWall(-4.2f,4.2f,l?H:-.6f,l?T+.6f:H,1,2.7f,l?H+1.1f:1.3f,l?H+3.3f:5.4f,true,.55f,GLASSD);box(-4.2f,4.2f,H-1.2f,H+.1f,0,.4f);for(int e=-1;e<=1;e+=2)box(e*3.8f-.42f,e*3.8f+.42f,-.6f,T-1,0,.3f);box(-4.4f,4.4f,T-1,T+.2f,0,.4f);box(-4.6f,4.6f,T+.2f,T+.7f,-.4f,1.0f);}
-  {Place q(sub(fr,X0,0,0,PI/2));arcadeWall(-11.1f,11.1f,-.6f,T+.6f,3,3.4f,1.3f,8.4f,true,.55f,GLASSD);box(-11.2f,11.2f,T+.2f,T+.7f,-.4f,1.0f);}
-  {Paint t(SLATE,ROOF);box(X0-.1f,X1+.1f,T+.6f,T+.8f,-19.6f,19.6f,8);}balus(X0+1,X1-1,T+.8f,19.2f,1.0f,9);balus(X0+1,X1-1,T+.8f,-19.2f,1.0f,9);
-  {Place q(sub(fr,X1,0,0,-PI/2));box(-11.2f,11.2f,-1.4f,0,-1,13.4f,5);box(-11.1f,11.1f,0,14.2f,-1,7.3f,5);{Place v(sub(fr,0,0,9.2f));arcadeWall(-11.1f,11.1f,0,14.2f,3,4.0f,.02f,8.0f,true,1.6f,GLASSD,false,0);for(int i=-1;i<=1;i++){door(i*7.4f,2.6f,0,4.0f,-1.45f);{Paint b(BOARDW,PAINTWOOD);box(i*7.4f-2,i*7.4f+2,4.2f,4.5f,-1.6f,-1.35f);}}
-      for(int i=0;i<4;i++){float x=-9.9f+i*6.6f;col(x-(i==0?.75f:i==3?-.75f:.55f)*0,1.55f,.72f,0,12.9f,DORIC);}for(int i=0;i<4;i++){float x=-9.9f+i*6.6f;box(x-.8f,x+.8f,0,12.9f,0,.32f);}}
-    for(int e=-1;e<=1;e+=2){Place v(sub(fr,e*11.1f,0,4.1f,e>0?-PI/2:PI/2));arcadeWall(-5.1f,5.1f,0,14.2f,2,2.6f,1.6f,7.8f,true,.05f,GLASSD);box(-5.1f,5.1f,12.9f,14.2f,0,.3f);}
-    entab(-11.5f,11.5f,-1,11.7f,12.9f,2.9f,1.1f,1);gable(-12.6f,12.6f,-1,12.8f,15.8f,4.1f,SLATE,true,.5f);cartouche(0,17.2f,12.35f,1.5f);for(int e=-1;e<=1;e+=2){cartouche(e*3.4f,16.9f,12.3f,.9f);cartouche(e*6.2f,16.6f,12.3f,.6f);}
-    box(-.8f,.8f,20.1f,21.0f,11.2f,12.8f);statue(0,21,12.f,3.6f,77,hex(0x9a8a5e));stairs(-10.4f,10.4f,0,-2.1f,13.4f,.4f);block(-11.2f,11.2f,-1,9.3f);for(int e=-1;e<=1;e+=2){box(e*10.9f-.6f,e*10.9f+.6f,-2.4f,.6f,13.2f,17.6f);urn(e*10.9f,.6f,16.6f,1.5f,IVORY,true);}}
-  // the open north-west porch, column by column from S39: front at z -81.4, columns at x 45, 48, 55.5 and 59.5, pedestals 2.1 m, columns to 8.2 m, cornice 9.1 m. The lettering on its pediment cannot be read, so it is left blank
-  {side(56,73,0,8.4f,H,3,3.3f,5.4f,false);side(49,-69,PI,15,H,5,3.3f,5.4f,false);constexpr float Z=-81.4f;box(44,60.6f,-.6f,.28f,-82.3f,-69,4);
-    auto ped=[&](float x,float z,float hx,float hz){box(x-hx-.12f,x+hx+.12f,.28f,.62f,z-hz-.12f,z+hz+.12f);box(x-hx,x+hx,.62f,1.85f,z-hz,z+hz);box(x-hx-.13f,x+hx+.13f,1.85f,2.1f,z-hz-.13f,z+hz+.13f);block(x-hx,x+hx,z-hz,z+hz);};
-    auto c=[&](float x,float z){col(x,z,.40f,2.1f,8.2f,IONIC,false);};
-    ped(45.6f,Z+.65f,1.15f,1.2f);c(45.05f,Z);c(46.25f,Z);c(45.05f,Z+1.25f);ped(48.9f,Z,.58f,.58f);c(48.9f,Z);ped(55.3f,Z,.58f,.58f);c(55.3f,Z);ped(59.0f,Z,1.15f,.58f);c(58.45f,Z);c(59.6f,Z);
-    ped(45.05f,-73.9f,.58f,1.15f);c(45.05f,-74.5f);c(45.05f,-73.3f);
-    box(44.5f,60.4f,8.2f,8.85f,-81.95f,-80.85f,4);box(44.5f,45.6f,8.2f,8.85f,-81.0f,-69,4);box(43.95f,60.6f,8.85f,9.1f,-82.5f,-69,4);
-    box(44.7f,60.4f,9.1f,10.35f,-81.8f,-81.35f,4);box(44.7f,45.15f,9.1f,10.35f,-81.4f,-69,4);box(44.55f,60.5f,10.35f,10.5f,-81.95f,-81.2f,4);box(44.55f,45.3f,10.35f,10.5f,-81.4f,-69,4);
-    for(int e=0;e<2;e++){float x=e?55.3f:48.9f;box(x-.5f,x+.5f,9.1f,11.2f,-82.0f,-81.2f);box(x-.62f,x+.62f,11.2f,11.4f,-82.12f,-81.1f);}
-    V3 q{48.5f,11.4f,-81.65f};for(int k=1;k<=20;k++){float t=k/20.f,x=mix(48.5f,55.7f,t),y=11.4f+1.55f*pfSin(PI*t);V3 e{x,y,-81.65f};quad({q.x,10.4f,-81.8f},{x,10.4f,-81.8f},{x,y,-81.8f},{q.x,q.y,-81.8f},{0,0,-1});quad({q.x,10.4f,-81.4f},{x,10.4f,-81.4f},{x,y,-81.4f},{q.x,q.y,-81.4f},{0,0,1});beam(q,e,.72f,.22f);q=e;}
-    RY f[]={{.34f,12.9f},{.2f,13.2f},{.28f,13.6f},{.1f,13.9f},{0,14.2f}};lathe(f,10,52.1f,-81.6f);
-    {Paint t(SLATE,ROOF);box(45.1f,60.4f,9.1f,9.25f,-81.4f,-69,4);}}
-  block(X0-1.2f,X1+1.2f,-70,Z1+1.2f);block(63.3f,X1+1.2f,Z0-1.2f,-69);block(-11,34,-23,39);
-  // west annex for the foreign exhibits
-  {constexpr float A=-10,B=34,C=-22,D=38,h=8.6f;core(A,B,-.6f,h,C,D,.57f,.57f,7);side(A,(C+D)/2,PI/2,(D-C)/2,h,11,3.0f,4.6f,true);side((A+B)/2,D,0,(B-A)/2,h,8,3.0f,4.6f,true);side((A+B)/2,C,PI,(B-A)/2,h,8,3.0f,4.6f,false);Paint t(SLATE,ROOF);hip(A,B,C,D,h+.1f,4.6f,20);}
-}
+inline void commerceShell(){westCommerce();} // see west.hpp
 
 // trodden yards inside the Vanity Fair enclosures
 constexpr u8 YARDS[]={S_CHIN,S_PLANT,S_CABINS,S_SEESAW,S_CAIRO,S_WILD};constexpr float HOOPS[]={.08f,.26f,.55f,.72f};constexpr u8 CAFES[]={S_REST,S_ROOF,S_CAIRO3};
