@@ -1,0 +1,56 @@
+before: checkpoints/09-photographed-surfaces
+[after] world bba0bbf2  vertices 2611696  level 2  baked light yes
+still captures/verify/f0b85c1/athena.after.png  ground 1.99  walkable 1
+still captures/verify/f0b85c1/bandstand.after.png  ground 1.35  walkable 1
+stop captures/verify/f0b85c1/crowd-gate.after.png
+stop captures/verify/f0b85c1/crowd-general.after.png
+stop captures/verify/f0b85c1/parthenon.after.png
+stop captures/verify/f0b85c1/womans.after.png
+stop captures/verify/f0b85c1/negro-building.after.png
+stop captures/verify/f0b85c1/illinois.after.png
+stop captures/verify/f0b85c1/vanity-fair.after.png
+stop captures/verify/f0b85c1/close-people.after.png
+still captures/verify/f0b85c1/close-porch.after.png  ground 2.58  walkable 1
+
+[after] world bba0bbf2  vertices 2611696  level 2  baked light yes
+still captures/verify/f0b85c1/s36.after.png  ground 1.42  walkable 1
+
+[after] world bba0bbf2  vertices 2611696  level 2  baked light yes
+still captures/verify/f0b85c1/s29.after.png  ground 1.45  walkable 1
+
+[after] world bba0bbf2  vertices 2611696  level 2  baked light yes
+still captures/verify/f0b85c1/s39.after.png  ground 4.82  walkable 0
+
+[before] world f534417a  vertices 2090733  level 2  baked light yes
+still captures/verify/f0b85c1/athena.before.png  ground 1.99  walkable 1
+still captures/verify/f0b85c1/bandstand.before.png  ground 1.35  walkable 1
+stop captures/verify/f0b85c1/crowd-gate.before.png
+stop captures/verify/f0b85c1/crowd-general.before.png
+stop captures/verify/f0b85c1/parthenon.before.png
+stop captures/verify/f0b85c1/womans.before.png
+stop captures/verify/f0b85c1/negro-building.before.png
+stop captures/verify/f0b85c1/illinois.before.png
+stop captures/verify/f0b85c1/vanity-fair.before.png
+stop captures/verify/f0b85c1/close-people.before.png
+still captures/verify/f0b85c1/close-porch.before.png  ground 2.58  walkable 1
+
+[before] world f534417a  vertices 2090733  level 2  baked light yes
+still captures/verify/f0b85c1/s36.before.png  ground 1.42  walkable 1
+
+[before] world f534417a  vertices 2090733  level 2  baked light yes
+still captures/verify/f0b85c1/s29.before.png  ground 1.45  walkable 1
+
+[before] world f534417a  vertices 2090733  level 2  baked light yes
+still captures/verify/f0b85c1/s39.before.png  ground 4.82  walkable 0
+
+[standard] world bba0bbf2  vertices 2611696  level 1  baked light yes
+stop captures/verify/f0b85c1/parthenon.standard.png
+stop captures/verify/f0b85c1/negro-building.standard.png
+stop captures/verify/f0b85c1/vanity-fair.standard.png
+stop captures/verify/f0b85c1/close-people.standard.png
+
+[film] world bba0bbf2  vertices 2611696  level 3  baked light yes
+stop captures/verify/f0b85c1/parthenon.film.png
+stop captures/verify/f0b85c1/negro-building.film.png
+stop captures/verify/f0b85c1/vanity-fair.film.png
+stop captures/verify/f0b85c1/close-people.film.png

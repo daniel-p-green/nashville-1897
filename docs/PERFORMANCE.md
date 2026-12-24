@@ -27,3 +27,9 @@ The orchestrating session owns these. They are measured after every integration 
 The world holds at most 3,000,000 vertices; it uses 2,611,696 with the trees, statues, stair and opening in. People may add 200,000 net of the old ones and Vanity Fair 130,000. Each piece reports its count before it is combined.
 
 Latest results: the newest folder in `evidence/verify/`.
+
+## Found on 23 December 2026
+
+- **Memory ran away in Chrome on a Mac (over 100 GB asked for within seconds).** WebGL takes a triangle's flat value from its last corner; Apple's Metal takes it from the first. The browser made up the difference by rewriting the world's 8.3 million indices, draw after draw. `web/shell.js` now asks for the first corner (`WEBGL_provoking_vertex`), and `tests/run.mjs` checks that all three corners agree. It most likely caused the stalls in the opening (they stopped with the fix) and may explain the full swap on this Mac. Checkpoint 09 has the same fault.
+- **A page that never opened.** The browser refuses `?:` between structures in a shader; native drawing accepts it. Run `verify.sh page --parts walk` after every shader change.
+- If a measurement looks wrong, first see whether another session is using a browser: the lock lets one run at a time, but a loop in another session can hold up every other check.

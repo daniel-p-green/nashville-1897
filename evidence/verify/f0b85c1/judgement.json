@@ -1,0 +1,118 @@
+{
+ "s36": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Roofline matches the photograph. Turf now reads as mown lawn, not tall blades. The photograph has denser, darker planting at the front and the building sits a little lower in our frame."
+ },
+ "s39": {
+  "silhouette": false,
+  "placement": false,
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "The bare 'sea' behind the grounds is gone: wooded hills, fields and houses. Still wrong: the Education building has no paired arched windows, lantern roof or rich cornice; the tower at the right has the wrong dome and windows; the road that crosses in front is lawn with too many trees on it."
+ },
+ "s29": {
+  "silhouette": false,
+  "placement": false,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "The trees that hid this view are gone and pyramid and castle tower now stand clear. The building in front of the pyramid needs a columned porch and a pale ribbed dome, not an orange one. The tower is too short and thick. The dense reeds at the front are missing."
+ },
+ "athena": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Was a mannequin with a spear and shield, which no source shows. Now the raised arm, helmet, rolled mantle and cut-corner pedestal of the photograph, with the lion stair behind. Up close the face, hands and folds are still soft, and there are more evergreens than the photograph shows."
+ },
+ "bandstand": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Was a red-roofed shelter. Now white with dome, onion cupola and pointed fretwork arches. The dome shows hard facets where the photograph is smooth, and nobody is playing or listening."
+ },
+ "crowd-gate": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "The gate reads as the photograph does and the light under it is warm instead of brown. It is almost deserted: the photograph has dozens of people at the booths, we have one man. ADMISSION is in blocky letters."
+ },
+ "crowd-general": {
+  "silhouette": false,
+  "placement": false,
+  "proportion": false,
+  "material": true,
+  "light": true,
+  "note": "The castle tower should be taller and thinner on a larger mound. The photograph is full of people; ours has two. The Negro Building and Agriculture do not line up behind the mound as they should."
+ },
+ "parthenon": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Closest view we have. The pediment is now sculpture, and benches and lions are in. The front is in shade at our hour, sunlit in the photograph. Fountain jets are solid white lines."
+ },
+ "womans": {
+  "silhouette": false,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": false,
+  "note": "From our stop the roof pavilion that makes this building recognisable is out of sight. The front is flat grey shade. The steps are clear of grass now."
+ },
+ "negro-building": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Good match in towers, arches and roof frame, and in the reflection. One large tree still covers the right wing, where the photograph shows open bank. The water is choppier than the photograph's."
+ },
+ "illinois": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "Good match in shape. The dome should have open ribs with dark panels between, not pale tiles. The lettering over the door is blocky."
+ },
+ "vanity-fair": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "No photograph at this spot. The weakest place in the fair: plain walls, blocky lettering, target-like posters, almost nobody there. The grass strip follows a strip on the 1897 plan that has crossings and may have been a channel."
+ },
+ "close-people": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": false,
+  "material": false,
+  "light": true,
+  "note": "Much better than before, but still dolls: long tube necks, narrow faces, balloon sleeves without weight. New people from real body shapes are being made separately and are not in this version."
+ },
+ "close-porch": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Stone, benches and turf hold up at arm's length. The turf on the bank grows in visible clumps."
+ },
+ "_summary": {
+  "issue": "The people. They are few, and close up they still look like dolls. Everything around them is now better than they are.",
+  "decision": "Realistic people need about 16 MB more download, which breaks the 24 MB goal. Allow it, load them after the visitor walks in, or make fewer kinds."
+ }
+}
