@@ -12,7 +12,7 @@ HERE='tools/verify';SDL='/opt/homebrew/opt/sdl3';R=next((p+'Research' for p in (
 def git(*a):return sp.run(['git',*a],capture_output=True,text=True).stdout.strip()
 def opt(k,d):return sys.argv[sys.argv.index(k)+1] if k in sys.argv else d
 def latest():
-    c=sorted(d for d in (os.listdir('checkpoints') if os.path.isdir('checkpoints') else []) if os.path.exists(f'checkpoints/{d}/web/ao.bin') and os.path.exists(f'checkpoints/{d}/src/native.cpp'));return 'checkpoints/'+c[-1] if c else None
+    c=sorted(d for d in (os.listdir('checkpoints') if os.path.isdir('checkpoints') else []) if any(os.path.exists(f'checkpoints/{d}/web/{a}') for a in ('ao.z','ao.bin')) and os.path.exists(f'checkpoints/{d}/src/native.cpp'));return 'checkpoints/'+c[-1] if c else None
 RUN=opt('--run',git('rev-parse','--short','HEAD')+('' if not git('status','--porcelain','--','src','web') else '-edited'))
 CAP=f'captures/verify/{RUN}';EV=f'evidence/verify/{RUN}';BEFORE=opt('--before',latest())
 os.makedirs(CAP,exist_ok=True);os.makedirs(EV,exist_ok=True);os.makedirs('out/verify',exist_ok=True)
@@ -76,6 +76,7 @@ def pictures():
             if 'solved' in v:
                 x,y,z,yaw,pit,f,ro,cx=fit[v['solved']];hw=max(cx,2440-cx);k=H/2590;W=round(2*hw*k);W+=W%2;shaped.append((w,W,f'still {o} {x} {y} {z} {yaw} {pit} {hw/f} {1295/f} 0 {ro}'));crop[v['id']]=f'crop={round(2440*k)//2*2}:{H}:{round((hw-cx)*k)}:0'
             elif 'still' in v:wide[w].append('still '+o+' '+' '.join(map(str,v['still'])))
+            elif 'people' in v:wide[w].append('people '+o+' '+' '.join(map(str,v['people'])))
             else:wide[w].append('stop '+o+' '+' '.join(map(str,v['stop'])))
     def side(w):  # before and after draw at the same time; each builds its own world
         o=[f'[{w}] '+world(w,wide[w],1920,1080)] if wide[w] else []
@@ -91,7 +92,7 @@ def pictures():
     L=[v for v in V if v.get('levels')]
     if L:
         for n,l in(('standard',1),('film',3)):
-            js=[(('still ' if 'still' in v else 'stop ')+f'{CAP}/{v["id"]}.{n}.png'+' '+' '.join(map(str,v.get('still') or v['stop']))) for v in L];log.append(f'[{n}] '+world('after',js,1920,1080,l))
+            js=[(k+f' {CAP}/{v["id"]}.{n}.png '+' '.join(map(str,v[k]))) for v in L for k in ('still','people','stop') if k in v];log.append(f'[{n}] '+world('after',js,1920,1080,l))
         for v in L:sheet([(f'{CAP}/{v["id"]}.standard.png','Standard'),(f'{CAP}/{v["id"]}.film.png','Film')],f'{CAP}/{v["id"]}.levels.jpg')
     open(f'{EV}/pictures.txt','w').write('before: '+BEFORE+'\n'+'\n'.join(log));print('\n'.join(log));print('Look at every sheet in',CAP,'and write down what you see in',f'{EV}/judgement.json')
     j=f'{EV}/judgement.json'

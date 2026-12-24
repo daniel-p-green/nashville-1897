@@ -12,6 +12,6 @@
  {"id":"negro-building","name":"Negro Building","camera":"plan","ref":"local:S37","stop":[765,500,848,441,0,0.05,0.68],"levels":true},
  {"id":"illinois","name":"Illinois Building","camera":"plan","ref":"local:S15","stop":[1068.6,564,1105,558,0,0.106,0.68]},
  {"id":"vanity-fair","name":"Vanity Fair","camera":"no photograph","stop":[387.5,367.7,352,318,0,0.066,0.68],"levels":true},
- {"id":"close-people","name":"Visitors at conversation distance","camera":"no photograph","stop":[588.4,813.9,594,810.1,0,-0.03,0.42],"judge":"people","levels":true},
+ {"id":"close-people","name":"Visitors at conversation distance","camera":"no photograph","people":[588.4,813.9,2.6,0.42],"judge":"people","levels":true},
  {"id":"close-porch","name":"Parthenon columns and pediment, close","camera":"no photograph","still":[52,-99,9,0.25,0.30,0.45,0.253,0,0]}
 ]}

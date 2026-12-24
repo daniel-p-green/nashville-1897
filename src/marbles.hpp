@@ -81,11 +81,15 @@ inline Cast beast(){constexpr float B=1.45f;auto T=[&](V3 a,V3 b,float r0,float 
 // the pose of the legs, the face and the tail are INFER
 inline Cast lion(){auto T=[&](V3 a,V3 b,float r0,float r1,float k,float fold=0,float n=0,float fl=1){clay(a,b,r0,r1,k,fold,n,fl);};
   T({-.82f,.33f,0},{-.50f,.38f,0},.29f,.31f,.08f);T({-.50f,.38f,0},{.22f,.46f,0},.28f,.33f,.10f);T({.20f,.50f,0},{.40f,.84f,0},.35f,.33f,.07f,.030f,11);T({.40f,.86f,0},{.50f,.98f,0},.30f,.25f,.05f,.028f,11);
-  T({.56f,1.00f,0},{.64f,.98f,0},.185f,.165f,.03f);T({.70f,.92f,0},{.84f,.89f,0},.115f,.085f,.03f);T({.68f,1.05f,0},{.82f,.97f,0},.050f,.040f,.03f);
-  for(int s=-1;s<=1;s+=2){T({.24f,.34f,s*.22f},{.52f,.13f,s*.24f},.17f,.115f,.06f);T({.52f,.12f,s*.24f},{1.02f,.11f,s*.23f},.110f,.095f,.03f);T({1.02f,.11f,s*.23f},{1.13f,.09f,s*.23f},.115f,.095f,.03f);
-    T({-.66f,.32f,s*.20f},{-.38f,.22f,s*.32f},.25f,.15f,.06f);T({-.44f,.11f,s*.37f},{-.04f,.09f,s*.39f},.105f,.085f,.04f);T({.46f,1.18f,s*.17f},{.44f,1.24f,s*.19f},.060f,.040f,.03f);dent({.755f,1.02f,s*.085f},{.765f,1.015f,s*.10f},.026f,.022f,.015f);}
-  T({-1.02f,.22f,.05f},{-.92f,.08f,.34f},.055f,.045f,.03f);T({-.92f,.08f,.34f},{-.50f,.07f,.52f},.045f,.040f,.03f);T({-.50f,.07f,.52f},{-.36f,.08f,.53f},.070f,.045f,.03f);dent({.80f,.855f,-.06f},{.80f,.855f,.06f},.012f,.012f,.01f);
-  return cast(.040f,-2,-1e9f,0);}
+  T({.48f,1.03f,0},{.63f,1.02f,0},.185f,.165f,.03f);T({.64f,1.10f,0},{.88f,.985f,0},.062f,.042f,.025f);T({.68f,.905f,0},{.805f,.905f,0},.060f,.036f,.02f); // skull, bridge of the nose, chin
+  for(int i=0;i<17;i++){float a=-2.55f+5.1f*i/16,c=pfCos(a),q=pfSin(a),w=(i&1)*.05f;T({.50f,1.01f+.19f*c,.19f*q},{.30f-w,.90f+(.40f+w)*c,(.36f+w)*q},.066f,.012f,.014f,.010f,3);} // locks of the mane round the face
+  for(int s=-1;s<=1;s+=2){T({.70f,.965f,s*.050f},{.860f,.948f,s*.042f},.080f,.056f,.012f);T({.885f,.978f,0},{.880f,.970f,s*.030f},.034f,.026f,.008f);T({.655f,1.105f,s*.045f},{.690f,1.085f,s*.135f},.040f,.030f,.015f);T({.60f,.965f,s*.115f},{.69f,.935f,s*.100f},.075f,.060f,.03f);
+    }
+  for(int k=0;k<4;k++)for(int j=0;j<5+(k&1);j++){float z=(j-(4+(k&1))*.5f)*.125f,y=.82f-.13f*k,x=.40f-(.84f-y)*.59f+sqrt_(max_(.01f,.118f-z*z));T({x-.05f,y,z},{x-.055f,y-.19f,z*1.12f+(j&1?.02f:-.02f)},.058f,.012f,.014f,.008f,3);} // locks down the chest
+  for(int s=-1;s<=1;s+=2){T({.24f,.34f,s*.22f},{.52f,.13f,s*.24f},.17f,.115f,.06f);T({.52f,.12f,s*.24f},{1.02f,.10f,s*.23f},.110f,.088f,.03f);for(int k=0;k<4;k++)T({1.00f,.095f,s*.23f+(k-1.5f)*.052f},{1.135f-.018f*abs_(k-1.5f),.052f,s*.23f+(k-1.5f)*.058f},.050f,.036f,.003f);
+    T({-.66f,.32f,s*.20f},{-.38f,.22f,s*.32f},.25f,.15f,.06f);T({-.44f,.11f,s*.37f},{-.04f,.09f,s*.39f},.105f,.085f,.04f);T({.54f,1.18f,s*.155f},{.53f,1.235f,s*.175f},.050f,.036f,.012f);dent({.735f,1.045f,s*.080f},{.725f,1.040f,s*.115f},.030f,.022f,.012f);T({.705f,1.045f,s*.090f},{.708f,1.044f,s*.092f},.026f,.026f,.004f);dent({.76f,.905f,s*.115f},{.93f,.905f,0},.013f,.011f,.005f);}
+  T({-1.02f,.22f,.05f},{-.92f,.08f,.34f},.055f,.045f,.03f);T({-.92f,.08f,.34f},{-.50f,.07f,.52f},.045f,.040f,.03f);T({-.50f,.07f,.52f},{-.36f,.08f,.53f},.070f,.045f,.03f);dent({.93f,.965f,0},{.92f,.90f,0},.010f,.010f,.006f);
+  return cast(.024f,-2,-1e9f,0,.10f,.30f);}
 // the palmette at the peak: S17 shows a solid leaf, half again as tall as wide, toothed all round its edge, a small raised motif
 // up the middle, on a wide base that scrolls out at both sides. The ribs running to the teeth are INFER. Facing +z
 inline Cast palmette(){clay({0,.74f,-.02f},{0,1.18f,-.02f},.37f,.38f,.03f,0,0,.20f);constexpr int N=19;

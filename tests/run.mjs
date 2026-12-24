@@ -4,7 +4,7 @@ const root=path.join(path.dirname(fileURLToPath(import.meta.url)),'..');process.
 const ok=(n,c,x='')=>{c?pass++:fail++;console.log(`${c?'pass':'FAIL'}  ${n}${x!==''?'  ['+x+']':''}`);};
 let ids=0,passes=[];const env=new Proxy({},{get:(_,k)=>k==='gpuTarget'?(w,h,kind)=>kind<0?-kind:++ids:k==='gpuTexture'?()=>++ids:k==='gpuPass'?(t,w,h)=>{passes.push([t,w,h]);}:()=>0});
 const m=new WebAssembly.Module(fs.readFileSync('web/shoreline.wasm'));ok('browser module imports only the drawing interface',WebAssembly.Module.imports(m).every(i=>i.module==='env'&&/^(gpu|pf)/.test(i.name)));
-const X=new WebAssembly.Instance(m,{env}).exports;const ao=fs.readFileSync('web/ao.bin');let aoOK=0;
+const X=new WebAssembly.Instance(m,{env}).exports;const ao=zlib.inflateSync(fs.readFileSync('web/ao.z'));for(let k=0,n=(ao.length-8)/4,i=8;k<4;k++){let q=0;for(const e=i+n;i<e;i++){q=(q+ao[i])&255;ao[i]=q>127?255:q*2;}}let aoOK=0;
 for(let i=0;i<X.appParts();i++){if(i===6){new Uint8Array(X.memory.buffer,X.aoPtr(),X.aoCount()).set(ao.subarray(8,8+X.aoCount()));aoOK=X.aoApply(ao.readUInt32LE(0),ao.readUInt32LE(4));}if(X.appInit(i)<0){ok('build part '+i,false);}}
 // sound: every generator, the surfaces underfoot, and steps in time with the walk
 function soundTests(){const K=[['wind',0],['leaves',1],['murmur',2],['fountain',3],['lake edge',4],['flags',5],['band',6]],mem=(p,n)=>new Float32Array(X.memory.buffer,p,n),make=(slot,kind,seed,sr,q,sec)=>{const n=X.soundOpen(slot,kind,seed,sr,q)||sec*sr,o=new Float32Array(n);for(let i=0;i<n;){const k=Math.min(512,n-i);o.set(mem(X.soundRender(slot,k),k),i);i+=k;}return o;},peak=a=>a.reduce((m,v)=>Number.isFinite(v)?Math.max(m,Math.abs(v)):Infinity,0),level=a=>Math.sqrt(a.reduce((m,v)=>m+v*v,0)/a.length),same=(a,b)=>a.every((v,i)=>v===b[i]);

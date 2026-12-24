@@ -54,7 +54,7 @@ Memory is the page's own count of what it asked for, because browsers do not rep
 
 `./out/shoreline profile 2880 1800 72.6 25.6 0.35` prints the milliseconds spent in each drawing pass from a map position and heading.
 
-After any change to the shapes, run `./out/shoreline bake web/ao.bin` (about 40 seconds). It works out, for each corner of every building, how much sky it sees and how much light the sunlit gravel, grass and walls around it throw back, with their colour, over two bounces. The sun does not move, so none of this costs time while walking. Trees and visitors are not part of the bake. The baked light carries the world's fingerprint and is ignored if it no longer matches.
+After any change to the shapes, run `./out/shoreline bake web/ao.z` (about 40 seconds). It works out, for each corner of every building, how much sky it sees and how much light the sunlit gravel, grass and walls around it throw back, with their colour, over two bounces. The sun does not move, so none of this costs time while walking. Trees and visitors are not part of the bake. The baked light carries the world's fingerprint and is ignored if it no longer matches.
 
 ## Surfaces
 
