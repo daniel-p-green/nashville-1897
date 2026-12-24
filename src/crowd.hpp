@@ -27,11 +27,13 @@ constexpr Stand LANE[]={{6.3f,14.2f,62,8},{5.6f,14.9f,70,0},{4.9f,15.9f,75,7},{6
   {2.6f,31.0f,8,3},{3.5f,31.3f,-85,13},{-1.6f,33.5f,-35,2},{-.8f,33.9f,-15,9},{6.2f,35.4f,30,0},{7.0f,36.0f,45,11},{7.9f,35.5f,20,5},{8.6f,36.6f,70,10}};
 // The junction of walks by Lily Lake as plate 42 shows it, seen from where it was taken: metres right and ahead of the camera, worked out from where each pair of feet
 // stands in the picture (good to about a metre in front, three at the back). Which figure stands for whom is a guess. The woman and the boy in front look at the lens in the plate; ours do not.
-constexpr Stand PLATE42[]={{-3.5f,8.2f,-52,0},{-2.0f,8.75f,112,6},{-1.53f,8.45f,-62,15},{-2.9f,16.0f,118,8},{-2.2f,15.8f,-108,3},{-2.5f,20.8f,28,13},{-.75f,19.2f,112,12},{-.1f,19.4f,-118,14},{-1.7f,27.0f,-40,9}, // along the left of the walk
-  {-8.5f,27.3f,60,11},{-7.0f,27.9f,95,2},{-6.2f,28.6f,-110,7},{-5.6f,27.8f,-70,10},{-5.1f,26.6f,120,4},{-4.45f,25.9f,-80,14},{-3.9f,26.7f,-60,6}, // by the bridge; in the plate 2 to 6 m farther along the same lines, where M01 has lawn
-  {5.2f,13.45f,38,10},{5.72f,13.1f,-42,9}, // the two men at the right
-  {5.9f,23.6f,120,12},{6.6f,22.6f,-112,2},{7.5f,23.4f,110,3},{8.2f,22.7f,-95,8},{8.0f,24.6f,30,5},{9.0f,23.9f,105,0},{9.8f,23.1f,-100,9},{5.4f,25.2f,75,6},{6.9f,25.8f,20,13},{8.9f,25.9f,-100,7},{10.6f,24.6f,15,14},{7.3f,27.4f,-35,14},{9.9f,26.8f,40,4},{10.9f,22.3f,-60,10},{6.2f,28.3f,5,16}, // the dense knot behind the settee
-  {9.6f,20.2f,100,4},{10.3f,20.9f,-85,8},{9.2f,28.7f,20,3},{10.2f,28.8f,-30,12},{10.6f,27.8f,35,0},{4.3f,31.0f,-15,9},{5.1f,31.6f,-55,5}};
+// The Official History (Justi 1898, p. 201) prints this same photograph more clearly under the title "Negro Day": it is most likely Emancipation Day, 22 September 1897, when Booker T. Washington spoke.
+// The boy in front, the two men at the right and most of the group by the settee are Black, so those figures are too. The book says nearly as many white visitors came, so the crowd is mixed (the balance is INFER).
+constexpr Stand PLATE42[]={{-3.5f,8.2f,-52,0},{-2.0f,8.75f,112,3},{-1.53f,8.45f,-62,21},{-2.9f,16.0f,118,8},{-2.2f,15.8f,-108,6},{-2.5f,20.8f,28,13},{-.75f,19.2f,112,12},{-.1f,19.4f,-118,14},{-1.7f,27.0f,-40,9}, // along the left of the walk
+  {-8.5f,27.3f,60,11},{-7.0f,27.9f,95,5},{-6.2f,28.6f,-110,7},{-5.6f,27.8f,-70,13},{-5.1f,26.6f,120,3},{-4.45f,25.9f,-80,9},{-3.9f,26.7f,-60,6}, // by the bridge; in the plate 2 to 6 m farther along the same lines, where M01 has lawn
+  {5.2f,13.45f,38,11},{5.72f,13.1f,-42,13}, // the two men at the right
+  {5.9f,23.6f,120,11},{6.6f,22.6f,-112,7},{7.5f,23.4f,110,3},{8.2f,22.7f,-95,13},{8.0f,24.6f,30,5},{9.0f,23.9f,105,0},{9.8f,23.1f,-100,8},{5.4f,25.2f,75,6},{6.9f,25.8f,20,13},{8.9f,25.9f,-100,7},{10.6f,24.6f,15,11},{7.3f,27.4f,-35,14},{9.9f,26.8f,40,5},{10.9f,22.3f,-60,10},{6.2f,28.3f,5,22}, // the dense knot behind the settee
+  {9.6f,20.2f,100,7},{10.3f,20.9f,-85,11},{9.2f,28.7f,20,3},{10.2f,28.8f,-30,13},{10.6f,27.8f,35,0},{4.3f,31.0f,-15,9},{5.1f,31.6f,-55,5}};
 // the visitors on top of the grotto mound in plate 42, dark and light figures between the small conifers: degrees round the top, metres in from its edge, turn, look. Their number and places are read from a coarse halftone (INFER).
 // The mound is closed to the walker, so these are the only people who stand on ground a visitor cannot reach
 struct Crest{float round,in,turn;int look;}; constexpr Crest CREST42[]={{218,.9f,10,3},{211,.9f,-20,13},{203,1.0f,60,9},{190,.8f,0,11},{184,.9f,-60,6},{172,.9f,90,4},{166,1.1f,-70,14},{236,1.0f,-10,2},{243,1.1f,40,10},{128,1.0f,20,12},{120,1.1f,-50,7},{108,1.0f,0,8}};
