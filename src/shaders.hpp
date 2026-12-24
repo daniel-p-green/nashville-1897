@@ -1,10 +1,91 @@
 // GLSL shared by OpenGL 4.1 and WebGL2; the platform prepends the version/precision header.
 #pragma once
 #include "paint.hpp"
+// ================ THE OPENING (src/opening.hpp) ================
+// Compiled only into the second set of programs, which has OPENING defined: 1 for the world and its shadows, 2 for water and sky. The ordinary programs contain none of it.
+// uO: radius of the ring, depth of the building zone behind it, turn of the sky, seconds.  uO2: how far the 1897 sky has come, how dark it is, strength of the dust, reserve
+#define OPEN_U R"(
+#ifdef OPENING
+uniform vec4 uO; uniform vec4 uO2;
+float oB(vec2 a){ return (uO.x-length(a))/uO.y; } // 0 as the ring arrives, 1 when the ground behind it is finished
+#endif
+)"
+#define OPEN_VS OPEN_U R"(
+#if defined(OPENING) && OPENING==1
+out vec4 vO; // progress here, height as a share of the whole, 1 = stands in both years, how far it is still held above its place
+#endif
+)"
+#define OPEN_RISE R"(
+#if defined(OPENING) && OPENING==1
+ { bool put=dot(iP.xz,iP.xz)>1e-4; vec2 an=put?iP.xz:p.xz; float b=oB(an); vO=vec4(9.,0.,0.,0.);
+  if(vM==7){}
+  else if(!put&&((abs(p.x)<37.&&abs(p.z)<18.)||(abs(p.x)<50.&&abs(p.z)<5.6)||(abs(p.x)<3.6&&abs(p.z)<29.5)))vO.z=1.; // the Parthenon stands in both years
+  else if(put&&(vM==6||vM==19)){ float h=fract(sin(dot(iP.xz,vec2(12.98,78.23)))*43758.5),t=h<.30?0.:1.15+.5*fract(h*7.); p=iP.xyz+(p-iP.xyz)*mix(t,1.,smoothstep(-.05,.95,b)); } // trees go back to their younger size
+  else if(put&&(vM==5||vM==18||vM==20))p=iP.xyz+(p-iP.xyz)*smoothstep(.0,.55,b);
+  else { bool man=vM==21||vM==22; float hn=man?clamp((p.y-iP.y)/2.,0.,1.)*.62:1.-exp(-max(p.y-(put?iP.y:0.),0.)/21.); float u=clamp(1.-(b-(.68*hn+.10))/.30,0.,1.); vO=vec4(b,hn,man?2.:0.,man?0.:u*u*u*2.6); p.y+=vO.w; if(put&&b<0.)p=iP.xyz; } }
+#endif
+)"
+#define OPEN_FS R"(
+#if defined(OPENING) && OPENING==1
+in vec4 vO; float oh(vec3 p){ return fract(sin(dot(p,vec3(12.9898,78.233,37.719)))*43758.5453); }
+// how long ago this piece was set in place; below zero it is not here yet. Walls go up course by course, a block at a time
+float oAge(){ if(vO.x>8.)return 9.; if(vO.z>1.5)return vO.x-vO.y*.9-.10*oh(floor(vec3(vUV*7.,1.)))-.05; vec3 q=vec3(vW.x,vW.y-vO.w,vW.z)*vec3(.62,1.35,.62); float r=floor(q.y); q.xz+=.5*mod(r,2.); return vO.x-vO.y*.72-.17*oh(floor(q))-.03*oh(floor(q*6.)); }
+#endif
+)"
+#define OPEN_GONE R"(
+#if defined(OPENING) && OPENING==1
+ float oA=oAge(); if(oA<0.)discard;
+#endif
+)"
+#define OPEN_TODAY R"(
+#if defined(OPENING) && OPENING==1
+ oHot=exp(-oA*11.); if(vO.z>.5&&vO.z<1.5)c=mix(vec3(dot(c,vec3(.33)))*vec3(.80,.70,.55),c,clamp(oB(vW.xz)*2.+.1,0.,1.)); // tan concrete today, white staff then
+#endif
+)"
+#define OPEN_PATHS R"(
+#if defined(OPENING) && OPENING==1
+   { float k=smoothstep(.02,.55,oB(vW.xz)); ps=mix(abs(ps+1.7)-.95,ps,k); bs=mix(4.,bs,k); }
+#endif
+)"
+#define OPEN_LOOK R"(
+#ifdef OPENING
+float oHot=0.;
+vec3 oOut(vec3 c){ return mix(vec3(dot(c,vec3(.25,.6,.15))),c,.72)*mix(vec3(.80,.83,.85),vec3(.90,.97,1.05),uO2.y)*mix(vec3(1.),vec3(.085,.135,.27),uO2.y); }
+vec3 oHeaven(vec3 c,vec3 d){ vec3 h=normalize(vec3(-uCam.x,30.,-uCam.z)); float a=acos(clamp(dot(d,h),-1.,1.))/3.1416; return mix(oOut(c),c,smoothstep(0.,.40,uO2.x*1.4-a)); }
+// the ring itself: a standing wall of lit dust, solved exactly along the line of sight, so walls, trees and water cut through it
+vec3 oVeil(vec3 c,vec3 w){ if(uO2.z<=0.)return c; vec3 o=uCam.xyz,v=w-o; float L=length(v),A=dot(v.xz,v.xz),B=dot(o.xz,v.xz); vec3 e=vec3(0.); float T=1.;
+ for(int i=0;i<3;i++){ float R=uO.x-float(i*i)*5.-float(i)*3.; if(R<=1.)continue; float C=dot(o.xz,o.xz)-R*R,D=B*B-A*C; if(D<=0.)continue; D=sqrt(D);
+  for(int j=0;j<2;j++){ float t=(-B+(j==0?-D:D))/A; if(t<=0.||t>=1.)continue; vec3 p=o+v*t; if(p.y<-3.)continue; float y=max(p.y,0.); float g=atan(p.z,p.x)*max(uO.x,30.); 
+   float n=vn(vec2(g*.030+float(i)*9.,y*.055-uO.w*.22))*.65+vn(vec2(g*.085+3.,y*.13-uO.w*.45+float(i)*5.))*.35; float H=mix(3.5,13.,smoothstep(15.,170.,uO.x))*(.45+1.1*n*n);
+   float cs=D/(sqrt(A)*R),k=min(1./max(cs,.01),3.2)*smoothstep(0.,.34,cs); float a=(1.-exp(-(i==0?.62:.30)*k*(.35+n)*exp(-y/H)))*smoothstep(0.,16.,t*L)*uO2.z;
+   vec3 q=mix(vec3(.62,.44,.29),vec3(2.7,2.10,1.36),exp(-y/(H*.40))*(i==0?1.:.5)); e+=T*a*q; T*=1.-a*.62; } }
+ return c*T+e; }
+#endif
+)"
+#define OPEN_HAZE R"(
+#ifdef OPENING
+vec3 oLate(vec3 c,vec3 w){ vec3 v=w-uCam.xyz; float d=length(v),f=1.-exp(-d/3400.-d*d/9.0e6); vec3 h=normalize(vec3(v.x,.06*d,v.z)); float r=length(w.xz)-uO.x,k=smoothstep(4.,-16.,r); vec3 a=c;
+ c=mix(oOut(a),a,k)+a*vec3(4.2,2.5,1.1)*uO2.z*exp(-abs(r)/(r>0.?24.:34.))*mix(.35,1.,uO2.y)+a*vec3(2.6,1.7,.8)*oHot*mix(.3,1.,uO2.y)+vec3(.30,.17,.06)*oHot;
+ c=mix(c,oHeaven(skyL(h,6.)*vec3(.84,.92,1.),h),f*mix(.62,.92,k)); return oVeil(c,w); }
+#define haze oLate
+#endif
+)"
+#define OPEN_WATER R"(
+#ifdef OPENING
+ { float r=length(vW.xz)-uO.x; c=mix(oOut(c),c,smoothstep(4.,-16.,r)); c=pow(tone(oVeil(vec3(0.),vW)),vec3(2.2))+c; }
+#endif
+)"
+#define OPEN_SKY R"(
+#ifdef OPENING
+ { float k=smoothstep(.0,.03,uO.z); c-=vec3(9.,7.6,5.4)*disc*k; disc*=1.-k; } c=oVeil(oHeaven(c,d),uCam.xyz+d*6000.);
+#endif
+)"
+// ================ end of the opening ================
 static const char VS_WORLD[]=R"(
 layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in float aMat; layout(location=3) in vec4 aC; layout(location=4) in vec2 aUV;
 layout(location=5) in vec4 iP; layout(location=6) in vec3 iS; layout(location=7) in vec4 iC; layout(location=8) in vec4 aE; out vec4 vE;
 uniform mat4 uVP; uniform vec4 uObj; uniform vec4 uTime;
+)" OPEN_VS R"(
 out vec3 vW; out vec3 vN; out vec4 vC; out vec2 vUV; flat out int vM;
 void main(){ vec3 q=aP,m=aN; vM=int(aMat+.5); 
  if(vM==21||vM==22||(vM==3&&iC.a<.999&&aP.y<2.6)){ int L=int(floor(aUV.x/8.)); if(vM==3)L=0; bool go=iC.a>.001; float t=uTime.x,ph=go?t*5.15+iC.a*61.:0.; float s=go?sin(ph+((L==2||L==3)?3.14159:0.)):0.;
@@ -14,7 +95,7 @@ void main(){ vec3 q=aP,m=aN; vM=int(aMat+.5);
   if(go){ q.y+=.014*cos(2.*ph)-.006; if(L!=1&&L!=2)q.x+=.012*sin(ph); q.z+=.03*max(q.y-.9,0.); } else { q.x+=.010*q.y*sin(t*.55+iP.x*3.+iP.z); q.z+=.008*q.y*sin(t*.43+iP.z*2.); } }
  vec3 p=q*iS; float c=cos(iP.w),s=sin(iP.w); p=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+iP.xyz; vec3 n=m/iS; n=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);
  float oc=cos(uObj.w),os=sin(uObj.w); p=vec3(p.x*oc-p.z*os,p.y,p.x*os+p.z*oc)+uObj.xyz; n=vec3(n.x*oc-n.z*os,n.y,n.x*os+n.z*oc);
-
+)" OPEN_RISE R"(
  if(vM==8&&aUV.x<4.){ float u=clamp(aUV.x-2.,0.,1.); float a=u*(aUV.x<4.?.55:.12); float ph=uTime.x*3.4-u*7.+p.x*.3; p+=vec3(.4*sin(ph*.7),.25*sin(ph*1.1+1.),sin(ph))*a; n=normalize(n+vec3(0,.0,0)+vec3(.55*cos(ph),.2*cos(ph*1.1),0.)*u); }
  if(vM==8&&aUV.x>5.5){ float u=aUV.x-6.; float ph=uTime.x*5.-u*4.+iP.x+p.x+p.z; p+=vec3(.0,.10*sin(ph*1.2),.16*sin(ph))*u; }
  if((vM==5||vM==19)&&iS.y>0.&&uTime.w>.5){ float h=clamp(aP.y,0.,vM==19?3.:1.4); float w=sin(uTime.x*1.7+p.x*.6+p.z*.4)+.5*sin(uTime.x*3.1+p.z*1.3); p.xz+=vec2(.014,.009)*w*h; if(vM==19)p.y+=.012*sin(uTime.x*4.3+p.x*5.+p.z*3.); }
@@ -22,12 +103,19 @@ void main(){ vec3 q=aP,m=aN; vM=int(aMat+.5);
 )";
 static const char FS_DEPTH[]=R"(
 in vec3 vW; in vec3 vN; in vec4 vC; in vec2 vUV; flat in int vM; out vec4 o; uniform sampler2DArray uAlb;
-void main(){ if(vM==19){ float k=floor(vUV.x*.5); if(texture(uAlb,vec3(vUV.x-k*2.,vUV.y,10.+k)).a<.35)discard; } o=vec4(1.); }
+)" OPEN_U OPEN_FS R"(
+void main(){
+)" OPEN_GONE R"(
+ if(vM==19){ float k=floor(vUV.x*.5); if(texture(uAlb,vec3(vUV.x-k*2.,vUV.y,10.+k)).a<.35)discard; } o=vec4(1.); }
 )";
 // The sky is painted once, clouds and all, into a panorama; everything that reflects or is lit by the sky reads it back.
 #define SKYMAP R"(
 const vec3 SUNC=vec3(4.55,3.86,2.92);
-vec3 skyL(vec3 d,float lod){ vec2 u=vec2(atan(d.z,d.x)*.15915494+.5,sqrt(clamp(d.y,0.,1.))*.996+.002); vec3 t=textureLod(uSky,u,lod).rgb; return t*t*3.2; }
+vec3 skyL(vec3 d,float lod){ vec2 u=vec2(atan(d.z,d.x)*.15915494+.5,sqrt(clamp(d.y,0.,1.))*.996+.002); 
+#ifdef OPENING
+ u.x-=uO.z;
+#endif
+ vec3 t=textureLod(uSky,u,lod).rgb; return t*t*3.2; }
 )"
 static const char FS_SKYGEN[]=R"(
 in vec2 vQ; out vec4 o; uniform vec4 uSun;
@@ -47,6 +135,7 @@ void main(){ vec2 u=vQ*.5+.5; float a=(u.x-.5)*6.2831853; float y=((u.y-.002)/.9
 )";
 #define COMMON R"(
 uniform vec4 uCam; uniform vec4 uSun; uniform vec4 uTime; uniform highp sampler2DShadow uSh0; uniform highp sampler2DShadow uSh1; uniform highp sampler2DShadow uSh2; uniform mat4 uSM0; uniform mat4 uSM1; uniform mat4 uSM2; uniform mat4 uSM3; uniform highp sampler2DShadow uSh3; uniform sampler2D uSky;
+)" OPEN_U R"(
 float h21(vec2 p){ uvec2 q=uvec2(ivec2(floor(p))+ivec2(400000))*uvec2(1597334673u,3812015801u); uint n=(q.x^q.y)*1597334673u; n^=n>>15; n*=2246822519u; n^=n>>13; return float(n)*(1./4294967295.); }
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y); }
 float fbm(vec2 p){ return vn(p)*.53+vn(p*2.13+7.1)*.28+vn(p*4.31+3.7)*.19; }
@@ -58,7 +147,9 @@ float shade(vec3 w,vec3 n){ vec3 p=(uSM0*vec4(w+n*.030,1.)).xyz*.5+.5; vec2 e=ab
  p=(uSM1*vec4(w+n*.26,1.)).xyz*.5+.5; if(any(lessThan(p,vec3(.005)))||any(greaterThan(p,vec3(.995))))return 1.; PCF(uSh1,p,uTime.z,.0009) }
 float shadow(vec3 w,vec3 n){ return shade(w,n)*folk(w,n); }
 vec3 tone(vec3 c){ c=max(c,0.)*.47; c=clamp((c*(2.51*c+.03))/(c*(2.43*c+.59)+.14),0.,1.); return pow(c,vec3(1./2.2)); }
+)" OPEN_LOOK R"(
 vec3 haze(vec3 c,vec3 w){ vec3 v=w-uCam.xyz; float d=length(v); float f=1.-exp(-d/3400.-d*d/9.0e6); vec3 dir=v/max(d,.01); return mix(c,skyL(normalize(vec3(dir.x,.06,dir.z)),6.)*vec3(.84,.92,1.),f*.92); }
+)" OPEN_HAZE R"(
 // light arriving from the whole sky and from sunlit ground, by direction
 vec3 ambient(vec3 n){ vec3 up=vec3(.66,.76,1.10),hz=vec3(.74,.72,.76),gd=vec3(.50,.38,.25); vec3 a=n.y>0.?mix(hz,up,n.y):mix(hz,gd,-n.y); a=mix(a,a*.5+gd*.62,.42*(1.-abs(n.y))); float s=dot(normalize(n+vec3(0.,.001,0.)),normalize(vec3(uSun.x,.25,uSun.z))); return a*(.94+.20*s)*1.34; }
 )"
@@ -66,6 +157,7 @@ static const char FS_WORLD[]=COMMON R"(
 in vec3 vW; in vec3 vN; in vec4 vC; in vec2 vUV; in vec4 vE; flat in int vM; out vec4 o;
 uniform vec4 uClip; uniform sampler2D uMask; uniform sampler2D uMaskI; uniform sampler2D uFascia; uniform sampler2D uSign; uniform sampler2DArray uAlb; uniform sampler2DArray uNrm;
 vec3 gN; vec3 tC; vec4 tN; float tH; vec3 dX,dY;
+)" OPEN_FS R"(
 // lay a painted surface on the plane spanned by T and B
 void lay(float L,vec2 uv,vec2 gx,vec2 gy,vec3 T,vec3 B,float w,inout vec3 nn){ vec4 a=textureGrad(uAlb,vec3(uv,L),gx,gy),n=textureGrad(uNrm,vec3(uv,L),gx,gy); vec2 q=n.xy*2.-1.; tC+=a.rgb*a.rgb*w; tH+=a.a*w; tN+=vec4(0.,0.,n.zw)*w; nn+=(T*q.x+B*q.y)*w; }
 void flatS(float L,vec2 p,float s,vec3 T,vec3 B,float k){ tC=vec3(0.);tN=vec4(0.);tH=0.; vec3 nn=vec3(0.); vec2 u=p*s; lay(L,u,dFdx(u),dFdy(u),T,B,1.,nn); gN=normalize(gN+nn*k); }
@@ -77,6 +169,7 @@ vec3 envR(vec3 R,float lod){ vec3 s=skyL(vec3(R.x,max(R.y,.01),R.z),lod); return
 void main(){
  if(uClip.x>.5&&vW.y<-.03)discard;
  dX=dFdx(vW); dY=dFdy(vW); vec3 V=normalize(uCam.xyz-vW); vec3 G=normalize(vN); gN=G; float dist=length(uCam.xyz-vW); vec3 c=pow(vC.rgb,vec3(2.2)); float ao=vC.a,rough=.85,f0=.04,cav=1.,trans=0.,hgt=0.,glow=0.,alpha=1.,wrap=0.,skin=0.; vec3 emis=vec3(0.); bool soft=false;
+)" OPEN_GONE OPEN_TODAY R"(
  float px=max(length(dX),length(dY));
  // round shapes: patterns are laid from a direction held in 15 degree steps, or a normal that turns with every pixel would spin them into rings
  vec3 Gs=G; { vec3 fw=fwidth(G); if(fw.x+fw.y+fw.z>4e-6){ float st=.2617994,az=floor(atan(G.z,G.x)/st+.5)*st,el=floor(asin(clamp(G.y,-1.,1.))/st+.5)*st; Gs=vec3(cos(el)*cos(az),sin(el),cos(el)*sin(az)); } }
@@ -99,6 +192,7 @@ void main(){
  else if(vM==6){ vec2 q=vec2(vUV.x*2.,vW.y*.42); vec3 T=normalize(vec3(-G.z,0.,G.x)+1e-4); flatS(3.,q,1.,T,vec3(0,1,0),1.1); c*=mix(vec3(dot(tC,vec3(.33))),tC,.55)*2.2; cav=tN.w; rough=.95; }
  else if(vM==7){ 
    vec4 m=texture(uMask,(vW.xz-vec2(-580.,-490.))/vec2(1260.,945.)); float ps=(m.r*255.-128.)/32.,bs=(m.g*255.-128.)/14.,lk=(m.b*255.-128.)/8.; vec2 iu=(vW.xz-vec2(112.,-180.))/50.; bool isl=all(greaterThan(iu,vec2(.01)))&&all(lessThan(iu,vec2(.8,.99)))&&lk<-3.; if(isl){ m=texture(uMaskI,iu); ps=(m.r*255.-128.)/64.; bs=(m.g*255.-128.)/64.; lk=(m.b*255.-128.)/32.; }
+)" OPEN_PATHS R"(
    vec2 w=vW.xz; float n1=fbm(w*1.7),n2=fbm(w*7.3+3.),big=fbm(w*.11+5.),mid=fbm(w*.47+1.); float far=clamp(1.-vC.r,0.,1.); vec3 T=vec3(1,0,0),B=vec3(0,0,1); mat2 R=mat2(.829,.559,-.559,.829);
    flatS(2.,w,.62,T,B,1.); vec3 gc=tC; float gh=tH; vec3 gn=gN; float gr=tN.z,ga=tN.w; gN=G; flatS(2.,R*w,.145,T,B,.6); gc=mix(gc,tC,.42); 
    vec3 dry=vec3(1.42,1.02,1.05),lush=vec3(.86,.80,.98); vec3 grass=gc*.80*mix(lush,dry,smoothstep(.36,.74,big*.6+mid*.4)*.62)*mix(.74,1.20,n1); grass=mix(grass,vec3(.175,.130,.075)*(.6+.8*n2),smoothstep(.70,.90,fbm(w*.8+21.))*.40);
@@ -160,13 +254,17 @@ void main(){ vec3 v=uCam.xyz-vW; float d=length(v); vec3 V=v/d; float px=max(len
  if(vW.y<-1.)lk=-(m.a*255.-128.)/8.;
  vec3 deep=vec3(.030,.040,.022),shl=vec3(.120,.098,.052); float s=shadow(vW,vec3(0,1,0)); vec3 body=mix(deep,shl,smoothstep(2.6,.0,lk))*(.50+.85*s); 
  // the reflection was rendered already tone-mapped; blend in display space so skies match
- vec3 H=normalize(V+uSun.xyz); float sp=pow(max(dot(N,H),0.),520.)*s; vec3 bodyT=pow(tone(body*1.6),vec3(2.2)); vec3 c=mix(bodyT,r,F); c+=vec3(1.,.86,.62)*sp*1.1; vec3 hz=pow(tone(skyL(normalize(vec3(-V.x,.06,-V.z)),6.)*vec3(.84,.92,1.)),vec3(2.2)); c=mix(c,hz,1.-exp(-d/3400.)); o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2))+(h21(gl_FragCoord.xy)-.5)/255.,1.-clamp(sp*.8,0.,.9)); }
+ vec3 H=normalize(V+uSun.xyz); float sp=pow(max(dot(N,H),0.),520.)*s; vec3 bodyT=pow(tone(body*1.6),vec3(2.2)); vec3 c=mix(bodyT,r,F); c+=vec3(1.,.86,.62)*sp*1.1; vec3 hz=pow(tone(skyL(normalize(vec3(-V.x,.06,-V.z)),6.)*vec3(.84,.92,1.)),vec3(2.2)); c=mix(c,hz,1.-exp(-d/3400.));
+)" OPEN_WATER R"(
+ o=vec4(pow(clamp(c,0.,1.),vec3(1./2.2))+(h21(gl_FragCoord.xy)-.5)/255.,1.-clamp(sp*.8,0.,.9)); }
 )";
 static const char VS_SKY[]=R"(
 layout(location=0) in vec3 aP; out vec2 vQ; void main(){ vQ=aP.xy; gl_Position=vec4(aP.xy,.99999,1.); }
 )";
 static const char FS_SKY[]=COMMON R"(
-in vec2 vQ; out vec4 o; uniform vec4 uR,uU,uF; void main(){ vec3 d=normalize(uF.xyz+uR.xyz*vQ.x*uR.w+uU.xyz*(vQ.y*uU.w+uF.w)); if(uCam.w>.5)d.y=-d.y; vec3 c=skyL(d,0.); float s=max(dot(d,uSun.xyz),0.); float disc=smoothstep(.99992,.99997,s); c+=vec3(9.,7.6,5.4)*disc; o=vec4(tone(c)+(h21(gl_FragCoord.xy)-.5)/255.,1.-.95*disc); }
+in vec2 vQ; out vec4 o; uniform vec4 uR,uU,uF; void main(){ vec3 d=normalize(uF.xyz+uR.xyz*vQ.x*uR.w+uU.xyz*(vQ.y*uU.w+uF.w)); if(uCam.w>.5)d.y=-d.y; vec3 c=skyL(d,0.); float s=max(dot(d,uSun.xyz),0.); float disc=smoothstep(.99992,.99997,s); c+=vec3(9.,7.6,5.4)*disc;
+)" OPEN_SKY R"(
+ o=vec4(tone(c)+(h21(gl_FragCoord.xy)-.5)/255.,1.-.95*disc); }
 )";
 // ---- finishing: contact shading from depth, glow, and the print ----
 #define POST R"(
