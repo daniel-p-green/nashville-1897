@@ -1,0 +1,20 @@
+{
+ "build": "c8b1eab295a614dd",
+ "views": [
+  "athena",
+  "bandstand",
+  "close-people",
+  "close-porch",
+  "crowd-gate",
+  "crowd-general",
+  "hall",
+  "illinois",
+  "negro-building",
+  "parthenon",
+  "s29",
+  "s36",
+  "s39",
+  "vanity-fair",
+  "womans"
+ ]
+}

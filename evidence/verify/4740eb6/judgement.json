@@ -1,0 +1,123 @@
+{
+ "_build": "c8b1eab295a614dd",
+ "s36": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Unchanged from checkpoint 12, as intended."
+ },
+ "s39": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Pallas Athena now stands clear beside the temple as in the photograph; before she was a low lump. Nothing else moved."
+ },
+ "athena": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": false,
+  "note": "Height, pose, pedestal and temple agree with the photograph. The temple front is greyer than the pale staff in the picture. Open lawn; the photograph has long benches on it."
+ },
+ "hall": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "No reference: a later statue in an inferred room. Judged by eye against published photographs of the statue. Pictures and gilt are simple close up; the shield is smooth inside."
+ },
+ "bandstand": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Camera now worked back from the photograph. Bandstand, walk, flagstaff, statue and temple fall in the same order and size. Seats and bushes along the walk are thinner than in 1897."
+ },
+ "parthenon": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "The visitor now stands higher, about 1.2 m below the temple floor at eye level, as the photograph shows. Shaded columns are still too grey."
+ },
+ "s29": {
+  "silhouette": false,
+  "placement": false,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Unchanged from checkpoint 12. Verdict carried over from f0b85c1: The trees that hid this view are gone and pyramid and castle tower now stand clear. The building in front of the pyramid needs a columned porch and a pale ribbed dome, not an orange one. The tower is too short and thick. The dense reeds at the front are missing."
+ },
+ "crowd-gate": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Unchanged from checkpoint 12. Verdict carried over from f0b85c1: The gate reads as the photograph does and the light under it is warm instead of brown. It is almost deserted: the photograph has dozens of people at the booths, we have one man. ADMISSION is in blocky letters."
+ },
+ "crowd-general": {
+  "silhouette": false,
+  "placement": false,
+  "proportion": false,
+  "material": true,
+  "light": true,
+  "note": "Unchanged from checkpoint 12. Verdict carried over from f0b85c1: The castle tower should be taller and thinner on a larger mound. The photograph is full of people; ours has two. The Negro Building and Agriculture do not line up behind the mound as they should."
+ },
+ "womans": {
+  "silhouette": false,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": false,
+  "note": "Unchanged from checkpoint 12. Verdict carried over from f0b85c1: From our stop the roof pavilion that makes this building recognisable is out of sight. The front is flat grey shade. The steps are clear of grass now."
+ },
+ "negro-building": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "Unchanged from checkpoint 12. Verdict carried over from f0b85c1: Good match in towers, arches and roof frame, and in the reflection. One large tree still covers the right wing, where the photograph shows open bank. The water is choppier than the photograph's."
+ },
+ "illinois": {
+  "silhouette": true,
+  "placement": true,
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "Unchanged from checkpoint 12. Verdict carried over from f0b85c1: Good match in shape. The dome should have open ribs with dark panels between, not pale tiles. The lettering over the door is blocky."
+ },
+ "vanity-fair": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": false,
+  "light": true,
+  "note": "Unchanged from checkpoint 12. Verdict carried over from f0b85c1: No photograph at this spot. The weakest place in the fair: plain walls, blocky lettering, target-like posters, almost nobody there. The grass strip follows a strip on the 1897 plan that has crossings and may have been a channel."
+ },
+ "close-people": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": false,
+  "material": false,
+  "light": true,
+  "note": "Unchanged from checkpoint 12. Verdict carried over from f0b85c1: Much better than before, but still dolls: long tube necks, narrow faces, balloon sleeves without weight. New people from real body shapes are being made separately and are not in this version."
+ },
+ "close-porch": {
+  "silhouette": "n/a",
+  "placement": "n/a",
+  "proportion": true,
+  "material": true,
+  "light": true,
+  "note": "The lawn is higher here, so the camera is too: the lion and benches sit lower in the frame. Unchanged from checkpoint 12. Verdict carried over from f0b85c1: Stone, benches and turf hold up at arm's length. The turf on the bank grows in visible clumps."
+ }
+}
