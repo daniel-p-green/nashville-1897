@@ -18,7 +18,7 @@ constexpr float SE=.6109f; // 35 degrees up, almost due west: read from the lit 
 static const V3 SUN=norm({-.777f*.8192f,.5736f,-.629f*.8192f});
 static const float ISTATE=0;
 // ---------------- walking ----------------
-static bool deckAt(float x,float z,float&h){float u=x-RX,v=z-RZ;if(abs_(u)<17.6f&&abs_(v)<RHW-.3f){h=rialtoTop(u);return true;}
+static bool deckAt(float x,float z,float&h){if(stepAt(x,z,h))return true;float u=x-RX,v=z-RZ;if(abs_(u)<17.6f&&abs_(v)<RHW-.3f){h=rialtoTop(u);return true;}
   auto pier=[&](V2 c,float yaw,float y){float cs=pfCos(yaw),sn=pfSin(yaw),a=(x-c.x)*cs+(z-c.z)*sn,b=-(x-c.x)*sn+(z-c.z)*cs;return a>-1.6f&&a<1.75f&&abs_(b)<.85f;};
   if(pier(ISLELAND,-.62f,.89f)){h=max_(.89f,ground(x,z));return true;}if(pier(EASTLAND,PI,.99f)){h=max_(.99f,ground(x,z));return true;}
   for(int i=0;i<nDeck;i++){if(deckH(gDeck[i],x,z,h)){float g=ground(x,z);h=max_(h,g);return true;}}return false;}
@@ -65,27 +65,28 @@ static View makeView(const Pose&p,bool mirror){float cy=pfCos(p.yaw),sy=pfSin(p.
   V3 e{p.x,p.y,p.z};float n=.08f,fa=4200;M4 v{{r.x,u.x,-f.x,0,r.y,u.y,-f.y,0,r.z,u.z,-f.z,0,-dot(r,e),-dot(u,e),dot(f,e),1}};
   M4 pr{};pr.m[0]=1/tanX;pr.m[5]=1/tanY;pr.m[9]=-shiftY/tanY;pr.m[10]=-(fa+n)/(fa-n);pr.m[11]=-1;pr.m[14]=-2*fa*n/(fa-n);
   if(mirror){M4 m{{1,0,0,0,0,-1,0,0,0,0,1,0,0,0,0,1}};v=mul(v,m);}return{mul(pr,v),r,u,f,e};}
-static void folkDraw(int prog,bool near){(void)prog;for(int i=0;i<nBatch;i++){const Batch&b=gBatch[i];const Range&r=gBody[b.look][near?b.lod:1];gpuDraw(mWorld,r.first,r.count,iFolk,b.first,b.n);drawn++;tris+=r.count/3*b.n;}}
-static M4 ortho(V3 c,float half,float depth,int px){V3 f=SUN*-1,r=norm(cross(f,{0,1,0})),u=cross(r,f);float t=2*half/px;float a=dot(r,c),b=dot(u,c);a=floor_(a/t)*t;b=floor_(b/t)*t;float d=dot(f,c);return{{r.x/half,u.x/half,f.x/depth,0,r.y/half,u.y/half,f.y/depth,0,r.z/half,u.z/half,f.z/depth,0,-a/half,-b/half,-d/depth,1}};}
+#include "opening.hpp"
+static void folkDraw(int prog,bool near){if(opOn)opSet(prog);for(int i=0;i<nBatch;i++){const Batch&b=gBatch[i];const Range&r=gBody[b.look][near?b.lod:1];gpuDraw(mWorld,r.first,r.count,iFolk,b.first,b.n);drawn++;tris+=r.count/3*b.n;}}
+static M4 ortho(V3 c,float half,float depth,int px){V3 f=gSun*-1,r=norm(cross(f,{0,1,0})),u=cross(r,f);float t=2*half/px;float a=dot(r,c),b=dot(u,c);a=floor_(a/t)*t;b=floor_(b/t)*t;float d=dot(f,c);return{{r.x/half,u.x/half,f.x/depth,0,r.y/half,u.y/half,f.y/depth,0,r.z/half,u.z/half,f.z/depth,0,-a/half,-b/half,-d/depth,1}};}
 static void U4(int p,const char*n,float a,float b,float c,float d){float v[]={a,b,c,d};gpuVec(p,n,slen(n),v,1);} static void UM(int p,const char*n,const M4&m){gpuMat(p,n,slen(n),m.m,1);}
 static void draw(const Range&r,int first=0,int n=1){if(!r.count||!n)return;gpuDraw(mWorld,r.first,r.count,first<0?iGrass:iAll,first<0?-1-first:first,n);drawn++;tris+=r.count/3*n;}
 static void scene(int prog,const Pose&p,int pass){ // pass 0 main, 1 reflection, 2 near shadow, 3 far shadow, 4 middle shadow
-  U4(prog,"uObj",0,0,0,0);float cy=pfCos(p.yaw),sy=pfSin(p.yaw),cp=pfCos(p.pitch),sp=pfSin(p.pitch);V3 F{-cy*cp,sp,sy*cp};float th=sqrt_(tanX*tanX+(tanY+abs_(shiftY))*(tanY+abs_(shiftY)));float cosk=1/sqrt_(1+th*th),sink=sqrt_(1-cosk*cosk);
+  if(opOn)opSet(prog);U4(prog,"uObj",0,0,0,0);float cy=pfCos(p.yaw),sy=pfSin(p.yaw),cp=pfCos(p.pitch),sp=pfSin(p.pitch);V3 F{-cy*cp,sp,sy*cp};float th=sqrt_(tanX*tanX+(tanY+abs_(shiftY))*(tanY+abs_(shiftY)));float cosk=1/sqrt_(1+th*th),sink=sqrt_(1-cosk*cosk);
   auto seen=[&](float x,float y,float z,float r){V3 d{x-p.x,y-p.y,z-p.z};float l2=dot(d,d);if(l2<r*r)return true;float fd=dot(d,F),lat=sqrt_(max_(0.f,l2-fd*fd));return lat*cosk-fd*sink<r;};
   // neighbouring chunks are drawn as one range where they touch
   int a0=-1,a1=0;auto flush=[&]{if(a0>=0)draw({a0,a1-a0});a0=-1;};for(int i=0;i<nChunk;i++){const Chunk&c=gChunk[i];float dx=c.x-p.x,dz=c.z-p.z,d=sqrt_(dx*dx+dz*dz);bool on=pass==3?true:pass==2?d<66+c.r:pass==4?d<230+c.r:seen(c.x,c.y,c.z,c.r)&&!(pass==1&&d>c.r+(lv.treeNear<.5f?380.f:c.ground?500.f:1e9f));if(!on){flush();continue;}if(a0>=0&&a1==c.first)a1=c.first+c.count;else{flush();a0=c.first;a1=c.first+c.count;}}flush();
   if(pass<3&&len(V2{p.x-CAMX,p.z-CAMZ})<120)draw(rPlants);if(pass!=3)draw(rFlags);int fl=pass>1?1:0;
-  for(int i=0;i<nCell;i++){const Cell&c=gCell[i];const Proto&q=gProto[c.kind];float dx=c.x-p.x,dz=c.z-p.z,d=sqrt_(dx*dx+dz*dz);bool tree=c.kind>=TREE0&&c.kind<=TREE2,card=tree||c.kind==SHRUB||c.kind==CONIFER;
+  for(int i=0;i<nCell;i++){const Cell&c=gCell[i];const Proto&q=gProto[c.kind];float dx=c.x-p.x,dz=c.z-p.z,d=sqrt_(dx*dx+dz*dz);bool tree=c.kind>=TREE0&&c.kind<=TREE3,card=tree||c.kind==SHRUB||c.kind==TUFT||c.kind>=CONIFER;
     if(pass==3){if(!tree&&c.kind!=SHRUB&&c.kind!=PALM)continue;}
-    else if(pass==4){if(c.kind==TUFT||c.kind==FOLIAGE||c.kind==BLOOM||c.kind==LILYPAD||d>190+c.r)continue;}
+    else if(pass==4){if(c.kind==TUFT||c.kind==FOLIAGE||(c.kind>=BLOOM&&c.kind<=EDGING)||c.kind==LILYPAD||d>190+c.r)continue;}
     else if(pass==2){if((c.kind==TUFT&&d>9)||d>62+c.r)continue;}
     else{float rg=q.range*(c.kind==TUFT?quality:1);if(lv.treeNear<.5f&&(c.kind==SHRUB||pass==1))rg=min_(rg,pass==1?(c.kind==SHRUB||c.kind==CONIFER?40.f:200.f):220.f);if(d-c.r>rg)continue;if(pass==1&&(c.kind==TUFT||c.kind==BALUSTER))continue;if(pass==1&&c.kind==FOLIAGE&&d>40)continue;
       if(!seen(c.x,p.y,c.z,c.r+(tree?8.f:2.f)))continue;}
     int cnt=c.count;if(c.kind==TUFT||c.kind==FOLIAGE){float nearD=max_(0.f,d-c.r);float k=c.kind==TUFT?clamp(1.25f-nearD/16,.16f,1.f):clamp(1.5f-nearD/60,.45f,1.f);cnt=min_(c.count,max_(1,(int)(cnt*k*(pass==0?quality:quality*.6f))));}Range mr=q.mesh;if(tree){if(pass==3||(pass==4&&d-c.r>40)||d-c.r>(pass==1?60.f:120.f)*lv.treeNear)mr=gProto[c.kind-TREE0+TREEF0].mesh;else if(d-c.r>45*lv.treeNear||pass==1)mr.count=(int)(mr.count*.62f)/3*3;}if(card&&pass<2)gpuState(1,2);draw(mr,c.first,cnt);if(card&&pass<2)gpuState(1,0);}
   (void)fl;
-  if(pass==0){for(int k=0;k<GN*GN;k++){const GCell&g=gGrass[k];if(!g.n)continue;float x=(g.ix+.5f)*GCS,z=(g.iz+.5f)*GCS,d=len(V2{x-p.x,z-p.z});if(!seen(x,p.y-1.5f,z,GCS*.75f)||p.y-ground(p.x,p.z)>12)continue;float q=clamp(1.3f-max_(0.f,d-5)/17,.10f,1.f)*quality;q=min_(q,1.f);draw(gProto[TUFT].mesh,-1-k*GCAP,(int)(g.n*q));}}
+  if(pass==0){gpuState(1,2);if(opOn)U4(prog,"uObj",0,-.5f*smooth(5,11,p.y-ground(p.x,p.z)),0,0);for(int k=0;k<GN*GN;k++){const GCell&g=gGrass[k];if(!g.n)continue;float x=(g.ix+.5f)*GCS,z=(g.iz+.5f)*GCS,d=len(V2{x-p.x,z-p.z});if(!seen(x,p.y-1.5f,z,GCS*.75f)||p.y-ground(p.x,p.z)>12)continue;float q=clamp(1.3f-max_(0.f,d-5)/17,.10f,1.f)*quality;q=min_(q,1.f);draw(gProto[TUFT].mesh,-1-k*GCAP,(int)(g.n*q));}gpuState(1,0);}
   if(pass<3){Pose b=mode==1?boatPose():Pose{ISLELAND.x+1.9f,0,ISLELAND.z-1.6f,-1.15f,0};if(mode!=1&&(reach[1]&&!onIsland()))b={EASTLAND.x-2.9f,0,EASTLAND.z-1.0f,PI*.5f,0};U4(prog,"uObj",b.x,.02f+.018f*pfSin(gT*1.3f),b.z,b.yaw);draw(rBoat);U4(prog,"uObj",0,0,0,0);}}
-static void common(int p,const View&v,bool mirror){U4(p,"uCam",v.eye.x,mirror?-v.eye.y:v.eye.y,v.eye.z,mirror?1.f:0.f);U4(p,"uSun",SUN.x,SUN.y,SUN.z,1.f);U4(p,"uTime",gT,1.05f/lv.nearMap,1.3f/shFar,reflOn?1.f:0.f);UM(p,"uSM0",SM0);UM(p,"uSM1",SM1);UM(p,"uSM2",SM2);UM(p,"uSM3",SM3);gpuBind(10,sh3);gpuBind(14,tSkyMap);gpuBind(15,sh2);}
+static void common(int p,const View&v,bool mirror){U4(p,"uCam",v.eye.x,mirror?-v.eye.y:v.eye.y,v.eye.z,mirror?1.f:0.f);U4(p,"uSun",gSun.x,gSun.y,gSun.z,1.f);if(opOn)opSet(p);U4(p,"uTime",gT,1.05f/lv.nearMap,1.3f/shFar,reflOn?1.f:0.f);UM(p,"uSM0",SM0);UM(p,"uSM1",SM1);UM(p,"uSM2",SM2);UM(p,"uSM3",SM3);gpuBind(10,sh3);gpuBind(14,tSkyMap);gpuBind(15,sh2);}
 static void colour(const Pose&p,int target,int w,int h,bool refl){View v=makeView(p,refl);gpuPass(target,w,h,.7f,.75f,.8f);
   gpuUse(pSky);{V3 e=v.eye;(void)e;common(pSky,v,refl);U4(pSky,"uR",v.r.x,refl?v.r.y:v.r.y,v.r.z,tanX);U4(pSky,"uU",v.u.x,v.u.y,v.u.z,tanY);U4(pSky,"uF",v.f.x,v.f.y,v.f.z,-shiftY);if(refl){ // mirrored view: same rays with y flipped in the shader
      }gpuState(0,0);gpuBind(0,sh0);gpuBind(1,sh1);gpuDraw(mSky,0,6,iAll,0,1);}
@@ -148,7 +149,7 @@ EXPORT(siteCount) int siteCount(){return NSITE;}
 EXPORT(siteGet) float siteGet(int i,int k){const Site&s=SITE[i];const Frame&f=gSite[i];switch(k){case 0:return f.x;case 1:return f.y;case 2:return f.z;case 3:return pfAtan2(f.s,f.c);case 4:return s.hx;case 5:return s.hz;}return 0;}
 EXPORT(key) void key(int k,int d){if(k>=0&&k<8)keys[k]=d;}
 EXPORT(stick) void stick(float x,float y){stickX=x;stickY=y;}
-EXPORT(look) void look(float dx,float dy){if(mode==2||mode==3)return;cam.yaw+=dx;cam.pitch=clamp(cam.pitch+dy,-1.25f,1.1f);if(cam.yaw>PI)cam.yaw-=2*PI;if(cam.yaw<-PI)cam.yaw+=2*PI;}
+EXPORT(look) void look(float dx,float dy){if(mode==2||mode==3||mode==5)return;cam.yaw+=dx;cam.pitch=clamp(cam.pitch+dy,-1.25f,1.1f);if(cam.yaw>PI)cam.yaw-=2*PI;if(cam.yaw<-PI)cam.yaw+=2*PI;}
 EXPORT(action) int action(int a){ // 0 return to S36, 1 begin compare, 2 end compare, 3 board/skip boat, 4 film, 5 stop film
   if(a==0){cam=S36;velX=velZ=0;mode=0;freeLens=false;rollC=0;reach[1]=false;return 1;}
   if(a==1&&mode!=2){saved=cam;boatDir=mode==1?boatDir:boatDir;saved=mode==1?S36:cam;cam=S36;velX=velZ=0;mode=2;return 1;}
@@ -158,10 +159,11 @@ EXPORT(action) int action(int a){ // 0 return to S36, 1 begin compare, 2 end com
 EXPORT(nearBoat) int nearBoat(){if(mode==1)return 3;if(mode!=0)return 0;if(len(V2{cam.x-ISLELAND.x,cam.z-ISLELAND.z})<3.2f)return 1;if(len(V2{cam.x-EASTLAND.x,cam.z-EASTLAND.z})<3.6f)return 2;return 0;}
 EXPORT(tick) void tick(float dt){dt=clamp(dt,0,.1f);gT+=dt;if(mode==0)step(dt);
   if(mode==1){float y0=boatPose().yaw;boatT+=dt/24.f;if(boatT>=1){V2 p=boatDir>0?V2{EASTLAND.x+1.3f,EASTLAND.z}:V2{ISLELAND.x-.6f,ISLELAND.z+.5f};reach[1]=boatDir>0;mode=0;cam.x=p.x;cam.z=p.z;cam.y=floorAt(p.x,p.z)+eyeH;}else{Pose b=boatPose();cam.x=b.x-.4f*pfCos(b.yaw);cam.z=b.z-.4f*pfSin(b.yaw);cam.y=1.22f+.02f*pfSin(gT*1.3f);(void)y0;}}
-  if(mode==3){filmT+=dt;cam=film(min_(filmT,20.f));}}
-EXPORT(frame) void frame(){render(cam);}
+  if(mode==3){filmT+=dt;cam=film(min_(filmT,20.f));}if(mode==5)opTick(dt);}
+EXPORT(frame) void frame(){if(!opOn){render(cam);return;}opTX=tanX;opTY=tanY;opLens(opT);render(cam);tanX=opTX;tanY=opTY;}
 EXPORT(setPose) void setPose(float x,float y,float z,float yaw,float pitch){farJump=true;cam={x,y<-50?floorAt(x,z)+eyeH:y,z,yaw,pitch};}
-EXPORT(setMode) void setMode(int m){mode=m;}
+EXPORT(setMode) void setMode(int m){opStop();mode=m;}
 EXPORT(setLens) void setLens(float tx,float ty,float sy,float roll){freeLens=tx>0;if(freeLens){tanX=tx;tanY=ty;shiftY=sy;}rollC=roll;}
 EXPORT(setTime) void setTime(float t){gT=t;} EXPORT(filmPose) void filmPose(float t){mode=3;filmT=t;cam=film(t);}
 EXPORT(get) float get(int k){switch(k){case 0:return cam.x;case 1:return cam.y;case 2:return cam.z;case 3:return cam.yaw;case 4:return cam.pitch;case 5:return(float)mode;case 6:return tanX;case 7:return tanY;case 8:return shiftY;case 9:return(float)drawn;case 10:return(float)tris;case 11:return walked;case 12:return(float)nV;case 13:return(float)(nI/3);case 14:return(float)nInst;case 15:return filmT;case 16:return floorAt(cam.x,cam.z);case 17:return boatT;}return 0;}
+#include "sound.hpp"

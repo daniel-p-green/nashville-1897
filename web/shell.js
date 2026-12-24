@@ -32,7 +32,7 @@ const env={pfLog:(p,n,v)=>console.log(str(p,n),v),
  gpuState(dw,off){gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.depthMask(!!dw);if(off&2)gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE);else gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);gl.colorMask(true,true,true,!(off&2));if(off&1){gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.6,2.5);}else gl.disable(gl.POLYGON_OFFSET_FILL);},
  gpuDraw(m,first,count,inst,i0,n){gl.bindVertexArray(T.meshes[m]);gl.bindBuffer(gl.ARRAY_BUFFER,T.insts[inst]);const o=i0*32;gl.vertexAttribPointer(5,4,gl.FLOAT,false,32,o);gl.vertexAttribPointer(6,3,gl.FLOAT,false,32,o+16);gl.vertexAttribPointer(7,4,gl.UNSIGNED_BYTE,true,32,o+28);gl.drawElementsInstanced(gl.TRIANGLES,count,gl.UNSIGNED_INT,first*4,n);}};
 function loc(p,n,l){const k=p+':'+n;let v=T.locs.get(k);if(v===undefined){v=gl.getUniformLocation(T.progs[p],str(n,l));T.locs.set(k,v);}return v;}
-const q=new URLSearchParams(location.search),suffix=q.get('test')?'?'+q.get('test'):'',P=window.PLACES,touch=matchMedia('(pointer:coarse)').matches,small=touch||innerWidth<760;let attempt=0,arrived=false;
+const q=new URLSearchParams(location.search),suffix=q.get('test')?'?'+q.get('test'):'',P=window.PLACES,touch=matchMedia('(pointer:coarse)').matches,small=touch||innerWidth<760;let attempt=0,arrived=false;const op=window.OPENING({engine:()=>X,canvas:cv});
 // picture quality 0 to 3; the visitor's own choice is kept in this browser and nowhere else
 const keepLevel=v=>{try{v===null?localStorage.removeItem('picture'):localStorage.setItem('picture',v);}catch{}},kept=(()=>{try{const v=localStorage.getItem('picture');return v!==null&&+v>=0&&+v<=3?+v:null;}catch{return null;}})();let chosen=kept!==null,level=chosen?kept:small?1:2;
 const say=(m,p)=>{$('msg').textContent=m;if(p!=null)$('prog').firstChild.style.width=Math.round(p*100)+'%';};
@@ -40,7 +40,7 @@ async function fetchAll(u,a,b){const r=await fetch(u);if(!r.ok)throw Error(u+' '
 // light thrown back by sunlit ground and walls, baked for every corner of the static world: red, green and blue planes after the sky light
 function bounce(ao){gl.vertexAttrib4f(8,0,0,0,0);window.__bounce=0;if(!ao||!window.__ao)return;const n=X.aoCount();if(ao.length!==n*4+8)return;const c=new Uint8Array(X.get(12)*4),r=8+n,g=r+n,b=g+n;for(let v=0,o=0;v<n;v++,o+=4){c[o]=ao[r+v];c[o+1]=ao[g+v];c[o+2]=ao[b+v];c[o+3]=255;}
  const u=gl.createBuffer(),m=T.meshes[X.worldMesh()];gl.bindVertexArray(m);gl.bindBuffer(gl.ARRAY_BUFFER,u);gl.bufferData(gl.ARRAY_BUFFER,c,gl.STATIC_DRAW);gl.vertexAttribPointer(8,4,gl.UNSIGNED_BYTE,true,4,0);gl.enableVertexAttribArray(8);hold(u,c.length);window.__bounce=1;}
-async function start(){if(loading)return;loading=true;running=false;document.body.classList.add('loading');$('retry').hidden=true;$('enter').hidden=true;$('msg').hidden=$('prog').hidden=false;$('arrive').classList.remove('gone');const t0=performance.now();
+async function start(){if(loading)return;loading=true;running=false;const cut=op.reset();document.body.classList.add('loading');$('retry').hidden=true;$('enter').hidden=true;$('msg').hidden=$('prog').hidden=false;$('arrive').classList.remove('gone');const t0=performance.now();
  try{gl=gl||cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});if(!gl){say('This browser can’t draw the fairground (it needs WebGL 2). A current version of Safari, Chrome, Edge or Firefox will.');loading=false;return;}
   const sx=attempt++?'':suffix;const SCANS={plaster:0,gravel:1,lawn:2,bark:3,wool:8,linen:12,beadboard:13,deck:14},pics=Object.entries(SCANS).map(([n,l])=>fetch('scans/'+n+'.jpg').then(r=>r.ok?r.blob():null).then(b=>b&&createImageBitmap(b,{colorSpaceConversion:'none',premultiplyAlpha:'none'})).then(b=>b&&[l,b]).catch(()=>null));
   const[w,ao]=await Promise.all([fetchAll('shoreline.wasm'+sx,0,.3),fetchAll('ao.bin',0,.3).catch(()=>null)]);
@@ -51,16 +51,17 @@ async function start(){if(loading)return;loading=true;running=false;document.bod
   window.__shore=X;layoutSites();const want=P.find(p=>p.id===q.get('stop'));size();
   // draw a few unlike views behind the loading bar: drivers compile on first use, and that must not land on the visitor's first steps
   say('Opening the gates…',1);await new Promise(r=>setTimeout(r));paintSheet();const px=new Uint8Array(4);for(const id of ['negro-building','vanity-fair','blue-grotto','gate']){pose(P.find(p=>p.id===id));for(let i=0;i<2;i++){X.tick(1/60);X.frame();}gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);await new Promise(r=>setTimeout(r));}
-  pose(want||P[0]);if(keep)X.setPose(...keep);X.tick(1/60);X.frame();gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
+  pose(want||P[0]);if(keep)X.setPose(...keep);X.tick(1/60);if(!arrived&&!want&&!cut){X.resize(640,400);op.prepare(()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px));size();}X.frame();gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);
 
   window.__ready=performance.now()-t0;running=true;loading=false;last=0;requestAnimationFrame(loop);document.body.classList.remove('loading');$('msg').hidden=$('prog').hidden=true;
-  if(arrived||want)enter();else{$('enter').hidden=false;$('go').focus({preventScroll:true});}
+  if(arrived||want||cut)enter();else{$('enter').hidden=false;$('go').focus({preventScroll:true});}
  }catch(e){console.warn(e);loading=false;say('The fairground didn’t finish loading. Check that the local server is still running, then try again.');$('retry').hidden=false;$('retry').focus();}}
 $('retry').onclick=start;
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();running=false;say('The graphics driver paused the scene. Restoring it…',0);if(level===3){level=2;chosen=false;keepLevel(null);}document.body.classList.add('loading');$('arrive').classList.remove('gone');});
 cv.addEventListener('webglcontextrestored',()=>start());
 function enter(){arrived=true;document.body.classList.remove('arriving');$('arrive').classList.add('gone');$('tools').hidden=false;cv.focus({preventScroll:true});hint(touch?'Left thumb walks, right thumb looks around.':'W A S D or arrows to walk, Shift to hurry. Drag to look around.',7000);}
-$('go').onclick=enter;$('gomap').onclick=()=>{enter();openMap();};
+$('go').onclick=()=>{if(X.openGet(0)&&!op.playing){$('arrive').classList.add('gone');op.play(enter);}else enter();};$('gomap').onclick=()=>{X.openEnd();enter();openMap();};
+$('again').onclick=()=>fade(()=>{closeMap();closeCard();pose(P[0]);op.play(()=>{near=null;last=0;cv.focus({preventScroll:true});});});
 let ht;function hint(t,ms=3500){const h=$('hint');h.textContent=t;h.classList.add('on');clearTimeout(ht);ht=setTimeout(()=>h.classList.remove('on'),ms);}
 
 // ---- positions: plan pixels -> metres ----
@@ -76,8 +77,8 @@ const travel=p=>fade(()=>{if(cmp)endCompare();closeMap();closeCard();pose(p);see
 let slow=0,scale=1,avg=16,near=null,nt=0;
 function size(){const w=innerWidth,h=innerHeight,d=devicePixelRatio||1,top=gl.getParameter(gl.MAX_TEXTURE_SIZE);dpr=[Math.min(d,1),Math.min(d,1.5),Math.min(d,2),Math.min(d,2)*1.5][level]*scale;dpr=Math.min(dpr,Math.sqrt(16e6/(w*h)),top/w,top/h);const W=Math.max(1,Math.round(w*dpr)),H=Math.max(1,Math.round(h*dpr));if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}X.resize(W,H);if(cmp)lensCompare();else{const ty=h>w?.62:.43;X.setLens(ty*w/h,ty,0,0);}if(!$('map').hidden)fitMap();}
 addEventListener('resize',()=>X&&running&&size());
-function loop(t){if(!running)return;requestAnimationFrame(loop);const dt=last?(t-last)/1000:0;last=t;const paused=!$('map').hidden;if(!paused)X.tick(Math.min(dt,.1));if(!paused||t-nt>400)X.frame();window.__frames=(window.__frames||0)+1;
- if(!paused&&dt>0&&dt<.2){avg+=(dt*1000-avg)*.05;window.__avg=avg;if(avg>27)slow++;else slow=0;if(slow>90)tooSlow();}
+function loop(t){if(!running)return;requestAnimationFrame(loop);const dt=last?(t-last)/1000:0;last=t;const paused=!$('map').hidden;if(!paused)X.tick(Math.min(dt,.1));op.step();if(!paused||t-nt>400)X.frame();window.__frames=(window.__frames||0)+1;
+ if(!paused&&dt>0&&dt<.2){avg+=(dt*1000-avg)*.05;window.__avg=avg;if(avg>27)slow++;else slow=0;if(op.playing)slow=0;if(slow>90)tooSlow();}
  if(!arrived)return;const b=cmp?0:X.nearBoat(),el=$('boat');if(+el.dataset.s!==b){el.dataset.s=b;el.hidden=!b;el.textContent=['','Take the gondola to the east bank','Take the gondola to the garden island','Arrive now'][b];}
  if(t-nt>200){nt=t;where();mini();if(!$('picture').hidden)running_();}}
 // what the visitor is standing beside
@@ -159,7 +160,7 @@ $('pic').onclick=()=>$('picture').hidden?openPicture():closePicture();$('picture
 // ---- controls ----
 $('boat').onclick=()=>{X.action(3);cv.focus({preventScroll:true});};$('reset').onclick=()=>travel(P[Math.max(0,cur)]);
 const K={KeyW:0,ArrowUp:0,KeyS:1,ArrowDown:1,KeyA:2,KeyD:3,ShiftLeft:4,ShiftRight:4,ArrowLeft:5,ArrowRight:6};
-addEventListener('keydown',e=>{if(!X||!running||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape'){if(!$('picture').hidden)closePicture();else if(!$('map').hidden)closeMap();else if(cmp)$('cmpx').click();else if(!$('card').hidden)closeCard();return;}
+addEventListener('keydown',e=>{if(!X||!running||op.playing||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape'){if(!$('picture').hidden)closePicture();else if(!$('map').hidden)closeMap();else if(cmp)$('cmpx').click();else if(!$('card').hidden)closeCard();return;}
  if(!arrived)return;if(e.code==='KeyM'&&!e.repeat){$('map').hidden?openMap():closeMap();return;}if(!$('map').hidden||cmp)return;if(e.code==='KeyP'&&!e.repeat){$('picture').hidden?openPicture():closePicture();return;}
  if(e.code.startsWith('Arrow')&&$('picture').contains(document.activeElement))return;
  if(e.code in K){X.key(K[e.code],1);if(e.code.startsWith('Arrow'))e.preventDefault();}else if(e.repeat)return;else if(e.code==='KeyR')$('reset').click();else if(e.code==='KeyE'){if(!$('card').hidden)closeCard();else if(!$('boat').hidden&&$('here').hidden)$('boat').click();else if(!$('here').hidden&&!$('here').disabled)$('here').click();}});

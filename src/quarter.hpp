@@ -2,6 +2,7 @@
 // Plans from M01. Where a photograph shows the building it is named; everything else is a plain period building of the right footprint (INFER).
 #pragma once
 #include "fair.hpp"
+#include "pallas.hpp"
 inline void windowsRow(float x0,float x1,int n,float w,float y0,float y1,float z,int nx=2,int ny=4){for(int i=0;i<n;i++)sash(mix(x0,x1,(i+.5f)/n),w,y0,y1,z,nx,ny);}
 // wooden house: siding, corner boards, windows on all sides, gabled or hipped roof, optional porch on +z
 inline void house(float hx,float hz,float h,float rh,Col wall,Col roof,bool hipped,float porch,int fl=1,Mat wm=CLAP){
@@ -23,7 +24,7 @@ inline void entrance(){Place f(gSite[S_ENT]);Paint p(CREAM,PLASTER); // R46: two
   box(-6.15f,6.15f,4.0f,4.34f,-2.05f,2.05f,3);box(-6.22f,6.22f,4.34f,4.42f,-2.12f,2.12f,3);box(-6.12f,6.12f,4.42f,4.84f,-2.02f,2.02f,3);
   for(int d=-1;d<=1;d+=2){for(int i=0;i<62;i++){float x=-6.1f+i*.2f;box(x-.05f,x+.05f,4.42f,4.5f,min_(d*2.02f,d*2.09f),max_(d*2.02f,d*2.09f));}for(int i=0;i<24;i++){float x=-5.75f+i*.5f;box(x-.03f,x+.03f,4.6f,4.66f,min_(d*2.02f,d*2.05f),max_(d*2.02f,d*2.05f));}}
   {float e[]={.12f,.3f,.46f,.5f},y[]={4.84f,4.94f,5.03f,5.13f,5.2f};for(int i=0;i<4;i++)box(-6.12f-e[i],6.12f+e[i],y[i],y[i+1],-2.02f-e[i],2.02f+e[i],3);}
-  box(-6.05f,6.05f,5.2f,5.72f,-1.95f,1.95f,3);box(-1.7f,1.7f,5.72f,5.98f,-1.35f,1.35f);box(-1.15f,1.15f,5.98f,6.24f,-1.0f,1.0f);box(-.55f,.55f,6.24f,6.5f,-.5f,.5f);statue(0,6.5f,0,2.55f,501);
+  box(-6.05f,6.05f,5.2f,5.72f,-1.95f,1.95f,3);box(-1.7f,1.7f,5.72f,5.98f,-1.35f,1.35f);box(-1.15f,1.15f,5.98f,6.24f,-1.0f,1.0f);box(-.55f,.55f,6.24f,6.5f,-.5f,.5f);pallas({0,6.5f,0},2.75f,.0150f);
   // gates and rails between the piers (dark, as in the plate) with the middle ways open
   for(int i=0;i<6;i++){if(i>0&&i<5)continue;float x=(i-2.5f)*SP;Paint t(hex(0x2c2a26),IRON);for(int k=0;k<9;k++)rod({x-.62f+k*.155f,.1f,-ZR},{x-.62f+k*.155f,1.5f,-ZR},.014f,.014f,5);box(x-.68f,x+.68f,1.46f,1.51f,-ZR-.02f,-ZR+.02f);box(x-.68f,x+.68f,.3f,.35f,-ZR-.02f,-ZR+.02f);block(x-.7f,x+.7f,-ZR-.1f,-ZR+.1f);}
   // open-fronted, gabled booths on dark posts
@@ -127,7 +128,7 @@ inline void fountain(float mx,float my,float R,float h,u32 seed){V2 c=M(mx,my);P
 inline void arbor(float x0,float x1,float z0,float z1){ // trellised walk with gourd vines (R40)
   V2 a=M(x0,z0),b=M(x1,z1);float hx=(b.x-a.x)*.5f,hz=(b.z-a.z)*.5f;Place f(at((a.x+b.x)*.5f,0,(a.z+b.z)*.5f,hx<hz?PI/2:0));float L=max_(hx,hz),w=min_(hx,hz);int n=(int)(L*2/2.6f);auto g=[&](float x,float z){V3 q=W({x,0,z});return ground(q.x,q.z);};
   for(int i=0;i<=n;i++){float x=mix(-L,L,(float)i/n),y=g(x,0);Paint p(hex(0xCFC5AC),PAINTWOOD);for(int s=-1;s<=1;s+=2){box(x-.07f,x+.07f,y-.2f,y+3,s*w-.07f,s*w+.07f);if(i%2==0)block(x-.1f,x+.1f,s*w-.1f,s*w+.1f);}for(int k=0;k<8;k++){float t0=PI*k/8,t1=PI*(k+1)/8;rod({x,y+3+w*.7f*pfSin(t0),w*pfCos(t0)},{x,y+3+w*.7f*pfSin(t1),w*pfCos(t1)},.05f,.05f,4);}}
-  for(int i=0;i<n;i++){float x0_=mix(-L,L,(float)i/n),x1_=mix(-L,L,(float)(i+1)/n);Paint p(hex(0xCFC5AC),PAINTWOOD);for(int k=0;k<=6;k++){float t=PI*k/6;rod({x0_,g(x0_,0)+3+w*.7f*pfSin(t),w*pfCos(t)},{x1_,g(x1_,0)+3+w*.7f*pfSin(t),w*pfCos(t)},.03f,.03f,4);}Rng r{(u32)(i*7+(int)x0)};for(int k=0;k<9;k++){float t=r.r(.0f,PI),x=r.r(x0_,x1_);V3 q=W({x,g(x,0)+(r.f()<.4f?r.r(.8f,3.f):3+w*.7f*pfSin(t)),r.f()<.4f?(r.f()<.5f?-w:w):w*pfCos(t)});want(SHRUB,q.x,q.y-.25f,q.z,r.r(0,6),r.r(.42f,.72f),vary2(r.r(.9f,1.25f)));}}}
+  for(int i=0;i<n;i++){float x0_=mix(-L,L,(float)i/n),x1_=mix(-L,L,(float)(i+1)/n);Paint p(hex(0xCFC5AC),PAINTWOOD);for(int k=0;k<=6;k++){float t=PI*k/6;rod({x0_,g(x0_,0)+3+w*.7f*pfSin(t),w*pfCos(t)},{x1_,g(x1_,0)+3+w*.7f*pfSin(t),w*pfCos(t)},.03f,.03f,4);}Rng r{(u32)(i*7+(int)x0)};for(int k=0;k<9;k++){float t=r.r(.0f,PI),x=r.r(x0_,x1_);V3 q=W({x,g(x,0)+(r.f()<.4f?r.r(.8f,3.f):3+w*.7f*pfSin(t)),r.f()<.4f?(r.f()<.5f?-w:w):w*pfCos(t)});want(VINE,q.x,q.y-.25f,q.z,r.r(0,6),r.r(.42f,.72f),vary2(r.r(.9f,1.25f)));}}}
 inline void fence(){ // tall board fence round the grounds; gaps only at the entrances
   constexpr int N=sizeof(BOUND)/sizeof(V2);for(int i=0;i<N;i++){V2 a=BOUND[i],b=BOUND[(i+1)%N];if(i==N-1)break;V2 d=b-a;float L=len(d);int n=max_(1,(int)(L/3.6f));for(int k=0;k<n;k++){V2 p=a+d*((float)k/n),q=a+d*((float)(k+1)/n);V2 m=(p+q)*.5f,e=M(892,952);if(len(m-e)<11.5f||waterSd(m.x,m.z)<1||lowSd(m.x,m.z)<1.2f)continue;float y=ground(m.x,m.z),yaw=pfAtan2(d.z,d.x);Place f(at(m.x,y,m.z,yaw));float h=L/n*.5f;{Paint w(hex(0xA89A7C),CLAP);box(-h,h,-.6f,2.5f,-.03f,.03f);}Paint w(hex(0x93866c),PAINTWOOD);box(-h-.07f,-h+.07f,-.5f,2.6f,-.12f,.0f);block(-h,h,-.2f,.2f);}}
   Place g(gSite[S_ENT]);for(int s=-1;s<=1;s+=2){V3 e=W({s*6.8f,0,.6f});V2 a{e.x,e.z},b=len(V2{e.x,e.z}-BOUND[0])<len(V2{e.x,e.z}-BOUND[N-1])?BOUND[0]:BOUND[N-1];V2 d=b-a;float L=len(d);int n=max_(1,(int)(L/2.6f+.5f));for(int k=0;k<n;k++){V2 m=a+d*((k+.5f)/n);Place f(at(m.x,ground(m.x,m.z),m.z,pfAtan2(d.z,d.x)));float h=L/n*.5f;{Paint w(hex(0xA89A7C),CLAP);box(-h,h,-.6f,2.5f,-.03f,.03f);}Paint w(hex(0x93866c),PAINTWOOD);box(-h-.07f,-h+.07f,-.5f,2.6f,-.12f,.0f);block(-h,h,-.2f,.2f);}}}
@@ -148,7 +149,7 @@ inline void bridges(){for(int k=0;k<nDeck;k++){const Deck&d=gDeck[k];V2 e=d.b-d.
     for(int s=-1;s<=1;s+=2)block(0,L,s*d.hw-.08f,s*d.hw+.08f);}}
 inline void grounds(){
   fountain(619,821,5.4f,6.4f,611);fountain(700,600,4.2f,4.6f,612);arbor(574.6f,650.8f,745,754);arbor(705,715,624,697);
-  {V2 b=M(768,596);Place f(at(b.x,gPad[S_BAND].y,b.z));Paint p(CREAM,PAINTWOOD);RY q[]={{6.4f,-.6f},{6.4f,1.15f},{0,1.16f}};lathe(q,8,0,0,PI/8);for(int i=0;i<8;i++){float t=2*PI*(i+.5f)/8;col(5.8f*pfCos(t),5.8f*pfSin(t),.15f,1.15f,5.2f,SLIM,false);float u=2*PI*(i+1.5f)/8;if(i!=2)for(int k=0;k<2;k++)rod({5.8f*pfCos(t),1.5f+k*.55f,5.8f*pfSin(t)},{5.8f*pfCos(u),1.5f+k*.55f,5.8f*pfSin(u)},.045f,.045f,5);}{RY e[]={{6.1f,5.1f},{6.4f,5.5f},{6.9f,5.6f}};lathe(e,8,0,0,PI/8);}{Paint t(DOMEC,TILE);RY r[]={{7.0f,5.6f},{5.6f,6.6f},{3.4f,7.6f},{1.2f,8.2f},{1,8.6f},{0,9.6f}};lathe(r,8,0,0,PI/8);}pole(0,9.4f,0,3.4f,hex(0xffffff),2,true);block4(6,6);}
+  {V2 b=M(768,596);Place f(at(b.x,gPad[S_BAND].y,b.z));bandstand();}
   // sculpture between the cotton and tobacco fields (M01 prints columns and statues here)
   for(int i=0;i<2;i++){V2 b=M(i?703.f:689.f,263);Place f(at(b.x,ground(b.x,b.z),b.z));Paint p(IVORY,PLASTER);box(-1.3f,1.3f,-.3f,.8f,-1.3f,1.3f);col(0,0,.55f,.8f,8.6f,DORIC);box(-.7f,.7f,8.6f,9,-.7f,.7f);statue(0,9,0,2.6f,i+700);}
   // mermaid / shepherd-boy groups on Lily Lake (S30); positions INFER

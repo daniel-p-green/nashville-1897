@@ -22,14 +22,22 @@
   <div id="enter" hidden>
     <p>Walk the Tennessee Centennial Exposition, rebuilt to scale from its engineer’s plan and its photographs.</p>
     <div class="row"><button id="go" class="main">Walk in</button><button id="gomap">Open the map</button></div>
+    <p id="now">Behind this page: Centennial Park today, imagined and simplified. Its Parthenon is a later one, finished in concrete in 1931.</p>
   </div>
 </main>
+
+<section id="opening" hidden aria-label="Opening: from today back to 1897">
+  <p id="when" aria-hidden="true">Nashville, <span id="year"></span></p>
+  <p id="onote" role="status"></p>
+  <button id="skip">Skip</button>
+</section>
 
 <button id="here" hidden aria-live="polite"><b></b><span></span></button>
 <button id="boat" hidden></button>
 <nav id="tools" hidden>
   <button id="mini" title="Map (M)" aria-label="Open the map"><canvas width="336" height="336"></canvas></button>
   <button id="pic" title="Picture quality (P)" aria-haspopup="dialog" aria-expanded="false">Picture: <b></b></button>
+  <button id="sound" title="Sound on or off (V)">Sound: <b>on</b></button>
   <button id="reset" title="Back to the last stop (R)">Back to last stop</button>
 </nav>
 
@@ -55,10 +63,13 @@
     <header><h2 id="mtitle">The grounds in 1897</h2><button class="x" aria-label="Close the map">Close</button></header>
     <div id="plan"><div id="paper"><canvas></canvas><div id="pins"></div><div id="you" aria-hidden="true"><svg viewBox="-20 -20 40 40"><path d="M0 0 L-9 -18 A20 20 0 0 1 9 -18 Z"/><circle r="5"/></svg></div></div></div>
     <div id="side"><ol id="stops"></ol>
-      <ul id="key"><li class="k-photo">Built from photographs</li><li class="k-words">Built from descriptions</li><li class="k-plan">Position known, look guessed</li></ul></div>
+      <ul id="key"><li class="k-photo">Built from photographs</li><li class="k-words">Built from descriptions</li><li class="k-plan">Position known, look guessed</li></ul>
+      <button id="again">Play the opening again</button></div>
   </div>
 </section>
 <script src="places.js"></script>
+<script src="opening.js"></script>
 <script src="shell.js"></script>
+<script src="sound.js"></script>
 </body>
 </html>

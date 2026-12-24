@@ -71,6 +71,22 @@ What the photographs show, and what is `INFER`:
 | Slat benches on the mound foot and terrace, south and east | S17, R55 | Exact number and the gaps |
 | Slat benches, north and west | None | All of it |
 
+### Pallas Athena, the gate figure, the east stair and the bandstand
+
+T is the museum tour in Books, PDF page 14. E and W are the period notices listed at the top.
+
+| Feature | Source | Inferred |
+|---|---|---|
+| Athena: raised right arm, left forearm held out, helmet, mantle rolled across the waist, square pedestal with cut corners, dentils and spreading foot | T, first and fourth pictures | The back, the face, what the left hand held, every single fold |
+| Athena's height, 40 to 41 feet with the pedestal, and that Enid Yandell made it | E, W. Another notice gives the figure alone as 25 feet, and that is what is built | How the total divides |
+| Athena faces east | E: toward the State House | The exact angle |
+| Helmeted figure with a raised arm over the main entrance | R46 | That it was the same model |
+| East stair: two flights, a landing, side blocks with a lion each, a third lion on a block in the lower flight, a pier at the north | T, first picture | The pier at the south, the lions' faces and legs, and all sizes, read against the columns |
+| Open lawn between Athena and the temple | T, first and fourth pictures | Which small evergreens stand there |
+| Bandstand: white, eight-sided, dome with an onion cupola, pointed arches in fretwork, spindle rail | T, fourth picture | The ceiling, the floor and the side away from the camera |
+
+Open question: M01 draws a long narrow strip along Broadway in Vanity Fair, crossed by solid black blocks that look like bridges. It may have been a channel or a ditch. The world shows only a strip of grass there.
+
 ## Photographed surfaces
 
 Gravel, lawn, bark, cloth, plaster and board textures are modern CC0 photographs from Poly Haven, listed in the README. They stand in for materials the 1897 pictures are too coarse to show: the size of the gravel, the weave of the cloth and the finish of the staff are all `INFER`. Beaded boarding under the pavilion roofs and plank decking on their floors are also `INFER`.
@@ -98,6 +114,19 @@ What each part of a figure rests on:
 Everything else about them is `INFER`: how many there are, where they walk, the colours of cloth, and who stands with whom. They are not a count of who came. Black and white visitors are shown among each other throughout; that is a modelling choice and not evidence that the grounds were integrated. No figure is a portrait of a real person. Side-by-side comparisons with photographs leave the figures out, because none of them stands where a real visitor stood.
 
 The flower and shrub borders along the walks are also `INFER` beyond the lakeside ones visible in R42.
+
+## Sound
+
+Everything heard is made by the program (`src/sound.hpp`, `src/march.hpp`). There are no recordings, and nobody knows what an afternoon here sounded like.
+
+| Sound | What the sources say | `INFER` |
+|---|---|---|
+| Band | A band stand in the plan (M01) and the accounts (US report, p. 252); two still standing afterwards (p. 247); music "down by the Rialto" in the evening (Official Guide, p. 71). Bands engaged included Bellstedt-Ballenberg, Innes, Victor Herbert's Twenty-second Regiment Band and Conterno | The music. Two marches written for this model in 2026 in the general manner of the period. They are not period pieces, and no tune played at the fair is imitated. No players are drawn, so the band never sounds close |
+| Fountains, falling water at the entrance wheel | Fountains in the accounts (US report, p. 255) and the guide (pp. 68, 79); the wheel and its fall (guide, pp. 18-21) | How loud, and their pitch |
+| Gondola | Gondolas on the lake with gondoliers (guide, p. 10) | The oar's rhythm and creak |
+| Visitors | Crowds are in the photographs | The murmur. It is random vowels, with no words in any language, and gets louder with the figures near you |
+| Footsteps | Gravel walks, lawns, steps and bridges as drawn | Which surface is wood or stone, where the drawing does not settle it. The Rialto deck is taken as planks |
+| Birds, wind, leaves, lake edge, flags | Trees, lake and flags are in the photographs; no source describes these sounds outdoors | All of it, including which birds: cardinal, mockingbird, Carolina wren, robin, house sparrow, mourning dove |
 
 ## Handling the history
 
