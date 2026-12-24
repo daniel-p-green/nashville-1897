@@ -19,7 +19,7 @@ out vec4 vO; // progress here, height as a share of the whole, 1 = stands in bot
 #if defined(OPENING) && OPENING==1
  { bool put=dot(iP.xz,iP.xz)>1e-4; vec2 an=put?iP.xz:p.xz; float b=oB(an); vO=vec4(9.,0.,0.,0.);
   if(vM==7){}
-  else if(!put&&((abs(p.x)<37.&&abs(p.z)<18.)||(abs(p.x)<50.&&abs(p.z)<5.6)||(abs(p.x)<3.6&&abs(p.z)<29.5)))vO.z=1.; // the Parthenon stands in both years
+  else if(!put&&((abs(p.x)<37.&&abs(p.z)<18.)||(p.x>42.95&&p.x<51.&&abs(p.z)<11.6)||(abs(p.x)<3.6&&abs(p.z)<29.5)))vO.z=1.; // the Parthenon stands in both years
   else if(put&&(vM==6||vM==19)){ float h=fract(sin(dot(iP.xz,vec2(12.98,78.23)))*43758.5),t=h<.30?0.:1.15+.5*fract(h*7.); p=iP.xyz+(p-iP.xyz)*mix(t,1.,smoothstep(-.05,.95,b)); } // trees go back to their younger size
   else if(put&&(vM==5||vM==18||vM==20))p=iP.xyz+(p-iP.xyz)*smoothstep(.0,.55,b);
   else { bool man=vM==21||vM==22; float hn=man?clamp((p.y-iP.y)/2.,0.,1.)*.62:1.-exp(-max(p.y-(put?iP.y:0.),0.)/21.); float u=clamp(1.-(b-(.68*hn+.10))/.30,0.,1.); vO=vec4(b,hn,man?2.:0.,man?0.:u*u*u*2.6); p.y+=vO.w; if(put&&b<0.)p=iP.xyz; } }
