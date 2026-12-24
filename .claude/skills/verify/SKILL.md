@@ -33,7 +33,7 @@ A check counts only if it ran to its end on the build that is here now. After an
 ## Rules for judging
 
 - **S36 and S39** are solved cameras. Alignment counts.
-- **S29 has a known conflict** with the plan: the Knights of Pythias dome lands 124 px out. Report it as known. Never move a building to hide it.
+- **S29 has a known conflict** with the plan: since the camera was moved to the west bank (Daniel, 23 December 2026) the Knights of Pythias dome lands 168 px too far left, and the castle tower stands 59 px too high. Report both as known. Never move a building to hide it.
 - Views marked "by eye" have no solved camera. Judge character and proportion, never alignment.
 - **Museum guide pictures** (page 14: Athena, the bandstand) are for looking only. Their sheets stay in `captures/`, out of git and out of anything shared.
 - Judge people at 1.5, 6 and 30 m. "Good for a game" is a fail.

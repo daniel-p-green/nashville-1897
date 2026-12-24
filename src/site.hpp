@@ -12,7 +12,7 @@ constexpr V2 LAKE[]={P(1193,910),P(1165,870),P(1140,822),P(1113,762),P(1085,714)
 constexpr V2 M(float mx,float my){return{(mx-643.6f)*.9237f,(my-571.4f)*.9237f};}
 constexpr V2 QN(float a,float b){return M(520+a/2.6f,130+b/2.6f);} constexpr V2 QE(float a,float b){return M(850+a/2.6f,320+b/2.6f);}
 constexpr V2 QS(float a,float b){return M(440+a/2.6f,580+b/2.6f);} constexpr V2 QW(float a,float b){return M(60+a/2.6f,180+b/2.6f);}
-constexpr V2 LILY[]={QN(205,470),QN(225,458),QN(246,464),QN(262,500),QN(266,540),QN(258,590),QN(255,628),QN(270,655),QN(240,676),QN(214,668),QN(204,640),QN(182,597),QN(178,570),QN(204,560),QN(211,520)};
+constexpr V2 LILY[]={QN(205,470),QN(225,458),QN(246,464),QN(262,500),QN(266,540),QN(260,590),QN(260,628),QN(270,655),QN(240,676),QN(214,668),QN(204,640),QN(182,597),QN(178,570),QN(204,560),QN(211,520)};
 constexpr V2 KATH[]={QS(905,935),QS(960,930),QS(1010,915),QS(1058,900),QS(1088,905),QS(1096,955),QS(1060,990),QS(1000,1000),QS(930,1010),QS(880,1030),QS(812,1040),QS(803,1010),QS(830,985),QS(880,972)};
 constexpr V2 SEVIER[]={QE(600,675),QE(625,675),QE(690,695),QE(735,710),QE(780,745),QE(815,768),QE(740,790),QE(680,820),QE(620,860),QE(570,890),QE(557,870),QE(572,830),QE(575,785),QE(605,740)};
 // the canal and creek below Lake Katherine (the guide: water "falls ten feet" at the entrance bridge); line from M01, depth INFER
