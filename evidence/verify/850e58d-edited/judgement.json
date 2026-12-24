@@ -1,0 +1,10 @@
+{
+ "crowd-gate": {"silhouette": true, "placement": false, "proportion": true, "material": true, "light": true,
+  "note": "One man where plate 46 shows a dense crowd of dozens at the booths. Same as before; the crowd's placing was not touched."},
+ "crowd-general": {"silhouette": true, "placement": false, "proportion": true, "material": true, "light": true,
+  "note": "The nearest three read as people at this distance. Plate 42 shows scores along these walks and we show about ten. Same as before; placing was not touched."},
+ "close-people": {"silhouette": true, "placement": "n/a", "proportion": true, "material": false, "light": true,
+  "note": "Sleeves are gathered at the shoulder and hang smoothly, where they were shredded or balloon-like. The two women are now plainly different people of different ages. Still weak at 1.5 m: skin and cloth are smooth like painted wood, the forearm of the white sleeve has soft lumps, and hair is a solid shape with an edge."},
+ "_summary": {"issue": "At 1.5 m the people are varied and no longer alarming, but still look modelled: solid hair, smooth skin, stiff matching poses. The entrance and walks are far emptier than the photographs.",
+  "decision": "The compressed download is over the 16 MB goal, and the people are about 5.9 MB of it. Keep the detail or make them simpler?"}
+}

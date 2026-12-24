@@ -18,13 +18,19 @@ IMPORT(gpuMesh) int gpuMesh(const void* v,int vbytes,const void* i,int icount);
 IMPORT(gpuInstances) int gpuInstances(const void* d,int bytes);
 IMPORT(gpuInstanceWrite) void gpuInstanceWrite(int inst,int first,const void* d,int bytes);
 IMPORT(gpuTexture) int gpuTexture(int w,int h,const void* rgba,int repeat);
-IMPORT(gpuTarget) int gpuTarget(int w,int h,int depthOnly);          // returns texture id usable in gpuBind
-IMPORT(gpuPass) void gpuPass(int target,int w,int h,float r,float g,float b); // target -1 = screen
+IMPORT(gpuTarget) int gpuTarget(int w,int h,int kind);               // 0 colour+depth, 1 shadow, 2 colour with mips, 3 colour; negative id = resize
+IMPORT(gpuArray) int gpuArray(int size,int layers);                       // mipmapped, repeating texture array the engine paints itself
+IMPORT(gpuLayer) void gpuLayer(int tex,int layer,int size);               // draw into one layer of it
+IMPORT(gpuMips) void gpuMips(int tex);
+IMPORT(gpuLayerWrite) void gpuLayerWrite(int tex,int layer,int size,const void* rgba);
+IMPORT(gpuScene) int gpuScene(int w,int h,int samples);                               // multisampled scene; returns its resolved colour, depth is the next id
+IMPORT(gpuResolve) void gpuResolve();
+IMPORT(gpuPass) void gpuPass(int target,int w,int h,float r,float g,float b); // target -1 = screen, -2 = scene
 IMPORT(gpuUse) void gpuUse(int prog);
 IMPORT(gpuBind) void gpuBind(int unit,int tex);
 IMPORT(gpuVec) void gpuVec(int prog,const char* name,int len,const float* v,int n4);
 IMPORT(gpuMat) void gpuMat(int prog,const char* name,int len,const float* m,int n);
-IMPORT(gpuState) void gpuState(int depthWrite,int polyOffset);
+IMPORT(gpuState) void gpuState(int depthWrite,int flags);           // 1 polygon offset, 2 alpha to coverage
 IMPORT(gpuDraw) void gpuDraw(int mesh,int first,int count,int inst,int instFirst,int instCount);
 }
 using u8=uint8_t; using u32=uint32_t;
@@ -62,3 +68,4 @@ inline float vnoise(float x,float y){float fx=floor_(x),fy=floor_(y);int ix=(int
  return mix(mix(hash2(ix,iy),hash2(ix+1,iy),u),mix(hash2(ix,iy+1),hash2(ix+1,iy+1),u),v);}
 inline float fbm(float x,float y){return vnoise(x,y)*.55f+vnoise(x*2.1f+7,y*2.1f+3)*.29f+vnoise(x*4.3f+1,y*4.3f+9)*.16f;}
 inline int slen(const char*s){int n=0;while(s[n])n++;return n;}
+inline float pfExpN(float x){if(x>12)return 0;float y=1/(1+x*.0625f*(1+x*.03125f*(1+x*.0208333f)));y*=y;y*=y;y*=y;return y*y;} // e^-x, x>=0

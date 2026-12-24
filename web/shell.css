@@ -68,3 +68,35 @@ body.reading #tools{right:calc(min(400px,100vw) + 18px)}
 @media (max-height:480px){#arrive h1{font-size:44px}#arrive p{margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 #edge:focus-visible{outline:none}#edge:focus-visible::after{outline:3px solid #e9b44c;outline-offset:2px}
+/* the picture comes first: the place name sits on the scene itself, over a soft shade rather than in a box */
+#here,#here:disabled{background:none;border:0;box-shadow:none;color:#fff;padding:6px 2px;text-shadow:0 1px 3px rgba(0,0,0,.75),0 0 22px rgba(0,0,0,.55)}
+#here b{font-size:clamp(26px,3.1vw,44px);line-height:1.05;letter-spacing:-.01em}#here span{display:block;margin-top:5px;font-size:15px;opacity:1}
+#here::before{content:'';position:fixed;z-index:-1;left:0;bottom:0;width:min(46vw,620px);height:210px;pointer-events:none;background:radial-gradient(ellipse at 0 100%,rgba(12,16,18,.62),rgba(12,16,18,0) 70%)}
+#here:not(:disabled):hover span{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:700px){#here b{font-size:24px}}
+@media (prefers-reduced-motion:no-preference){#here{animation:late .5s 1.4s both}@keyframes late{from{opacity:0}}}
+
+/* picture quality */
+#pic{font-size:14px;padding:6px 8px;min-height:40px}#pic b{font-weight:600}
+#picture{position:fixed;right:max(204px,calc(env(safe-area-inset-right) + 186px));bottom:calc(18px + env(safe-area-inset-bottom));width:min(400px,calc(100vw - 36px));max-height:calc(100vh - 36px);overflow:auto;background:var(--paper);color:var(--ink);padding:16px 20px 16px;box-shadow:0 4px 28px rgba(0,0,0,.4);z-index:3}
+#picture h2{font-size:28px;margin-bottom:8px}#picture .x{float:right;margin:-4px -8px 0 12px;color:var(--ink);background:transparent;border-color:var(--line)}#picture .x:hover{background:var(--paper2)}
+#levels label{display:grid;grid-template-columns:24px 1fr;column-gap:8px;padding:9px 8px;margin:0 -8px;cursor:pointer;border-top:1px solid var(--line)}#levels label:hover,#levels label:has(:checked){background:var(--paper2)}
+#levels input{grid-row:1/4;margin:4px 0 0;width:18px;height:18px;accent-color:var(--brick)}#levels b{font-size:17px}#levels span,#levels em{grid-column:2;font-size:14px;line-height:1.35}#levels em{font-style:normal;color:#8a3017}
+#running{margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.5;color:#544e3d;font-variant-numeric:lining-nums tabular-nums;-webkit-user-select:text;user-select:text}
+body.reading #picture{display:none}
+@media (max-width:760px){#pic{font-size:13px;padding:4px}#picture{right:0;left:0;bottom:0;width:100%;max-height:82vh;padding-bottom:calc(16px + env(safe-area-inset-bottom))}#levels label{padding:11px 8px}}
+@media (max-height:480px){#picture{max-height:100vh;bottom:0}}
+#sound{font-size:14px;padding:6px 8px;min-height:40px}#sound b{font-weight:600}@media (max-width:760px){#sound{font-size:13px;padding:4px}}
+
+/* the opening: the year stands where the title stood */
+#arrive #now{margin:18px 0 0;font-size:14px;opacity:.85}
+#opening{position:fixed;left:0;right:0;bottom:0;padding:0 max(18px,env(safe-area-inset-right)) calc(6vh + 12px) max(6vw,var(--pad));pointer-events:none;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6),0 0 26px rgba(0,0,0,.5);transition:opacity .8s}#opening.late{opacity:0}
+#opening::before{content:'';position:absolute;z-index:-1;left:0;bottom:0;width:min(78vw,1100px);height:min(52vh,460px);background:radial-gradient(ellipse at 0 100%,rgba(12,16,18,.66),rgba(12,16,18,0) 70%)}
+#when{font:500 clamp(46px,8.4vw,124px)/.95 var(--show);letter-spacing:-.01em;margin:0 0 .16em}#year{white-space:nowrap;font-variant-numeric:lining-nums}#year i{display:inline-block;width:.5em;text-align:center;font-style:normal}
+#onote{margin:0;min-height:1.5em;font-size:clamp(17px,1.5vw,21px)}
+#skip{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:calc(6vh + 12px);pointer-events:auto}
+#before{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+body.opening #tools,body.opening #here,body.opening #boat,body.opening #hint{display:none!important}
+#again{margin:14px 18px 0;width:calc(100% - 36px)}
+@media (prefers-reduced-motion:no-preference){#opening{animation:late .9s .25s backwards}}
+@media (max-width:760px){#skip{bottom:calc(18px + env(safe-area-inset-bottom))}#opening{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}

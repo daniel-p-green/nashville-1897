@@ -1,7 +1,7 @@
 // Mesh builder. Everything that receives baked ambient occlusion goes into one static mesh.
 #pragma once
 #include "base.hpp"
-enum Mat:u8{PLASTER,GREYBOARD,TILE,PAINTWOOD,IRON,LEAF,BARK,GROUND,FLAG,GLASS,GLOBE,FASCIA,BANDED,ROCK,ROOF,CLAP,CLOTH,BRICK,BLOSSOM};
+enum Mat:u8{PLASTER,GREYBOARD,TILE,PAINTWOOD,IRON,LEAF,BARK,GROUND,FLAG,GLASS,GLOBE,FASCIA,BANDED,ROCK,ROOF,CLAP,CLOTH,BRICK,BLOSSOM,CARD,HEDGE,WOOL,SKIN};
 struct Vtx{float p[3];int8_t n[3];u8 mat;u8 c[4];float u,v;};
 static_assert(sizeof(Vtx)==28);
 constexpr int MAXV=3000000,MAXI=9600000;
@@ -30,7 +30,9 @@ inline void box(float x0,float x1,float y0,float y1,float z0,float z1,float e=1e
   quad({x0,y1,z0},{x1,y1,z0},{x1,y1,z1},{x0,y1,z1},{0,1,0},e,x0,z0,x1,z1); if(bottom)quad({x0,y0,z0},{x1,y0,z0},{x1,y0,z1},{x0,y0,z1},{0,-1,0},e,x0,z0,x1,z1);}
 struct RY{float r,y;};
 inline void latheN(const RY*p,int n,int seg,float cx,float cz,float phase=0,float arc=2*PI){
+  float big=0;for(int k=0;k<n;k++)big=max_(big,p[k].r);bool flat=seg<=8&&big>1.5f; // an eight-sided roof or stand has eight flat sides, not a round one
   for(int k=0;k+1<n;k++){u32 b=(u32)nV;float dr=p[k+1].r-p[k].r,dy=p[k+1].y-p[k].y;
+    if(flat){float h=pfCos(arc/seg*.5f);for(int i=0;i<seg;i++){float m=phase+arc*(i+.5f)/seg;u32 a=(u32)nV;for(int j=0;j<2;j++)for(int e=0;e<2;e++){float t=phase+arc*(i+e)/seg;const RY&q=p[k+j];vert({cx+q.r*pfCos(t),q.y,cz+q.r*pfSin(t)},{dy*pfCos(m),-dr*h,dy*pfSin(m)},(float)(i+e)/seg,q.y);}tri(a,a+1,a+3);tri(a,a+3,a+2);}continue;}
     for(int j=0;j<2;j++)for(int i=0;i<=seg;i++){float t=phase+arc*i/seg,c=pfCos(t),s=pfSin(t);const RY&q=p[k+j];vert({cx+q.r*c,q.y,cz+q.r*s},{dy*c,-dr,dy*s},(float)i/seg,q.y);}
     for(int i=0;i<seg;i++){u32 a=b+i;tri(a,a+1,a+seg+2);tri(a,a+seg+2,a+seg+1);}}}
 template<int N> void lathe(const RY(&p)[N],int seg,float cx,float cz,float phase=0,float arc=2*PI){latheN(p,N,seg,cx,cz,phase,arc);}

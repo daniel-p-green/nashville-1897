@@ -1,0 +1,4 @@
+# The 30-second walkthrough: three places, ten seconds of real walking at each. name, plan pixels stood on, plan pixels faced, seconds
+gate       902   972    890  930   10
+parthenon  735   612    676  571   10
+vanity     402   381    352  318   10
