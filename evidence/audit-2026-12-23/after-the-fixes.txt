@@ -1,0 +1,45 @@
+waiting for another browser check to finish
+pass  run, open the map, choose a place: you stand still at all 20  [most 0.0 cm, at gate]
+pass    and after R too  [0.0 cm]
+pass  dragging the line at memphis draws nothing extra  [90 pictures drawn in 90 screen refreshes]
+pass    no grass is laid again  [0 KB sent]
+pass    the line moved, the photograph and camera did not  [81%]
+pass    a new window size lines them up again
+pass    and back again exactly
+pass    closing it returns your own view
+pass  dragging the line at blue-grotto draws nothing extra  [90 pictures drawn in 90 screen refreshes]
+pass    no grass is laid again  [0 KB sent]
+pass    the line moved, the photograph and camera did not  [81%]
+pass    a new window size lines them up again
+pass    and back again exactly
+pass    closing it returns your own view
+pass  dragging the line at see-saw draws nothing extra  [90 pictures drawn in 90 screen refreshes]
+pass    no grass is laid again  [0 KB sent]
+pass    the line moved, the photograph and camera did not  [81%]
+pass    a new window size lines them up again
+pass    and back again exactly
+pass    closing it returns your own view
+pass  no errors in the console
+
+21 passed, 0 failed
+exit 0
+
+pass  graphics lost halfway going out: the crossing goes on  [mode 1, 33% then 36% across, 1.4 m apart]
+pass    it lands on the far bank  [49 m from where you boarded]
+pass    and you can walk  [1.62 m]
+pass  graphics lost halfway coming back: the crossing goes on  [mode 1, 33% then 36% across, 1.9 m apart]
+pass    it lands on the far bank  [49 m from where you boarded]
+pass    and you can walk  [1.44 m]
+pass  after a loss, R still returns to the stop you chose  [0.0 m away]
+pass  a comparison is still lined up after a loss  [-44.60 8.90 -246.40 2.34 -0.17 2.00 0.69 0.43]
+pass    and closes to where you stood
+pass  the baked light never arrives: you can still walk  [open after 11.2 s]
+pass    and the picture panel says so  [opened without baked light]
+pass  one photographed surface never arrives: you can still walk  [open after 8.7 s]
+pass    and the picture panel says so  [opened without 1 of 8 photographed surfaces]
+pass  the world itself never arrives: you are offered another try  [after 15.2 s]
+pass    and trying again works
+pass  no errors in the console
+
+16 passed, 0 failed
+exit 0
