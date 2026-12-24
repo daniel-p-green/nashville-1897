@@ -89,7 +89,15 @@ inline void planInit(){static u8 bit[PLW*PLH];const u8*r=PLAN+PLH;for(int j=0;j<
   for(int i=0;i<PLW*PLH;i++){gPlan[i]=bit[i]?0:1e6f;gTmp[i]=bit[i]?1e6f:0;}edt(gPlan,PLW,PLH);edt(gTmp,PLW,PLH);for(int i=0;i<PLW*PLH;i++)gPlan[i]=clamp(sqrt_(gPlan[i])-sqrt_(gTmp[i]),-14,14)*.9237f;
   for(int pass=0;pass<2;pass++){for(int j=0;j<PLH;j++)for(int i=0;i<PLW;i++){float a=0;for(int k=-1;k<=1;k++)a+=gPlan[j*PLW+(int)clamp(i+k,0,PLW-1)]*(k?1.f:2.f);gTmp[j*PLW+i]=a*.25f;}
     for(int j=0;j<PLH;j++)for(int i=0;i<PLW;i++){float a=0;for(int k=-1;k<=1;k++)a+=gTmp[(int)clamp(j+k,0,PLH-1)*PLW+i]*(k?1.f:2.f);gPlan[j*PLW+i]=a*.25f;}}}
-inline float planSd(float x,float z){float u=x/.9237f+643.6f-PLX,v=z/.9237f+571.4f-PLY;if(u<0||v<0||u>PLW-2||v>PLH-2)return 14;int i=(int)u,j=(int)v;float a=u-i,b=v-j;const float*q=gPlan+j*PLW+i;return mix(mix(q[0],q[1],a),mix(q[PLW],q[PLW+1],a),b)-.35f;}
+inline float planBase(float x,float z){float u=x/.9237f+643.6f-PLX,v=z/.9237f+571.4f-PLY;if(u<0||v<0||u>PLW-2||v>PLH-2)return 14;int i=(int)u,j=(int)v;float a=u-i,b=v-j;const float*q=gPlan+j*PLW+i;return mix(mix(q[0],q[1],a),mix(q[PLW],q[PLW+1],a),b)-.35f;}
+// Plate 42 was taken from this junction of walks, 2.4 m up. The spot is solved from the bearings of the castle, Machinery Hall and the Negro Building and from the edges of
+// the walk in the foreground; the buildings then miss by about 32 px in 1528. The planted bed at its lower right reaches some 4 m further into the walk than the lawn M01 draws there
+constexpr V2 EYE42=M(605,413),AIM42=M(701.7f,387.7f);
+constexpr V2 BED42[]={M(606.5f,418),M(608.3f,412.6f),M(611.6f,411),M(615,411.1f),M(618.4f,411.9f),M(619.8f,413.6f),M(619.4f,418),M(613,420)};
+inline float bed42(float x,float z){V2 c=EYE42;if(x<c.x-4||x>c.x+20||z<c.z-8||z>c.z+13)return 6;return sdPoly(BED42,x,z);}
+inline float planSd(float x,float z){float p=planBase(x,z),b=bed42(x,z);return b<4?max_(p,-b):p;}
+inline V2 at42(float ahead,float right){V2 d=AIM42-EYE42;d=d*(1/len(d));return{EYE42.x+d.x*ahead-d.z*right,EYE42.z+d.z*ahead+d.x*right};}
+constexpr V2 SEAT42=M(621.6f,413.2f);constexpr float SEATYAW42=-.35f; // the settee just past its tip
 // ---- paths (polyline, half width) ----
 struct Path{const V2*p;int n;float w;};
 constexpr V2 PI1[]={fromLocal(-3.5f,-.2f),fromLocal(0,.12f),fromLocal(4.2f,.36f),fromLocal(6.2f,.12f),fromLocal(8.0f,.35f),fromLocal(10.4f,.95f),fromLocal(12.3f,2.3f),fromLocal(13.0f,4.2f),fromLocal(13.3f,7.2f),fromLocal(13.4f,10.4f)};
