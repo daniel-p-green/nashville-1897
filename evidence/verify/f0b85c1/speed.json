@@ -1,0 +1,134 @@
+{
+ "cold": {
+  "ready_s": 4.84,
+  "interactive_s": 5.56
+ },
+ "warm": {
+  "ready_s": 2.86,
+  "interactive_s": 2.87
+ },
+ "places": [
+  {
+   "place": "gate",
+   "walked_m": 6.4,
+   "fps": 60.3,
+   "median_ms": 16.7,
+   "p95_ms": 16.8,
+   "worst_ms": 17.6,
+   "slow_pct": 0
+  },
+  {
+   "place": "parthenon",
+   "walked_m": 6.2,
+   "fps": 60,
+   "median_ms": 16.7,
+   "p95_ms": 18.5,
+   "worst_ms": 18.6,
+   "slow_pct": 0
+  },
+  {
+   "place": "negro-building",
+   "walked_m": 5.1,
+   "fps": 60,
+   "median_ms": 16.7,
+   "p95_ms": 18.2,
+   "worst_ms": 18.6,
+   "slow_pct": 0
+  },
+  {
+   "place": "vanity-fair",
+   "walked_m": 6.2,
+   "fps": 60,
+   "median_ms": 16.7,
+   "p95_ms": 18.1,
+   "worst_ms": 18.7,
+   "slow_pct": 0
+  }
+ ],
+ "browser_memory_mb": 3719,
+ "wasm_memory_mb": 205,
+ "level": null,
+ "surface": "2880 x 1800",
+ "bundle_raw_mb": 18.3,
+ "bundle_brotli_mb": 13.7,
+ "machine": {
+  "cpu": "Apple M5 Max",
+  "cores": 18,
+  "load_before": 13.2,
+  "load_after": 11.3,
+  "swap": "total = 65536.00M  used = 64222.62M  free = 1313.38M  (encrypted)"
+ },
+ "busy": true,
+ "results": [
+  {
+   "name": "Cold: until walking is smooth",
+   "value": 5.56,
+   "goal": 8,
+   "unit": "s",
+   "pass": true
+  },
+  {
+   "name": "Warm: until walking is smooth",
+   "value": 2.87,
+   "goal": 6,
+   "unit": "s",
+   "pass": true
+  },
+  {
+   "name": "Median frame, worst place",
+   "value": 16.7,
+   "goal": 17,
+   "unit": "ms",
+   "pass": true
+  },
+  {
+   "name": "95th frame in 100, worst place",
+   "value": 18.5,
+   "goal": 18.5,
+   "unit": "ms",
+   "pass": true
+  },
+  {
+   "name": "Longest frame",
+   "value": 18.7,
+   "goal": 50,
+   "unit": "ms",
+   "pass": true
+  },
+  {
+   "name": "Frames slower than 25 ms",
+   "value": 0,
+   "goal": 1,
+   "unit": "%",
+   "pass": true
+  },
+  {
+   "name": "Browser memory at peak",
+   "value": 3719,
+   "goal": 3500,
+   "unit": "MB",
+   "pass": false
+  },
+  {
+   "name": "World memory",
+   "value": 205,
+   "goal": 256,
+   "unit": "MB",
+   "pass": true
+  },
+  {
+   "name": "Download, as stored",
+   "value": 18.3,
+   "goal": 24,
+   "unit": "MB",
+   "pass": true
+  },
+  {
+   "name": "Download, compressed",
+   "value": 13.7,
+   "goal": 16,
+   "unit": "MB",
+   "pass": true
+  }
+ ]
+}
